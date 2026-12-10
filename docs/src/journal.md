@@ -4120,3 +4120,16 @@ aggregates, cut molecules and non-chitosan objects stay out.
     interval is wide: with p = 0.5 it bounds c at 0.21, and 0.195 would
     read at 80% against this sd. Consistent with no contrast; does not
     exclude a useful one.
+  - *Human-accepted 10–20mer only.* The user's partial triage of 2026-10-22
+    (`/home/durif/tmp/triage_decisions_10_20mer.tsv`, outside the
+    repository; 362 of 874 cards) was never applied. Of the 440 run scans it
+    keeps 63, discards 21 and leaves 331 undecided (mostly the February
+    sessions, whose lobe spacing differs from the 6-mer's). The first-pass
+    "keep" suggestions it decided were confirmed for 28 of 40. On the
+    union of the user's keeps and the curated scans (78 run scans, 24
+    molecules; `clean_core.txt`, `did_clean_output.txt`): 10–20mer d2 − d3
+    +0.149 [+0.022, +0.299] at N ≥ 9 (14 molecules), difference with the
+    6-mer −0.112 [−0.270, +0.018]. On accepted images too the second unit
+    from the end is brighter than the third, more than in the 6-mer, so the
+    K excess of the control is no evidence of chemistry; with 14 molecules
+    the bound on the contrast is weak.
