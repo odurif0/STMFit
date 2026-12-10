@@ -146,8 +146,11 @@ empirical templates; 10–20mer outputs not validated.
    Position-neutral features recover edge versus interior, not chemistry.
    2026-12-11 (exploratory): the combinatorial 10–20mer show the same
    d2 − d3 brightness as the control (+0.035 against +0.037; difference
-   +0.001 [−0.064, +0.067]), so the K excess is the edge profile and the
-   chemical amplitude contrast is below about 0.07 (reading ceiling ≤ 59%).
+   +0.001 [−0.064, +0.067]). If the 10–20mer ends are not biased in
+   composition, the K excess is the edge profile and the chemical amplitude
+   contrast is below about 0.07 (reading ceiling ≤ 59%). The production of
+   the 10–20mer is unknown (user, 2026-12-11), and 410 of their 440 scans
+   were never reviewed by a person: conditional and provisional.
 2. **Long-chain counting vs assignment geometry.** The capped support rule
    (`half_maximum_cap`, 2026-09-30) fixes long-chain supports. Mean
    |N − N_manual| drops from 1.33 to 0.92, and `251206_013` goes from 4 to 11
@@ -4095,3 +4098,16 @@ aggregates, cut molecules and non-chitosan objects stay out.
   Data not yet used: the Ag(111) scans of the same 6-mer (about 180 at under
   50 pm per pixel, −0.05 to −0.3 V) and of the 10–20mer (30), never triaged
   (set aside on 2026-10-05: another substrate, another calibration).
+- **Caveats (same day).**
+  - *Ends.* How the 10–20mer were produced is unknown (user). Hydrolysis
+    can bias the units near the ends. With Δp = P(K at d = 2) − P(K at
+    d = 3) in the 10–20mer, the difference measures c × (1 − Δp), so
+    |c| ≤ 0.067 / (1 − Δp): 0.067 (ceiling 59%) at Δp = 0, 0.13 (68%) at
+    0.5. Hiding a contrast readable at 80% (0.24) needs Δp ≥ 0.72, almost
+    the 6-mer pattern at both ends of most chains.
+  - *Image quality.* The 440 scans of every 10–20mer run since 2026-10-21
+    are the 19 curated, 11 former targets and 410 candidates decided only
+    by the automatic first pass (`source = auto`), which the user found
+    mostly unusable (2026-10-21/22). The 10–20mer side of this comparison,
+    and campaigns R, T, T2, T3, K3, F and FB on the 10–20mer, rest on
+    scans no person has accepted.
