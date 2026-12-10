@@ -144,6 +144,10 @@ empirical templates; 10–20mer outputs not validated.
    about 55%). Experiments that can: homo-oligomers (all GlcN, all GlcNAc), a
    bias series, a non-palindromic or interior-K control.
    Position-neutral features recover edge versus interior, not chemistry.
+   2026-12-11 (exploratory): the combinatorial 10–20mer show the same
+   d2 − d3 brightness as the control (+0.035 against +0.037; difference
+   +0.001 [−0.064, +0.067]), so the K excess is the edge profile and the
+   chemical amplitude contrast is below about 0.07 (reading ceiling ≤ 59%).
 2. **Long-chain counting vs assignment geometry.** The capped support rule
    (`half_maximum_cap`, 2026-09-30) fixes long-chain supports. Mean
    |N − N_manual| drops from 1.33 to 0.92, and `251206_013` goes from 4 to 11
@@ -4041,3 +4045,53 @@ aggregates, cut molecules and non-chitosan objects stay out.
   where it was. The count instability of open question 10 does not come from
   the forward–backward smear. The option stays in the code (default `none`,
   byte-identical).
+
+### 2026-12-11 — Exploratory: the K brightness of the 6-mer is the edge profile of any chain; the combinatorial 10–20mer show it at the same positions
+
+- **Question (user).** Can the N/K reading be improved?
+- **Idea.** In NKNNKN the chemistry is a function of the distance d to the
+  nearest end. In a combinatorial 10–20mer library the composition should not
+  depend on d (assumption: the production does not bias the units next to the
+  ends; to check with the sample's provenance). Comparing the brightness
+  profile by d in the two sets separates an edge profile shared by every
+  chain from a chemical K − N contrast (difference in differences): 6-mer
+  d2 − d3 = edge + (K − N); 10–20mer d2 − d3 = edge + (K − N) × (pK(2) −
+  pK(3)) ≈ edge.
+- **Measurement** (promoted runs `k3_6mer_e338ec2` and `k3_1020_e338ec2`,
+  final per-scan geometry; per scan, log feature minus its scan median; mean
+  per distance class d = 1, 2, 3, ≥ 4 for each molecule track, then over
+  molecules; 6-mer scans at N = 6, 10–20mer scans at N ≥ 9; bootstrap over
+  molecules, 4000 draws; scripts and outputs in `results/did_20261211/`,
+  untracked; the K positions of the 6-mer enter only the reading).
+  - Log amplitude residual by d, 6-mer (105 molecules) / 10–20mer (78):
+    d = 1 −0.260 / −0.210; d = 2 +0.078 / +0.071; d = 3 +0.041 / +0.036;
+    d ≥ 4 none / −0.021.
+  - d2 − d3: 6-mer (K − core N) +0.037 [−0.004, +0.077] (campaign R:
+    +0.037); 10–20mer +0.035 [−0.019, +0.090]; difference +0.001
+    [−0.064, +0.067]. On the 50 10–20mer tracks whose per-scan counts lie
+    within one unit: +0.038, difference −0.001 [−0.080, +0.077].
+  - Width along, width across and integrated amplitude: differences +0.034
+    [−0.008, +0.078], +0.005 [−0.027, +0.035] and +0.041 [−0.067, +0.144].
+    None excludes 0.
+  - In the 10–20mer the brightness keeps falling into the interior (d3 − d≥4
+    +0.057 [+0.018, +0.096]): the edge profile spans about three units.
+- **Bias series already in the data.** Ten 6-mer tracks hold scans at two
+  biases or more (mostly −0.1 and −0.3 V; track 117 from −0.02 to −0.3 V,
+  `bias_output.txt`). The per-position residuals of a molecule are the same
+  at every bias (track 117: position 2 at −0.59 to −0.76 at all six biases),
+  and the sign of K − core N changes between molecules, not with the bias. In
+  this window (occupied states, −0.02 to −0.3 V) the bias brings no chemical
+  contrast.
+- **Reading.** The 3–6% excess brightness of the K over the core N in the
+  control is reproduced by units of mixed, unknown chemistry at the same
+  distance from the end: it is the edge profile. The chemical contrast in
+  amplitude is consistent with zero, below about 0.07 in log amplitude (95%).
+  Against the persistent between-unit spread of 0.145 (campaign R), that
+  bounds a per-unit amplitude reading at d′ ≤ 0.46, about 59% at best. This
+  answers open question 1 for the amplitude, under the assumption on the
+  10–20mer ends. A reading of N and K needs a new observable or a control,
+  not another classifier: homo-oligomers imaged in the same session, other
+  bias windows (unoccupied states, larger negative bias), dI/dV, CO-tip AFM.
+  Data not yet used: the Ag(111) scans of the same 6-mer (about 180 at under
+  50 pm per pixel, −0.05 to −0.3 V) and of the 10–20mer (30), never triaged
+  (set aside on 2026-10-05: another substrate, another calibration).
