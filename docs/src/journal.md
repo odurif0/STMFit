@@ -4268,3 +4268,31 @@ aggregates, cut molecules and non-chitosan objects stay out.
     most of the 331.
   - Δp, the edge-profile identity between chain lengths, and the
     accepted-only consensus are open.
+
+### 2026-12-11 — Both visual triages recorded in `benchmarks/`; declared fresh run of the promoted method on the accepted 10–20mer scans (user, 2026-12-11)
+
+- **Tables.** `benchmarks/chitosan_10_20mer_cu100_triage.tsv` now holds the
+  user's partial review of 2026-10-22 (source `validation_utilisateur`: 63
+  kept, 294 discarded, with their motif and note) and the assistant's blind
+  sort of 2026-12-11 (source `tri_assistant_aveugle`: 173 kept, 157
+  discarded). The 158th discard is the curated `260222_017`, whose row
+  stays in the curated table. Kept scans go to the new set
+  `10_20mer_accepted` (236). 178 candidates remain undecided, none of them
+  in a 10–20mer run. `data/sets/` and `data/INDEX.tsv` rebuilt; script
+  `results/triage_ai_20261211/apply_to_benchmarks.py` (untracked).
+- **Run, declared now.** The promoted method, unchanged
+  (`hpc/run_molecule_consensus.sbatch` defaults, count config
+  `config/chitosan_unified_hybrid.toml` as in `k3_1020_e338ec2`). Input:
+  `10_20mer_curated` + `10_20mer_accepted`, 255 scans:
+  - 250 of them are in the 251 accepted scans of the entry above;
+  - 5 are user keeps or curated scans that were not in the 440-scan runs;
+  - `260221_044` leaves, because the experimenters set it aside as a broken
+    molecule.
+- **Measurements on the fresh run** are the same label-free ones as in the
+  entry above, so the consensus and the physical lobes no longer include
+  rejected scans:
+  - d2 − d3 against the 6-mer `k3_6mer_e338ec2`;
+  - the between-unit variance ratio at d ≥ 2 and d ≥ 3;
+  - the per-scan count deviation and the split-half count agreement.
+- **Status of the run.** It is an application run. Nothing is tuned or
+  selected on it, and the 10–20mer lengths and composition stay unknown.

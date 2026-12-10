@@ -19,8 +19,11 @@ data/
     10_20mer_curated/        the 19 usable 10-20mer scans selected by the
                              experimenters (2026-10-22): the working set
     10_20mer_targets/        11 former targets that no experimenter selected
-    10_20mer_candidates/     usable Cu(100) 10-20mer scans awaiting the visual
-                             review (2026-10-21)
+    10_20mer_accepted/       Cu(100) 10-20mer candidates accepted by eye: the
+                             user's review (2026-10-22) and the assistant's
+                             blind sort of the undecided run scans (2026-12-11)
+    10_20mer_candidates/     usable Cu(100) 10-20mer scans still awaiting the
+                             visual review (2026-10-21)
 ```
 
 **Rules.**
@@ -36,8 +39,11 @@ data/
   - `benchmarks/chitosan_10_20mer_targets.tsv` lists the 11 remaining former
     targets.
   - `benchmarks/chitosan_10_20mer_cu100_triage.tsv` holds one row per other
-    Cu(100) 10-20mer scan: `10_20mer_candidates` (usable, to review) or
-    discarded with a motif (overview, cut by the frame, unreadable).
+    Cu(100) 10-20mer scan: `10_20mer_accepted` (accepted by eye),
+    `10_20mer_candidates` (usable, to review) or discarded with a motif
+    (overview, cut by the frame, unreadable, or a visual-review reason).
+    `source` says who decided: `auto`, `validation_utilisateur` (the user) or
+    `tri_assistant_aveugle` (the assistant's blind sort).
 - To change a decision, edit the table, then rebuild:
 
   ```bash
