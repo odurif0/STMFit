@@ -4159,3 +4159,27 @@ aggregates, cut molecules and non-chitosan objects stay out.
   runs, and the label-free measurements are repeated on the accepted scans.
   Otherwise the test is reported and the sort is not used. No criterion is
   changed after the key is opened.
+
+### 2026-12-11 — Blind test passed: the assistant's visual sort agrees with the user on 95 of 100 scans
+
+- **Test** (`results/triage_ai_20261211/`, untracked: `make_sheets.py`,
+  `test_key.tsv`, `ai_test_decisions.tsv` sha256
+  61418b853c0d03c643ad4c9e46efa53d7ce56788ccfcaa73530be5f69caee647,
+  written before the key was opened). 100 user-decided scans (40 keep, 60
+  discard), file names masked.
+- **Result.** User keeps kept 37 of 40 (sensitivity 92%, rule ≥ 50%); user
+  discards kept 2 of 60 (rule ≤ 3; specificity 97%); precision of the keeps
+  95%. Both criteria hold: the sort is used.
+- **Disagreements.** Kept against the user: `260130_034` (user: uncertain) and
+  `260325_032` (user: not chitosan; the 25 March session). Discarded against
+  the user: `260116_038` (two lobes, read as a fragment) and two scans of one
+  molecule, `251206_017`/`018` (bent chain with a bulky end, read as folded).
+- **Calibration learned from the user's 24 examples.** A keep is a linear,
+  unbranched chain of round lobes that looks like chitosan, including short,
+  bent or slightly streaky chains; discards are irregular clusters, branched
+  shapes, chains cut by the frame, several compact objects or no molecule.
+- **Limit.** The test scans come mostly from the sessions the user reviewed
+  (December, January, some discards elsewhere); most undecided scans are from
+  February, where the user often noted "I don't know, what is this
+  molecule?". The sort judges image quality and resemblance to chitosan
+  chains; it does not identify the compound.
