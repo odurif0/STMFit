@@ -61,7 +61,10 @@ the chain over repeated scans (2026-10-04).
   mostly unusable. Since 2026-10-22 the working set is
   `data/sets/10_20mer_curated`: the 19 usable scans the experimenters
   selected (`benchmarks/chitosan_10_20mer_curated.tsv`); 865 candidates
-  remain.
+  remain. On 2026-12-11 the 331 undecided scans of the 10–20mer runs were
+  sorted blind by the assistant (tested against the user's decisions: 95 of
+  100). 251 run scans are accepted (lists in `results/triage_ai_20261211/`,
+  untracked; not yet in `benchmarks/`).
 - Decoupled supports (2026-10-25, promoted): counting on the capped support
   and geometry on the legacy one remove the truncated 10–20mer supports. The
   counts are closer to the experimenters' length readings (mean |ΔN| 1.47 →
@@ -151,6 +154,12 @@ empirical templates; 10–20mer outputs not validated.
    contrast is below about 0.07 (reading ceiling ≤ 59%). The production of
    the 10–20mer is unknown (user, 2026-12-11), and 410 of their 440 scans
    were never reviewed by a person: conditional and provisional.
+   On the 251 accepted scans (user, curated, and a blind visual sort tested
+   against the user, 2026-12-11; 38 molecules at N ≥ 9), the 10–20mer
+   d2 − d3 is +0.094 [+0.034, +0.160], above the control's +0.037
+   (difference −0.058 [−0.135, +0.014]). Still under unbiased ends and
+   equal edge profiles: a brighter K is excluded (c ≤ 0.014 / (1 − Δp)),
+   and a dimmer one up to 0.135 is not (reading ≤ 68%).
 2. **Long-chain counting vs assignment geometry.** The capped support rule
    (`half_maximum_cap`, 2026-09-30) fixes long-chain supports. Mean
    |N − N_manual| drops from 1.33 to 0.92, and `251206_013` goes from 4 to 11
@@ -4183,3 +4192,79 @@ aggregates, cut molecules and non-chitosan objects stay out.
   February, where the user often noted "I don't know, what is this
   molecule?". The sort judges image quality and resemblance to chitosan
   chains; it does not identify the compound.
+
+### 2026-12-11 — Visual sort applied to the 331 undecided 10–20mer scans: on accepted images the second unit from the end is brighter than the third, more than in the control
+
+- **Sort** (`results/triage_ai_20261211/`, untracked: `make_sheets_apply.py`,
+  `apply_key.tsv`, sheets `sheets_apply/apply_01..56.png`). The 331 run scans
+  with no human decision, shuffled (seed 20261211), file names masked, same
+  rules as the blind test. `ai_apply_decisions.tsv` (sha256
+  705b436c866b721a4ad77654ce8b23edba31d2e89b47d4320e2d55cbf83d1835) was
+  written and frozen before the key was opened. Repeat scans of one molecule
+  were judged alike (reasons cite the earlier code).
+- **Result.** 173 kept, 158 discarded. The user kept 63 of the 84 run scans
+  they decided (75%). Discards: 112 bulky, branched, looped or folded shapes,
+  25 wide double rows or irregular objects, 13 tip artefacts (ghost copy,
+  tip change, end lost in an artefact row), 6 chains cut by the frame, 2
+  fragments or clusters. One curated scan, `260222_017`, was among the 331
+  and was discarded by the sort. It stays accepted, because the
+  experimenters selected it.
+- **Accepted 10–20mer set.** The 78 run scans of the clean core (user keeps
+  and curated) plus the 173 sort keeps give 251 scans and 73 molecules
+  (`accepted_1020.txt`). The 178 rejected scans are the sort discards plus
+  the user's discards (`rejected_1020.txt`). The 11 former targets are
+  judged by no one.
+- **Edge profile, log amplitude, N ≥ 9** (`did_subset.py`; same method as
+  the exploratory entry above; the 6-mer side is the 493 human-reviewed
+  benchmark scans).
+
+| 10–20mer scans | molecules | d2 − d3 | 6-mer − 10–20mer |
+|---|---:|---|---|
+| accepted | 38 | +0.094 [+0.034, +0.160] | −0.058 [−0.135, +0.014] |
+| sort keeps only | 30 | +0.090 [+0.027, +0.161] | −0.054 [−0.133, +0.021] |
+| rejected | 49 | −0.020 [−0.092, +0.054] | +0.056 [−0.029, +0.142] |
+| all (exploratory entry) | 78 | +0.035 [−0.019, +0.090] | +0.001 [−0.064, +0.067] |
+
+- **Edge profile, details.**
+  - The "sort keeps only" row uses scans that no person decided. It
+    reproduces the 14-molecule clean core (+0.149).
+  - At N ≥ 8 (accepted, 47 molecules): d2 − d3 = +0.104 [+0.050, +0.157] and
+    the difference is −0.067 [−0.136, +0.000].
+  - Integrated amplitude (accepted): +0.103 [+0.005, +0.211], difference
+    −0.052 [−0.175, +0.061].
+  - Mean log amplitude by d (d = 1, 2, 3, ≥ 4):
+    - accepted: −0.255, +0.095, +0.000, −0.038;
+    - rejected: −0.169, +0.040, +0.059, −0.005;
+    - 6-mer: −0.260, +0.078, +0.041.
+  - The rejected images flatten the edge profile. In the first comparison
+    they hid it.
+- **Variance check that does not depend on the ends**
+  (`rel_acc_dmin{2,3}/`; run tables filtered to the accepted scans,
+  `run_1020_accepted/`). Between-unit variance ratio, 10–20mer over 6-mer,
+  amplitude: d ≥ 3 0.89 [0.40, 1.75] (was 0.99 [0.54, 1.81]); d ≥ 2 0.71
+  [0.39, 1.19] (was 0.79). There is still no excess. Physical lobes and
+  tracks come from the consensus of the full run, rejected scans included. A
+  clean consensus needs a fresh cohort run on the accepted scans.
+- **Counts.** Tracks with at least 3 scans. Each scan is compared with the
+  median of the other scans of its track (|N − median|):
+  - accepted: 0.83 on average (50 molecules);
+  - rejected: 1.38 (38 molecules);
+  - paired over the 23 molecules that have both: −0.29 [−0.76, +0.19].
+- **Reading, under unbiased 10–20mer ends** (production unknown):
+  - The difference estimates c × (1 − Δp) plus any difference between the
+    edge profiles of a 6-unit and a 10–20-unit chain. That difference is
+    assumed to be zero.
+  - On accepted images it is −0.058 [−0.135, +0.014]. A K brighter than N
+    is bounded at c ≤ 0.014 / (1 − Δp). The K of the control are, if
+    anything, slightly dimmer than an average unit at the same distance.
+  - A dimmer K of up to 0.135 / (1 − Δp) is not excluded. Against the
+    between-unit sd of 0.145, that reads at about 68% at best.
+  - The bright class of the 6-mer benchmark is still the edge position, not
+    K. The exploratory bound |c| ≤ 0.067 is superseded: it rested on scans
+    that diluted the edge profile.
+- **Limits.**
+  - The sort judges image quality and resemblance to the 6-mer chains,
+    not the compound. Its blind test held few February scans, which are
+    most of the 331.
+  - Δp, the edge-profile identity between chain lengths, and the
+    accepted-only consensus are open.
