@@ -4133,3 +4133,29 @@ aggregates, cut molecules and non-chitosan objects stay out.
     from the end is brighter than the third, more than in the 6-mer, so the
     K excess of the control is no evidence of chemistry; with 14 molecules
     the bound on the contrast is weak.
+
+### 2026-12-11 — Declared: the assistant sorts the 10–20mer scans by eye, after a blind test against the user's decisions (user, 2026-12-11)
+
+- **Why.** The user thinks many images pollute the data and does not want to
+  sort them. Of the 440 scans of the 10–20mer runs, 331 have no human
+  decision (about 120 carry the user's note "I don't know, what is this
+  molecule?"). The assistant's 2026-10-21 first pass agreed with the user's
+  keeps for 28 of 40 only, so its sorting is tested before it is used.
+- **What is judged.** Only the raw review tiles of 2026-10-21
+  (`results/data_review/10_20mer_candidates_review_en/img/`: whole frame and
+  16 nm window, no method output), with the file name masked and an
+  anonymous code. Keep = one whole chain, isolated, fully imaged, not folded
+  or crossed, free of tip artefacts (double tip, tip change, streaks), and
+  whose units look like those of the 6-mer reference (size, spacing,
+  alternation); otherwise discard, with the reasons of the review page.
+- **Calibration, then blind test.** 24 user-decided scans (12 keep, 12
+  discard, seed 20261211) are looked at with the user's decision. Then a
+  blind test on 100 other user-decided scans (40 keep, 60 discard, same
+  seed), judged before the key is opened.
+- **Criterion, fixed now.** The assistant's sort is used if, on the blind
+  test, at most 3 of the 60 user discards are kept (specificity ≥ 95%) and at
+  least 20 of the 40 user keeps are kept (sensitivity ≥ 50%). Then it is
+  applied, blind in the same way, to the 331 undecided scans of the 10–20mer
+  runs, and the label-free measurements are repeated on the accepted scans.
+  Otherwise the test is reported and the sort is not used. No criterion is
+  changed after the key is opened.
