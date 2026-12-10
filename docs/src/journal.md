@@ -4111,3 +4111,12 @@ aggregates, cut molecules and non-chitosan objects stay out.
     mostly unusable (2026-10-21/22). The 10–20mer side of this comparison,
     and campaigns R, T, T2, T3, K3, F and FB on the 10–20mer, rest on
     scans no person has accepted.
+  - *A check that does not depend on the ends* (`scripts/data/report_unit_reliability.jl`,
+    `--dmin 3`, outputs `results/did_20261211/rel_dmin{2,3}/`). At d ≥ 3 the
+    6-mer units are all core N, while the 10–20mer units are mixed, so a
+    chemical contrast c adds c² p (1 − p) to the 10–20mer between-unit
+    variance (p: share of K). Ratio of between-unit variances, 10–20mer over
+    6-mer, amplitude: 0.99 [0.54, 1.81] (6-mer sd 0.116). No excess, but the
+    interval is wide: with p = 0.5 it bounds c at 0.21, and 0.195 would
+    read at 80% against this sd. Consistent with no contrast; does not
+    exclude a useful one.
