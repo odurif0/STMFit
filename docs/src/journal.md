@@ -159,7 +159,9 @@ empirical templates; 10–20mer outputs not validated.
    d2 − d3 is +0.094 [+0.034, +0.160], above the control's +0.037
    (difference −0.058 [−0.135, +0.014]). Still under unbiased ends and
    equal edge profiles: a brighter K is excluded (c ≤ 0.014 / (1 − Δp)),
-   and a dimmer one up to 0.135 is not (reading ≤ 68%).
+   and a dimmer one up to 0.135 is not (reading ≤ 68%). A fresh run on the
+   accepted scans (`acc1020_75dff0f`) gives the same: +0.094, difference
+   −0.057 [−0.135, +0.015].
 2. **Long-chain counting vs assignment geometry.** The capped support rule
    (`half_maximum_cap`, 2026-09-30) fixes long-chain supports. Mean
    |N − N_manual| drops from 1.33 to 0.92, and `251206_013` goes from 4 to 11
@@ -204,7 +206,11 @@ empirical templates; 10–20mer outputs not validated.
    The exploratory diagnosis traces the 2025 loss to the per-track cap. The
    cap moves the class boundary, which helps 2024 and hurts 2025, so the
    best boundary differs between campaigns. Open: freeze per campaign, or
-   calibrate the boundary per campaign without labels.
+   calibrate the boundary per campaign without labels. 2026-12-11: on the
+   10–20mer, removing the 185 visually rejected scans changes 60% of the
+   calls on the same units. The class-1 share goes from 19% to 77% (fusion
+   π 0.24 → 0.77), so the transductive 10–20mer calls are not usable as a
+   pattern.
 9. **A model built on the labelled data, label-free at inference (kept in
    mind at the user's request, 2026-10-21).** Campaign B chose training data
    by the benchmark score. It gained on held-out 2024 sessions but not on
@@ -231,7 +237,11 @@ empirical templates; 10–20mer outputs not validated.
     counts less reproducible. Experiment FB (2026-11-13): aligning the
     forward and backward images on the molecule (a 210–260 pm feedback lag)
     changes a third of the long-chain per-scan counts but not their
-    reproducibility (34 against 35 of 65 within one unit).
+    reproducibility (34 against 35 of 65 within one unit). 2026-12-11: on
+    the visually accepted scans, split halves agree for 18 of 30 tracks
+    (60%, mean |ΔN| 0.73, 3 above 2), against 24 of 47 (51%, 1.04, 7) on
+    the 440-scan run. The per-scan counts are unchanged, so the rejected
+    images carried most of the disagreement.
 11. **Which 6-mer subset to freeze (campaign D, 2026-10-25).** The choice moves
     one call in five and the bright fraction between 16.5% and 41.3%; only the
     145 original scans fall beyond the sampling noise. Stability is not
@@ -4296,3 +4306,67 @@ aggregates, cut molecules and non-chitosan objects stay out.
   - the per-scan count deviation and the split-half count agreement.
 - **Status of the run.** It is an application run. Nothing is tuned or
   selected on it, and the 10–20mer lengths and composition stay unknown.
+
+### 2026-12-11 — Fresh run on the accepted 10–20mer scans: the edge result holds; counts agree more across halves; the transductive unit calls change for 60% of the same units
+
+- **Run.** Source `75dff0f`, promoted defaults (`config/chitosan_unified_hybrid.toml`).
+  - Viper job 14080482, a whole node, 3 h 23, stored as
+    `results/acc1020_75dff0f` (untracked).
+  - Input: 255 scans, the 19 curated and the 236 accepted.
+  - All 255 raw sha256 match `data/INDEX.tsv`; three files carry their
+    session-prefixed basename.
+  - A first submission (job 14077386, shared `small` partition, 4 cores)
+    timed out at 3 h. Counting ran at about 2 min per scan there, so the
+    assignment stage was not reached.
+  - The whole node took 3 h 23 too, so ask for at least 5 h for a run of
+    this size.
+  - Analyses: `results/did_20261211/analyze_acc1020.sh`, outputs in
+    `results/did_20261211/acc1020/`.
+- **Counts.** The per-scan counts equal those of `k3_1020_e338ec2` for all
+  250 shared scans: counting is deterministic. Without the rejected scans,
+  the consensus changes the final count of 13 of them.
+  - Split halves (`scripts/data/replay_count_policy.jl`, V0 = the
+    promoted policy; tracks of at least 4 scans) agree for:
+    - 18 of 30 tracks (60%) on the new run, with mean |ΔN| 0.73 and 3
+      tracks above 2;
+    - 17 of 28 (61%; 0.64; 2) on the old run restricted to the same scans;
+    - 24 of 47 (51%; 1.04; 7) on the whole 440-scan run.
+  - Per scan, |N − median of the other scans of the track| is 0.77
+    (37 molecules).
+  - The rejected scans carried most of the count disagreement between
+    repeats.
+- **Edge profile** (log amplitude, N ≥ 9, 38 molecules). On the new run,
+  10–20mer d2 − d3 is +0.094 [+0.033, +0.159] and the difference with the
+  6-mer is −0.057 [−0.135, +0.015]. At N ≥ 8 (49 molecules) they are +0.092
+  [+0.034, +0.149] and −0.056 [−0.127, +0.013]. These are the same as on
+  the filtered old run: the result does not come from the old consensus.
+- **Between-unit variance ratio**, 10–20mer over 6-mer, amplitude:
+  - d ≥ 3: 0.88 [0.39, 1.82];
+  - d ≥ 2: 0.70 [0.37, 1.20];
+  - integrated and widths: no ratio has an interval above 1.
+
+  As before, the accepted 10–20mer units carry no more reproducible
+  structure than the core N of the fixed-sequence 6-mer.
+- **Unit calls move with the cohort (not declared; found while checking
+  the run).** The promoted assignment is learned on the run's own scans.
+  - On the 2017 lobes that both runs fit identically (same scans and
+    counts), the final calls agree for 39.6% and the per-scan calls for
+    38.3%.
+  - The share of class 1 goes from 19% to 77%. Fusion π goes from 0.237 to
+    0.769, θ0 from 0.060 to 0.337 and θ1 from 0.540 to 0.890.
+  - Class 1 is the brighter class in both runs (mean log-amplitude residual
+    −0.008 against −0.136 in the new run). The naming did not flip: the
+    boundary moved.
+  - The order by distance survives: the share of class 1 is lowest at
+    d = 2 and d = 1 and highest inside the chain. Its level is set by the
+    cohort.
+- **Reading.**
+  - The visual sort removes most of the count disagreement between repeats,
+    and it leaves the edge result and the variance result unchanged.
+  - The 10–20mer unit calls of the promoted method are not a property of
+    the units. Removing 185 scans of other molecules changes 60% of them,
+    which is stronger than the campaign D effect of the 6-mer subset (one
+    call in five).
+  - Any 10–20mer N/K pattern must come from a frozen assignment (open
+    questions 8 and 11), and its robustness has to be reported. The
+    transductive calls of one run cannot serve as that pattern.

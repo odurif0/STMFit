@@ -63,7 +63,10 @@ rsync -a viper:/ptmp/<user>/stmfit/run_$C results/ && rsync -a "viper:/ptmp/<use
 Optional variables: `STMFIT_RAW_SUBDIR` (default `full146_raw`),
 `STMFIT_COUNT_CONFIG`, `STMFIT_ASSIGNMENT_CONFIG`, `STMFIT_TEMPLATES`, and
 `STMFIT_SELECTED_SUMMARY` (reuse per-scan counts; development only). The
-full146 run takes about 1.5 h on 4 CPUs (MaxRSS about 5 GB).
+full146 run takes about 1.5 h on 4 CPUs (MaxRSS about 5 GB). Long chains
+count more slowly. The 255 accepted 10–20mer scans took 3 h 23 on a whole
+node (2026-12-11), and timed out at 3 h on 4 shared cores. Ask for
+`--time=05:00:00` or more for 10–20mer runs.
 
 ## Verify and grade
 
