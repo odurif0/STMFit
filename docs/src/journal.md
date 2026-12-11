@@ -4638,3 +4638,48 @@ At N ≥ 8 the last row is −0.037 [−0.115, +0.038].
   - Scores A_res = |R − L| and S_res = max(L, R) on the same windows.
   - Same test and the same criterion: the DiD interval of A_res excludes 0.
   - If B fails as well, the side-blob line stops.
+
+### 2026-12-11 — Side-blob variant B (residual): not informative either; the line stops as declared; K3N3 is the control to obtain
+
+- **Run.** `side_blob.py --residual`, outputs `units_resid.tsv` and
+  `analysis_resid.txt` in `results/sideblob_20261211/`. The residual
+  centre lies 0.13 Å (6-mer) and 0.08 Å (10–20mer) above the side
+  baseline, so the fitted lobes take out the rings.
+- **Results.** Δ = score(d = 3) − score(d = 2):
+  - A_res (primary): Δ6 = +0.060 [+0.017, +0.102] over 105 molecules and
+    Δapp = +0.028 [−0.038, +0.090] over 38. The DiD is +0.032
+    [−0.047, +0.111] at N ≥ 9 and +0.048 [−0.020, +0.119] at N ≥ 8. The
+    criterion fails.
+  - S_res: Δ6 = +0.049 [+0.020, +0.077] and Δapp = +0.001. The DiD is
+    +0.048 [−0.013, +0.110] at N ≥ 9 and +0.037 [−0.010, +0.086] at
+    N ≥ 8.
+  - In the wider sensitivity window (0.45–0.90 nm), the S DiD is +0.068
+    [+0.007, +0.128] and +0.058 [+0.012, +0.104], and the A DiD at N ≥ 8
+    is +0.069 [+0.001, +0.140]. These windows were declared not to be
+    chosen from, and with 14 correlated comparisons they are reported, not
+    used.
+  - 6-mer S_res by position (Å): 0.42, 0.47, 0.54, 0.51, 0.49, 0.43.
+    10–20mer by d: 0.42, 0.45, 0.45, 0.53.
+- **Reading.** Every side score leans the way a visible acetyl predicts:
+  - in the 6-mer, the K at d = 2 carry less side height than the N at
+    d = 3, while the 10–20mer stay flat between d = 2 and 3;
+  - the size is 0.05–0.07 Å, a tenth of the 0.66 Å blob the experimenters
+    measure on their best images.
+
+  By the declared rule the side blob is not established as a contrast in
+  these Cu(100) runs, and the line stops. Two causes are likely:
+  - many scans lack the tip sharpness that the experimenters need to see
+    acetyls;
+  - fitted lobes with σ⟂ ≈ 0.5 nm absorb part of a blob.
+
+  None of this is tuned further.
+- **What would decide it: the K3N3 sessions.**
+  - The 8 K3N3 scans in `zulip/files/` (27–29 Aug 2026) use the 6-mer
+    imaging conditions: −0.3 V, 5–10 nm frames, 512 px.
+  - In KKKNNN every distance class holds one K and one N, so the edge
+    confound disappears. The two halves differ chemically (KKK against
+    NNN), whereas the halves of NKNNKN are mirror copies.
+  - The squared half-difference per molecule, K3N3 against NKNNKN, tests
+    any N/K observable (amplitude, side blob) without needing the chain
+    direction.
+  - The full raw sessions are needed: 8 scans are too few.
