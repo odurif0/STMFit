@@ -27,6 +27,8 @@ data/
                              visual review (2026-10-21)
     K3N3_Cu100/              K3N3 scans with one whole isolated chain, accepted
                              by eye before any method output (2026-12-11)
+    6mer_Ag111/              (NKN)2 Ag(111) scans with one whole isolated chain,
+                             accepted by eye (campaign AG, 2026-12-11)
 ```
 
 **Rules.**
@@ -47,6 +49,8 @@ data/
     (overview, cut by the frame, unreadable, or a visual-review reason).
     `source` says who decided: `auto`, `validation_utilisateur` (the user) or
     `tri_assistant_aveugle` (the assistant's blind sort).
+  - `benchmarks/chitosan_6mer_ag111_triage.tsv` holds one row per (NKN)2
+    Ag(111) scan: `6mer_Ag111` or discarded with a motif (same sources).
   - `benchmarks/chitosan_k3n3_cu100_triage.tsv` holds one row per K3N3 scan:
     `K3N3_Cu100` or discarded with a motif (`auto` technical triage, then the
     assistant's visual review of the usable scans).
@@ -56,7 +60,7 @@ data/
   julia -t 4 --project=. scripts/grading/report_data_sets.jl --data data \
       --table benchmarks/chitosan_6mer_cu100_triage.tsv --table benchmarks/chitosan_10_20mer_targets.tsv \
       --table benchmarks/chitosan_10_20mer_cu100_triage.tsv --table benchmarks/chitosan_10_20mer_curated.tsv \
-      --table benchmarks/chitosan_k3n3_cu100_triage.tsv
+      --table benchmarks/chitosan_k3n3_cu100_triage.tsv --table benchmarks/chitosan_6mer_ag111_triage.tsv
   ```
 
   This rewrites `sets/` and `INDEX.tsv` (about 40 s). It refuses to run if a
