@@ -4543,3 +4543,63 @@ At N ≥ 8 the last row is −0.037 [−0.115, +0.038].
     contrast of 0.20, 0.15 or 0.10 at 80% power.
   - If spectroscopy is used, it should be dI/dV or I(z) on each unit of
     many molecules, at biases chosen in advance.
+
+### 2026-12-11 — Zulip thread read; experimenters' 10–20mer readings quarantined; declared: side-blob measurement (user, 2026-12-11)
+
+- **Source.** The user added `zulip/` (untracked, third-party material, see
+  its README): the full `Projects > Chitosan Sequencing` thread (1149
+  messages, 2025-02-27 to 2026-12-11) with its attachments.
+- **What the experimenters read, from the thread.**
+  - They read an acetyl (N unit) as a **side blob** next to the sugar ring.
+    On NKN2 its height is 0.66 ± 0.22 Å, and anything under 0.4 Å is "not
+    acetyl" (2025-07-27, Ag(111)).
+  - The rings themselves measure about 2 Å flat and 2.2–2.5 Å upright on
+    Cu(100). Ring brightness follows ring orientation, and the
+    bright/dim alternation along a chain gives its direction (HTDA,
+    2026-12-04).
+  - On Cu(100) acetyls look like a small protrusion from the backbone. On
+    Ag(111) they are clearer.
+  - Mobile impurities (water, hydrogen) can mimic acetyls, so the rule is
+    that a real acetyl does not move between repeat scans (2025-07-25).
+  - A K3N3 (KKKNNN) sample was imaged in August–September 2026. Only 8 of
+    its scans are in `zulip/files/`. It is not in `data/raw/`.
+  - These points explain the earlier results: ring amplitude reads ring
+    orientation, which is why amplitude does not read N/K (open question 7).
+  - The method's unit patches reach ±0.32 nm from the unit centre
+    (`mold_half_nm`, `descriptor_half_nm`), so a blob 0.4–0.7 nm off the
+    axis falls mostly outside them. The side blob was never measured
+    directly.
+- **Quarantine (final-test material, not opened).** The experimenters'
+  sequence readings stay closed until the final test:
+  - `zulip/files/SequenceAnalysis.xlsx`, `chitoanalyse.xlsx`,
+    `_KA_SOLVE.pptx`, `HTDA_analysis.xlsx` and any other per-molecule
+    sequence table;
+  - `data/raw/notes/` (`10_20mer_analysis`, `SequenceAnalysis.xlsx`,
+    `chitosan_manual_annotations.md`, `_KA_SOLVE.pptx`).
+
+  The thread's mass-spectrometry reading of the 10–20mer (dimer steps read
+  as "K1N1") is a composition hypothesis, and no method step may use it.
+- **Declared measurement (exploratory, time box 2026-12-11).** A side-blob
+  score per fitted unit, read from the raw forward Z image (plane
+  subtracted, Å), on runs `k3_6mer_e338ec2` and `acc1020_75dff0f`.
+  - *Profile.* The tangent at unit k runs from unit k−1 to k+1 (one-sided
+    at the ends), with normal n. h(u) is the bilinear height averaged over
+    s ∈ {−0.10, −0.05, 0, 0.05, 0.10} nm along the tangent, for u from
+    −1.3 to 1.3 nm in steps of 0.05 nm. The baseline b is the median of
+    h(u) over |u| ∈ [0.9, 1.3] nm.
+  - *Scores.* L is the mean of h − b over u ∈ [−0.75, −0.35] nm and R the
+    same over [0.35, 0.75] nm. The primary score is A = |R − L|. The
+    secondary score is S = max(L, R). The fixed sensitivity windows are
+    [0.30, 0.60] and [0.45, 0.90] nm. Nothing is chosen from them.
+  - *Test.* Per molecule (track mean, bootstrap over molecules, 4000
+    draws), compute Δ = A(d = 3) − A(d = 2):
+    - in the 6-mer, where d = 3 is N and d = 2 is K, Δ6;
+    - in the accepted 10–20mer at N ≥ 9, Δapp;
+    - and DiD = Δ6 − Δapp.
+  - *Criterion.* An acetyl contrast that the side blob can see predicts
+    Δ6 > 0 and DiD > 0. The observable is called informative if the DiD
+    interval excludes 0 for A. Then a readability estimate and the K3N3
+    check follow as a new declared step. Otherwise the result is recorded
+    and the line stops.
+  - The 6-mer per-position profile (1–6) and the 10–20mer profile by d are
+    reported as well.
