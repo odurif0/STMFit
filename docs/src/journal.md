@@ -4845,3 +4845,46 @@ At N ≥ 8 the last row is −0.037 [−0.115, +0.038].
     `edge_profile.txt`);
   - frozen calls: `results/training_stability_k3n3_75dff0f/` and the
     in-sample 6-mer null `results/training_stability_6mer_self_e338ec2/`.
+
+### 2026-12-11 — K3N3 follow-ups: the edge contrast by session; declared: a half-contrast screen of the per-unit features (time box 2026-12-12)
+
+- **Edge contrast by session** (grouped molecules,
+  `results/k3n3_20261211/edge_by_session.txt`).
+  - The three K3N3 sessions give d2 − d3 = +0.109 (7 molecules), +0.240
+    (4) and +0.165 (2).
+  - The 11 NKNNKN sessions with at least 3 molecules have session means
+    from −0.054 to +0.161 (median +0.075, sd 0.069).
+  - The K3N3 value sits at the top of that range, 10 of 11 sessions
+    below. The position-2 brightness appears in every K3N3 session, so it
+    does not need a K.
+  - Counted by session, the K-specific part is bounded at about +0.07,
+    not +0.005 as with molecules counted as independent across sessions.
+- **Declared screen.**
+  - *Data.* KKKNNN is the only sample at hand whose halves differ
+    chemically.
+  - *Features.* Every per-unit feature already computed by the run
+    (`assignment/features_predictor.tsv`) or by the residual side-blob
+    measurement goes through the half test. The list is closed:
+    - log integrated amplitude, `amp_prominence`, `amp_neighbor_ratio`,
+      `amp_second_diff`, `amp_env_resid_quadratic`;
+    - `sigma_parallel_nm`, `sigma_perp_nm`, |`split_log_skew`|, local
+      spacing (the mean distance along the chain to the neighbours),
+      |`u_nm`|;
+    - |`patch_u_asym_reconstructed`|, `mold_cc_fwd`, `mold_cc_bwd`,
+      `emp_fisher`;
+    - S_res, A_res and the residual centre h0.
+    - Log amplitude, already tested, is shown for reference.
+    - Signed lateral and skew features enter as absolute values, because
+      their sign depends on the scan's chain direction.
+  - *Statistic.* For each feature, the T difference K3N3 − NKNNKN on the
+    grouped molecules (13 against 77), with tracks as a check.
+    One-sided p = the bootstrap share of draws at or below 0 (4000 draws).
+    The effect is in units of the feature's within-molecule sd in NKNNKN.
+  - *Criterion.* A feature is a candidate if its Holm-corrected p is below
+    0.05 over the 17 features **and** the raw half contrast S is also
+    larger in K3N3 (interval above 0). The second condition guards against
+    the null shift seen with the discrete frozen calls.
+  - *Use of a candidate.* A candidate is not a result. It must be
+    confirmed unchanged on K3N3 sessions not used here, those of
+    September–October 2026 to request, and on molecules. The screen
+    tunes nothing in the method.
