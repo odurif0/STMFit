@@ -4481,3 +4481,65 @@ At N ≥ 8 the last row is −0.037 [−0.115, +0.038].
   within-molecule effect. A fair edge comparison needs quality criteria
   that do not look at the ends (the interior, the background, the tip), or
   the user's reference pattern.
+
+### 2026-12-11 — Exploratory: the spectroscopy in the raw data gives no unit-level N/K channel
+
+- **Why.** The user asked to try reading N and K with the data we have
+  (2026-12-11). Topography and shape have been exhausted (open question 7
+  and the entries above). The raw folders also hold spectroscopy that the
+  method never used: 6874 `.dat` files and 14 grid files (`.3ds`).
+  Scripts and outputs are in `results/izspec_20261211/` (untracked:
+  `map_spectra.py`, `read_grids.py`, `plot_grids.py`, `grid_profiles.py`).
+  Everything here is label-free.
+- **Point spectra.**
+  - All are I(z) curves except 38 bias spectra:
+    - `IZspec-Rb` 3686, all in the 10–20mer sessions;
+    - `Tipclean` 1196;
+    - `PS experiment` 962;
+    - `IZofSur` 841;
+    - `IZatomF` 151.
+  - Each spectrum was placed in the latest earlier scan of its folder
+    whose frame contains it.
+    - 4496 of 6836 lie in no scan frame.
+    - Most of the others lie in overview frames over 30 nm. Only 88 lie in
+      frames of 30 nm or less, and only 6 in a scan of the runs.
+    - Those 6 are several nm from the nearest fitted unit, under every
+      frame convention tried.
+  - The spectra are tip preparation, calibration and measurements away
+    from the analysed molecules. None gives a per-unit value.
+- **Grid maps.** Each pixel records the topography and the current at −V
+  and +V, at the height held from the feedback. Two benchmark 6-mer
+  molecules are covered:
+  - 11 March 2024: ±0.1 V, grids 002–004, repeated scans 240311_Cu100058–069;
+  - 14 March 2024: ±0.3 V, grids 003–005, scans 240314_Cu100_033–038.
+
+  Grid 005 of 11 March is corrupted. Grids 006 and 007 of 14 March are
+  incomplete, and their axis fit failed. Each map was projected on the
+  chain axis found from the grid's own topography (band ±0.6 nm,
+  0.1 nm bins). Results for ln |I(+V)/I(−V)|:
+  - ±0.1 V: flat along the chain within about ±0.02 in all three grids,
+    with no modulation at the 0.5 nm unit period. Chain and substrate
+    differ by only about 0.03.
+  - ±0.3 V: a strong lateral asymmetry, about +0.25 on one side of the
+    chain and −0.01 to −0.10 on the other, all along the chain and in all
+    three grids. Along the chain the profile varies between +0.05 and
+    +0.16, with no pattern at positions 2 and 5. The dipole-like
+    left/right pattern looks like an image offset between the two biases,
+    a tip effect rather than a unit property.
+  - Two molecules are too few to say more. Positions 2 and 5 (K) also sit
+    next to the ends, as in all 6-mer data. There are no grids on the
+    10–20mer.
+- **Reading.** The spectroscopy recorded so far does not hold a per-unit
+  observable that could read N and K, and the two gridded molecules show
+  no unit-level pattern. The remaining unused data are the Ag(111) scans
+  (about 180 of the 6-mer, 30 of the 10–20mer). They would test whether
+  the contrast depends on the substrate, but not separate K from the edge,
+  since the 6-mer pattern and the confound stay the same.
+  - A reading of N and K still needs a control with K away from the ends
+    (for example a second 6-mer such as NNKKNN), or homo-oligomers
+    co-deposited and imaged in one frame.
+  - The 6-mer between-molecule sd of d2 − d3 (0.207) sets the size of such
+    a control: about 17, 30 or 68 molecules per sequence to detect a
+    contrast of 0.20, 0.15 or 0.10 at 80% power.
+  - If spectroscopy is used, it should be dI/dV or I(z) on each unit of
+    many molecules, at biases chosen in advance.
