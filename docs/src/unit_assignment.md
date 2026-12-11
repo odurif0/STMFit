@@ -2,9 +2,12 @@
 
 Chitosan is a β-(1→4) copolymer of GlcN (glucosamine, K) and GlcNAc
 (N-acetylglucosamine, N). The method assigns every fitted lobe one of two
-physical classes, 0 (dimmer) or 1 (brighter). Which class, if either, is GlcNAc
-is not established: on the NKNNKN control the brighter class falls on the two
-GlcN (positions 2 and 5), which are also the units next to the chain ends.
+physical classes, 0 (dimmer) or 1 (brighter). Neither class is GlcN or GlcNAc.
+On the NKNNKN control the brighter class falls on the two GlcN (positions 2 and
+5), which are also the second units from each end. On the KKKNNN control
+(2026-12-11) it falls on positions 2 and 5 as well, the first a GlcN and the
+second a GlcNAc: the brighter class marks the position next to the end, not
+the chemistry (journal, 2026-12-11).
 Counting (`N_selected`) and assignment are separate stages; assignment works at
 the final molecule-consensus counts.
 

@@ -3,9 +3,12 @@
 Label-free analysis of STM images of molecular chains (chitosan on Cu(100)):
 count the units of each chain, locate them, and assign each unit to one of two
 physical classes (0 = dimmer, 1 = brighter) with an explicit uncertainty,
-starting from raw Nanonis `.sxm` scans. The chemical identity of the classes
-(GlcN or GlcNAc) is not established: on the 6-mer control the brighter class
-falls on the two GlcN (journal, 2026-10-22).
+starting from raw Nanonis `.sxm` scans. The classes do not read GlcN against
+GlcNAc. On the NKNNKN 6-mer the brighter class falls on the two GlcN, which are
+the second units from each end. On the KKKNNN control it falls on the second
+unit from each end too, where one end holds a GlcN and the other a GlcNAc
+(journal, 2026-12-11). The brighter class marks a position, not a chemistry.
+Counts and positions are the measured outputs.
 
 ## Current method and benchmark result
 
@@ -62,7 +65,11 @@ any figure; exact chains went from 88 to 85 while errors went from 94 to 89),
 for their long-chain counts. Since 2026-09-30 the fits are deterministic:
 identical runs give identical outputs. **Limits:** in the NKNNKN control the two GlcN sit next to the chain
 ends, so the brighter class coincides with both GlcN and edge adjacency, and
-benchmark accuracy is not chemical validation. The former naming rule
+benchmark accuracy is not chemical validation. The KKKNNN control
+(2026-12-11) separates the two: the second unit from each end is bright
+whether it is GlcN or GlcNAc, the two halves of KKKNNN do not differ in any
+per-unit feature, and a uniform GlcN/GlcNAc amplitude contrast above about
+11–13% is excluded. The former naming rule
 "brighter = GlcNAc" is contradicted by the control. The assignment's benchmark
 signal is the contrast with the dimmer terminal lobe. Without it, amplitude is
 only weakly higher at GlcN than at interior GlcNAc (AUC ≤ 0.66) and the DFT

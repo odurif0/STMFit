@@ -3,8 +3,9 @@
 STMFit reconstructs molecular chains from raw STM images without labels. It
 counts the units of each chain, locates them, and assigns each unit to one of
 two physical classes (0 = dimmer, 1 = brighter) with an explicit posterior
-uncertainty. The chemical identity of the classes is not established. The
-reference system is chitosan on Cu(100).
+uncertainty. The classes mark a position, not a chemistry: on the KKKNNN control
+the brighter class falls on the second unit from each end, GlcN or GlcNAc
+alike (2026-12-11). The reference system is chitosan on Cu(100).
 
 ## Current state (2026-10-25)
 
@@ -45,8 +46,13 @@ What this does and does not establish:
   calibrated ([Calibration](calibration.md)).
 - NKNNKN (N = GlcNAc, K = GlcN) places its two GlcN next to the chain ends.
   The brighter class falls on them, which contradicts the former naming rule
-  "brighter = GlcNAc", and edge adjacency and chemistry are confounded. A
-  control molecule with another sequence is needed for chemical validation.
+  "brighter = GlcNAc", and edge adjacency and chemistry are confounded. The
+  KKKNNN control (2026-12-11, 13–19 molecules) separates them. The second
+  unit from each end is bright whether it holds GlcN or GlcNAc, and the
+  frozen assignment calls `.#..#.` on KKKNNN. No per-unit feature separates
+  the KKK and NNN halves, and a uniform amplitude contrast above about
+  11–13% is excluded. The experimenters read GlcNAc from a lateral acetyl
+  protrusion, which these Cu(100) images do not resolve.
 - The unknown 10–20mer application runs. Its chain lengths are not known
   (the experimenters' length readings are a comparison, not a truth), and its
   unit calls do not match their acetylation readings beyond chance. Nothing
