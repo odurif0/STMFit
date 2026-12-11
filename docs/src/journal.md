@@ -4920,3 +4920,42 @@ At N ≥ 8 the last row is −0.037 [−0.115, +0.038].
     Ag(111));
   - more K3N3 molecules;
   - homo-oligomers.
+
+### 2026-12-11 — Declared campaign AG: a label-free acetyl side-blob observable on Ag(111) (user approval, 2026-12-11; time box until 2026-12-12)
+
+- **Why.**
+  - The experimenters see the acetyls as lateral protrusions, clearest on
+    Ag(111), where they measured 0.66 ± 0.22 Å on NKN2 in July 2025.
+  - `data/raw/NKN2` holds those six Ag(111) sessions (286 scans, 2–20 July
+    2025), never triaged or run.
+  - `data/raw/10_20mer` holds 113 Ag(111) scans (2–9 December 2025).
+  - On Cu(100) the side blob is not resolved (side-blob entries), and the
+    ring brightness is positional (K3N3).
+- **Prediction that partly breaks the edge confound.** Let d1, d2, d3 be
+  the mean side scores by distance class.
+  - In NKNNKN an acetyl puts side blobs on the N at d1 and d3 and none on
+    the K at d2, so V = (d1 + d3)/2 − d2 > 0.
+  - The positional ring brightness has d2 high, the other sign.
+  - On the Cu(100) 6-mer (grouped, 72 molecules): S_res gives V = +0.001
+    [−0.023, +0.025], sd 0.105; A_res gives −0.050 [−0.083, −0.016].
+- **Steps.**
+  1. Technical triage of the 286 Ag(111) 6-mer scans
+     (`catalog_sxm_candidates.jl`).
+  2. Visual review of the usable ones by the assistant, before any method
+     output, with the 6-mer criteria. Decisions go to
+     `benchmarks/chitosan_6mer_ag111_triage.tsv`, set `6mer_Ag111`.
+  3. The promoted method, unchanged, on Viper. Its physical parameters are
+     calibrated on Cu(100). If counting fails on Ag(111), that is recorded
+     and nothing is retuned in this campaign.
+  4. The residual side-blob measurement (variant B), unchanged, on
+     molecules with N_final = 6, grouped by the 6 nm rule.
+- **Criterion.** S_res is primary.
+  - Informative if V(Ag) > 0 with its interval above 0 **and**
+    V(Ag) − V(Cu) > 0 with its interval above 0, bootstrap over molecules.
+  - A_res and the per-position profile are reported.
+  - If informative, the next declared step applies the observable,
+    unchanged, to the 10–20mer Ag(111) scans. Otherwise the campaign stops
+    there.
+  - The 6-mer Ag(111) is NKNNKN, so success shows a side-blob pattern of
+    the sign an acetyl predicts. It does not show GlcNAc deep inside a
+    chain.
