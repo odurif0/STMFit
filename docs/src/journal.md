@@ -4436,28 +4436,29 @@ aggregates, cut molecules and non-chitosan objects stay out.
   in some keep reasons), and the edge contrast d2 − d3 is measured at the
   ends. The 6-mer was selected by people on other criteria.
 - **Checks** (log amplitude; 6-mer `k3_6mer_e338ec2`: 105 molecules, d2 − d3
-  +0.037; analysis code in `results/did_20261211/`, untracked).
-  - Subsets of the accepted scans (new run, N ≥ 9; N ≥ 8 in brackets):
+  +0.037; analysis code in `results/did_20261211/`, untracked). Subsets of
+  the accepted scans (new run, N ≥ 9; molecules at N ≥ 8 in brackets):
 
-    | 10–20mer subset | molecules | d2 − d3 | difference 6-mer − 10–20mer |
-    |---|---:|---|---|
-    | all accepted | 38 (48) | +0.094 | −0.058 [−0.135, +0.014] |
-    | user keeps and curated only (not the assistant's rules) | 14 (17) | +0.147 | −0.110 [−0.268, +0.021] |
-    | assistant keeps whose reason names an end, head or top | 12 (13) | +0.171 | −0.135 [−0.258, −0.024] |
-    | assistant keeps whose reason names none | 22 (31) | +0.049 | −0.012 [−0.104, +0.070] |
-    | user, curated and end-neutral assistant keeps | 31 (42) | +0.066 | −0.030 [−0.117, +0.050] |
+| 10–20mer subset | molecules | d2 − d3 | difference 6-mer − 10–20mer |
+|---|---:|---|---|
+| all accepted | 38 (48) | +0.094 | −0.058 [−0.135, +0.014] |
+| user keeps and curated only (not the assistant's rules) | 14 (17) | +0.147 | −0.110 [−0.268, +0.021] |
+| assistant keeps whose reason names an end, head or top | 12 (13) | +0.171 | −0.135 [−0.258, −0.024] |
+| assistant keeps whose reason names none | 22 (31) | +0.049 | −0.012 [−0.104, +0.070] |
+| user, curated and end-neutral assistant keeps | 31 (42) | +0.066 | −0.030 [−0.117, +0.050] |
 
-    At N ≥ 8 the last row is −0.037 [−0.115, +0.038].
-  - Same molecule, accepted minus rejected scans (440-scan run): +0.078
-    [−0.098, +0.261] over 10 molecules at N ≥ 9, +0.115 [−0.018, +0.239]
-    over 16 at N ≥ 8, and +0.161 [+0.030, +0.292] over 21 at N ≥ 7.
-  - The gap is not a count offset. Restricted to scans whose own count
-    equals the molecule's final count, it is +0.136 [+0.017, +0.251] over
-    17 molecules at N ≥ 7.
-  - 6-mer: stricter selection does not raise d2 − d3. Elite scans give
-    +0.014 [−0.053, +0.077] (49 molecules) and the others +0.063; elite v2
-    gives +0.008, the others +0.042; rule-accepted +0.031, the others
-    +0.043.
+At N ≥ 8 the last row is −0.037 [−0.115, +0.038].
+
+- Same molecule, accepted minus rejected scans (440-scan run): +0.078
+  [−0.098, +0.261] over 10 molecules at N ≥ 9, +0.115 [−0.018, +0.239]
+  over 16 at N ≥ 8, and +0.161 [+0.030, +0.292] over 21 at N ≥ 7.
+- The gap is not a count offset. Restricted to scans whose own count
+  equals the molecule's final count, it is +0.136 [+0.017, +0.251] over
+  17 molecules at N ≥ 7.
+- 6-mer: stricter selection does not raise d2 − d3. Elite scans give
+  +0.014 [−0.053, +0.077] (49 molecules) and the others +0.063; elite v2
+  gives +0.008, the others +0.042; rule-accepted +0.031, the others
+  +0.043.
 - **Reading.**
   - The note holds. Within the same molecule, the images the sort accepts
     show more end contrast than those it rejects, and keeps whose reason
