@@ -4683,3 +4683,55 @@ At N ≥ 8 the last row is −0.037 [−0.115, +0.038].
     any N/K observable (amplitude, side blob) without needing the chain
     direction.
   - The full raw sessions are needed: 8 scans are too few.
+
+### 2026-12-11 — Declared: K3N3 control, half-contrast test (user supplied the data, 2026-12-11; time box until 2026-12-12)
+
+- **Data.** `data/raw/K3N3/`: 71 scans from three Cu(100) sessions on 27, 28
+  and 29 August 2026, all at −0.3 V. They include 26 overviews of 20 nm or
+  more and about 45 close-ups of 5–10 nm, many repeating the same molecule.
+  The thread says the K3N3 imaging went on into October 2026, so later
+  sessions may exist.
+- **Why this sample.** KKKNNN puts one K and one N at every distance from
+  the ends. A difference between the two halves of a molecule is then a
+  K/N difference, free of the edge confound of NKNNKN. The NKNNKN halves
+  are mirror copies (NKN|NKN), so the 6-mer run gives the null.
+- **Selection, before any method output.**
+  - `catalog_sxm_candidates.jl` does the technical triage (overview above
+    20 nm, unreadable, molecule cut by the frame).
+  - The assistant then reviews the usable scans by eye, with the criteria
+    of the 6-mer and 10–20mer triage: several objects, folded or crossed,
+    tip artefact, no molecule, cut chain, uncertain.
+  - The ends are judged only for being inside the frame, not for their
+    look.
+  - Decisions go to `benchmarks/chitosan_k3n3_cu100_triage.tsv`, set
+    `K3N3_Cu100`.
+- **Run.** The promoted method, unchanged, on Viper (count config
+  `config/chitosan_unified_hybrid.toml`, as in `k3_6mer_e338ec2`).
+- **Test.** The grading-side script `results/k3n3_20261211/half_test.py`
+  is the only place that knows the sample.
+  - *Molecules.* Tracks with N_final = 6. Units are aligned across scans
+    by `physical_lobe`, their rank along a fixed absolute axis.
+  - *Observable.* x_r, r = 1…6, is the track mean of the observable.
+    a_i = x_i − x_{7−i}, i = 1…3.
+  - *Statistic.* S = (a1 + a2 + a3)²/3 is the half contrast and
+    Q = |a|² − S holds the two null contrasts. T = S − Q/2 has zero
+    expectation under independent noise of any per-position variance.
+    A K/N contrast c gives T = 3c² in KKKNNN and 0 in NKNNKN.
+  - *Primary.* Log amplitude minus the scan median: the mean T of K3N3
+    minus the mean T of NKNNKN, bootstrap over molecules (4000 draws). It
+    is informative if the interval excludes 0. Otherwise the upper end
+    bounds |c| as √(upper/3).
+  - *Secondary, reported only.* The same test on the residual side-blob
+    score S_res, and on the frozen 6-mer assignment if it applies.
+  - *Diagnostic.* G² = (a3 − a1)² is a gradient along the chain, null in
+    both sequences. A larger G² in K3N3 would make a positive T
+    ambiguous.
+  - *By-product, graded.* The share of K3N3 molecules counted at 6.
+- **Calibration on NKNNKN** (`k3_6mer_e338ec2`, 89 molecules, done before
+  any K3N3 output).
+  - Amplitude T = −0.035 [−0.072, +0.004], sd per molecule 0.18.
+  - S_res T = +0.033 [−0.013, +0.076], 83 molecules.
+- **Power.** With 10 / 15 / 20 K3N3 molecules, 80% power needs
+  |c| ≈ 0.24 / 0.22 / 0.20 in log amplitude, a K/N amplitude difference of
+  about 20–25%. The 6-mer edge contrast d2 − d3 is about 0.1. A null result
+  bounds |c| and does not show that N/K is unreadable.
