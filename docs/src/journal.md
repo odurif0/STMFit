@@ -181,7 +181,10 @@ empirical templates; 10–20mer outputs not validated.
    A uniform K/N amplitude contrast above |c| ≈ 0.11–0.13 is excluded.
    Reading N/K needs another observable, such as the experimenters'
    acetyl side blob, which these Cu(100) images do not resolve (side-blob
-   entries, 2026-12-11).
+   entries, 2026-12-11). On the Ag(111) 6-mer (campaign AG) only 46 of 286 scans
+   show an isolated chain, and the Cu(100) counting overcounts them by one,
+   leaving 2 molecules: not testable without an Ag(111) counting
+   calibration.
 2. **Long-chain counting vs assignment geometry.** The capped support rule
    (`half_maximum_cap`, 2026-09-30) fixes long-chain supports. Mean
    |N − N_manual| drops from 1.33 to 0.92, and `251206_013` goes from 4 to 11
@@ -4959,3 +4962,33 @@ At N ≥ 8 the last row is −0.037 [−0.115, +0.038].
   - The 6-mer Ag(111) is NKNNKN, so success shows a side-blob pattern of
     the sign an acetyl predicts. It does not show GlcNAc deep inside a
     chain.
+
+### 2026-12-11 — Campaign AG result: counting fails on Ag(111) with the Cu(100) parameters; 2 molecules left for the side-blob test; stopped as declared
+
+- **Run.** `ag6_75dff0f`: the promoted method, unchanged, on the 46 accepted
+  Ag(111) 6-mer scans. Viper job 14091936 ran on 16 CPUs in 21 min.
+  Fetched to `results/ag6_75dff0f/` (untracked).
+- **Counting (graded, N = 6).**
+  - Per scan: 16 of 46 at 6, 27 at 7, 2 at 8, 1 at 3.
+  - By track: 3 of 14 at 6.
+  - Grouped molecules (6 nm rule): 2 of 9 at 6, 6 at 7, 1 at 3.
+  - The counting parameters, calibrated on Cu(100), mostly add one unit on
+    Ag(111). As declared, nothing was retuned.
+- **Side-blob test.** `results/ag_20261211/ag_test.py`, output
+  `ag_test.txt`; molecules with N_final = 6.
+  - Only 2 grouped molecules qualify, so the test is not informative.
+  - For the record, V(Ag) is −0.12 for S_res and −0.18 for A_res. Both
+    molecules have d2 the highest side score (S_res by aligned position:
+    0.44, 0.69, 0.55, 0.57, 0.56, 0.46), the sign of the positional
+    profile and not of an acetyl. The bootstrap intervals over two
+    molecules mean nothing.
+- **Reading.**
+  - Of the 160 usable Ag(111) 6-mer scans, 46 show one isolated chain. The
+    rest are aggregates, rafts, crossed or folded chains and chain pairs.
+  - On those 46 the Cu(100) counting overcounts by one.
+  - An Ag(111) side-blob observable cannot be tested on these data without
+    a counting calibration for Ag(111). That would be a new declared
+    campaign, and the 6-mer labels must not set it.
+  - The 10–20mer Ag(111) step is not run.
+  - Reading N/K now depends on new data: more K3N3 molecules,
+    homo-oligomers, or K3N3 imaged where the acetyls are resolved.
