@@ -4603,3 +4603,38 @@ At N ≥ 8 the last row is −0.037 [−0.115, +0.038].
     and the line stops.
   - The 6-mer per-position profile (1–6) and the 10–20mer profile by d are
     reported as well.
+
+### 2026-12-11 — Side-blob measurement, variant A (raw profile): not informative; one residual variant declared
+
+- **Run.** `results/sideblob_20261211/` (untracked: `side_blob.py`,
+  `analyze.py`, `units.tsv`, `analysis.txt`). It covers 2878 units of the
+  6-mer and 2038 units of the accepted 10–20mer. The median unit centre
+  stands 1.58 Å (6-mer) and 1.41 Å (10–20mer) above the side baseline.
+- **Results.** Δ = score(d = 3) − score(d = 2); molecules at N ≥ 9,
+  with the N ≥ 8 DiD in brackets:
+
+  | score | Δ6 (105 mol.) | Δapp (38 mol.) | DiD |
+  |---|---|---|---|
+  | A (primary) | +0.059 [−0.012, +0.131] | +0.090 [−0.022, +0.198] | −0.030 [−0.164, +0.103] (+0.031) |
+  | S | +0.095 [+0.049, +0.140] | +0.034 [−0.034, +0.101] | +0.061 [−0.022, +0.143] (+0.065 [−0.004, +0.134]) |
+
+  The sensitivity windows give the same picture: A DiD between −0.042
+  and +0.037, S DiD between +0.057 and +0.065, and no interval excludes 0.
+  - 6-mer by position, S in Å: 0.92, 1.21, 1.31, 1.34, 1.25, 0.95
+    (N K N N K N).
+  - 10–20mer by d, S: 0.90, 1.16, 1.19, 1.25.
+  - Both rise towards the middle of the chain.
+- **Reading.** By the declared criterion, variant A is not informative.
+  Its windows mostly sample the flank of the ring itself (about 1 Å at
+  0.35–0.75 nm). A also follows the zigzag of the unit centres around the
+  line through their neighbours, so the design does not isolate a blob.
+  That limit was seen only after the results.
+- **Declared variant B, the only one, fixed before it is run.**
+  - Same profiles, taken from the residual image: the plane-subtracted
+    raw Z minus the fitted lobes of `scan_geometry.tsv`. Each lobe is an
+    elliptical Gaussian with `amplitude` (nm → Å), `sigma_parallel_nm`
+    and `sigma_perp_nm`, aligned with the scan axis `axis_x`, `axis_y`.
+    The baseline is still the local median at |u| ≥ 0.9 nm.
+  - Scores A_res = |R − L| and S_res = max(L, R) on the same windows.
+  - Same test and the same criterion: the DiD interval of A_res excludes 0.
+  - If B fails as well, the side-blob line stops.
