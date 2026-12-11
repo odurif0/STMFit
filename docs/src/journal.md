@@ -4370,3 +4370,53 @@ aggregates, cut molecules and non-chitosan objects stay out.
   - Any 10–20mer N/K pattern must come from a frozen assignment (open
     questions 8 and 11), and its robustness has to be reported. The
     transductive calls of one run cannot serve as that pattern.
+
+### 2026-12-11 — Frozen 6-mer assignment on the accepted 10–20mer run: calls invariant across runs; per-unit robustness reported
+
+- **Run.** `scripts/grading/report_training_stability.jl` was run with the
+  6-mer run `k3_6mer_e338ec2` and `config/unit_assignment_frozen_labelfree.toml`.
+  - It was applied once to `acc1020_75dff0f` and once to the 440-scan
+    `k3_1020_e338ec2`.
+  - Outputs: `results/training_stability_{acc1020_75dff0f,k3_1020_e338ec2}/`.
+  - The 6-mer accuracies of the 20 models are unchanged
+    (same 6-mer run).
+  - `scripts/data/list_application_sequences.jl` then produced
+    `results/sequences_acc1020_75dff0f/`: the sequences of the 255 scans,
+    each unit with its robustness.
+  - All outputs are untracked.
+- **Invariance.** On the 2017 lobes that both runs fit identically, the
+  frozen model's calls agree 95.6% (`full`; 95.4% `full_cap1`, 95.8%
+  `rand_scans_s1`).
+  - The share of models calling a unit bright correlates at 0.92 between
+    runs (mean absolute difference 0.04).
+  - The robustness class is the same for 94% of the units.
+  - The transductive method agrees on 39.6% of the same lobes (entry
+    above).
+  - The application bright fraction is 37.9% for `full` and ranges from
+    17.9% to 41.6% over the 20 models. On the old run it was 36.8% and
+    18.1–40.0%.
+- **Robustness by distance to the nearest end** (2066 lobes, threshold 0.8
+  of the models; `.` = dim, `#` = bright, `~` = unstable):
+
+  | distance | dim (`.`) | bright (`#`) | unstable (`~`) |
+  |---|---:|---:|---:|
+  | d = 1 | 86% | 2% | 12% |
+  | d = 2 | 34% | 45% | 21% |
+  | d = 3 | 75% | 11% | 14% |
+  | d ≥ 4 | 67% | 10% | 22% |
+
+  - By molecule (75 tracks, 600 units): 68% `.`, 18% `#`, 14% `~`.
+  - Over the 183 interior units (d ≥ 3) of the 30 molecules with N ≥ 9:
+    132 `.`, 24 `#` (13%), 27 `~`.
+- **Reading.**
+  - The frozen assignment gives the same call to a 10–20mer unit whichever
+    other scans enter the run, which the transductive method does not
+    (39.6%).
+  - Its calls still follow the 6-mer position code. The bright calls sit at
+    d = 2, where the control has its K, and only 13% of interior units are
+    robustly bright.
+  - Since the edge profile and the variance ratio show no unit-level
+    structure beyond that of the core N, these interior bright calls are not
+    evidence of K. The sequences table is the application report the
+    strategy asks for: every unit with its robustness, to compare with the
+    user's reference pattern when it comes.
