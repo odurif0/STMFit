@@ -4888,3 +4888,35 @@ At N ≥ 8 the last row is −0.037 [−0.115, +0.038].
     confirmed unchanged on K3N3 sessions not used here, those of
     September–October 2026 to request, and on molecules. The screen
     tunes nothing in the method.
+
+### 2026-12-11 — K3N3 feature screen: no candidate; no per-unit feature of the run separates the KKK and NNN halves
+
+- **Run.** `results/k3n3_20261211/screen.py`, output `screen.txt`
+  (untracked). 17 features, grouped molecules (13 K3N3 against 77
+  NKNNKN, 11 against 72 for the side-blob scores), with tracks as a
+  check.
+- **Result.** No candidate.
+  - The smallest Holm-corrected p, grouped:
+    `amp_env_resid_quadratic` 0.076, `amp_prominence` and
+    `amp_second_diff` 0.120 (identical values), `amp_neighbor_ratio`
+    0.322. Every other feature is at 0.73 or above.
+  - For those four amplitude-derived features the raw half contrast S is
+    not larger in K3N3, between −0.0064 and +0.0006, and for
+    `amp_neighbor_ratio` it is below 0.
+  - Their T excess thus comes from the null contrasts Q, the structure
+    already seen with the discrete frozen calls, not from a difference
+    between the halves.
+  - The tracks check gives no Holm p below 0.22.
+- **Bounds.** The upper end of the T difference corresponds to a uniform
+  contrast of 0.5–1.5 within-molecule sd of NKNNKN, depending on the
+  feature (`cmax/sd` column). Contrasts larger than about one sd are
+  excluded for most features. Smaller ones are not tested at 13 molecules.
+- **Reading.** On these Cu(100) images neither the fitted amplitude, the
+  shape, the spacing, the lateral asymmetry, the molds nor the residual
+  side height separates KKK from NNN. With the positional bright class,
+  the current per-unit observables carry no N/K signal that this control
+  can detect. Further progress needs other data:
+  - sessions where the experimenters see the acetyls (sharp or CO tips,
+    Ag(111));
+  - more K3N3 molecules;
+  - homo-oligomers.
