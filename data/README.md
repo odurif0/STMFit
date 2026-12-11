@@ -10,6 +10,7 @@ data/
   raw/           one copy of every raw file, by sample then session; never edited
     NKN2/<session>/      6-mer (NKN)2: Cu(100) 2024 and 2025, Ag(111) 2025
     10_20mer/<session>/  10-20mer sessions, Cu(100) and Ag(111)
+    K3N3/<session>/      KKKNNN 6-mer control, Cu(100), 27-29 Aug 2026 (user, 2026-12-11)
     notes/               SequenceAnalysis.xlsx, manual annotations, slides, profiles;
                          10_20mer_analysis/: the experimenters' acetylation readings
                          (deck, local table acetylation_readings.tsv, never tracked)
@@ -24,6 +25,8 @@ data/
                              blind sort of the undecided run scans (2026-12-11)
     10_20mer_candidates/     usable Cu(100) 10-20mer scans still awaiting the
                              visual review (2026-10-21)
+    K3N3_Cu100/              K3N3 scans with one whole isolated chain, accepted
+                             by eye before any method output (2026-12-11)
 ```
 
 **Rules.**
@@ -44,12 +47,16 @@ data/
     (overview, cut by the frame, unreadable, or a visual-review reason).
     `source` says who decided: `auto`, `validation_utilisateur` (the user) or
     `tri_assistant_aveugle` (the assistant's blind sort).
+  - `benchmarks/chitosan_k3n3_cu100_triage.tsv` holds one row per K3N3 scan:
+    `K3N3_Cu100` or discarded with a motif (`auto` technical triage, then the
+    assistant's visual review of the usable scans).
 - To change a decision, edit the table, then rebuild:
 
   ```bash
   julia -t 4 --project=. scripts/grading/report_data_sets.jl --data data \
       --table benchmarks/chitosan_6mer_cu100_triage.tsv --table benchmarks/chitosan_10_20mer_targets.tsv \
-      --table benchmarks/chitosan_10_20mer_cu100_triage.tsv --table benchmarks/chitosan_10_20mer_curated.tsv
+      --table benchmarks/chitosan_10_20mer_cu100_triage.tsv --table benchmarks/chitosan_10_20mer_curated.tsv \
+      --table benchmarks/chitosan_k3n3_cu100_triage.tsv
   ```
 
   This rewrites `sets/` and `INDEX.tsv` (about 40 s). It refuses to run if a
