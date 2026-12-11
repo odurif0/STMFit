@@ -63,8 +63,10 @@ the chain over repeated scans (2026-10-04).
   selected (`benchmarks/chitosan_10_20mer_curated.tsv`); 865 candidates
   remain. On 2026-12-11 the 331 undecided scans of the 10–20mer runs were
   sorted blind by the assistant (tested against the user's decisions: 95 of
-  100). 251 run scans are accepted (lists in `results/triage_ai_20261211/`,
-  untracked; not yet in `benchmarks/`).
+  100). 255 run scans are accepted (19 curated and set
+  `10_20mer_accepted`, recorded in the triage table). The sort judged the
+  chain ends, so measurements at the ends depend on it (selection check,
+  2026-12-11).
 - Decoupled supports (2026-10-25, promoted): counting on the capped support
   and geometry on the legacy one remove the truncated 10–20mer supports. The
   counts are closer to the experimenters' length readings (mean |ΔN| 1.47 →
@@ -157,11 +159,15 @@ empirical templates; 10–20mer outputs not validated.
    On the 251 accepted scans (user, curated, and a blind visual sort tested
    against the user, 2026-12-11; 38 molecules at N ≥ 9), the 10–20mer
    d2 − d3 is +0.094 [+0.034, +0.160], above the control's +0.037
-   (difference −0.058 [−0.135, +0.014]). Still under unbiased ends and
-   equal edge profiles: a brighter K is excluded (c ≤ 0.014 / (1 − Δp)),
-   and a dimmer one up to 0.135 is not (reading ≤ 68%). A fresh run on the
-   accepted scans (`acc1020_75dff0f`) gives the same: +0.094, difference
-   −0.057 [−0.135, +0.015].
+   (difference −0.058 [−0.135, +0.014]); a fresh run on the accepted scans
+   (`acc1020_75dff0f`) gives the same. But the sort judged the chain ends,
+   and within the same molecules the accepted scans show a larger d2 − d3
+   than the rejected ones (selection check, 2026-12-11). The accepted-scan
+   value therefore depends on the selection, and "a brighter K is excluded"
+   is withdrawn. Over unselected, accepted and end-neutral subsets the
+   difference lies between −0.06 and 0, with intervals within about
+   [−0.14, +0.07]: no contrast readable at 80% (0.24) unless Δp is large,
+   and the sign of a small contrast is open.
 2. **Long-chain counting vs assignment geometry.** The capped support rule
    (`half_maximum_cap`, 2026-09-30) fixes long-chain supports. Mean
    |N − N_manual| drops from 1.33 to 0.92, and `251206_013` goes from 4 to 11
@@ -4272,6 +4278,8 @@ aggregates, cut molecules and non-chitosan objects stay out.
   - The bright class of the 6-mer benchmark is still the edge position, not
     K. The exploratory bound |c| ≤ 0.067 is superseded: it rested on scans
     that diluted the edge profile.
+  - Withdrawn the same day (selection check below): the sort judged the
+    ends, and the accepted-scan value depends on it.
 - **Limits.**
   - The sort judges image quality and resemblance to the 6-mer chains,
     not the compound. Its blind test held few February scans, which are
@@ -4420,3 +4428,55 @@ aggregates, cut molecules and non-chitosan objects stay out.
     evidence of K. The sequences table is the application report the
     strategy asks for: every unit with its robustness, to compare with the
     user's reference pattern when it comes.
+
+### 2026-12-11 — Selection check: the visual sort judged the chain ends, and the edge contrast depends on it; "a brighter K is excluded" withdrawn
+
+- **Trigger.** A review note: the sort kept or rejected scans partly on how
+  their ends looked (bulky, branched or looped heads rejected; "bright end"
+  in some keep reasons), and the edge contrast d2 − d3 is measured at the
+  ends. The 6-mer was selected by people on other criteria.
+- **Checks** (log amplitude; 6-mer `k3_6mer_e338ec2`: 105 molecules, d2 − d3
+  +0.037; analysis code in `results/did_20261211/`, untracked).
+  - Subsets of the accepted scans (new run, N ≥ 9; N ≥ 8 in brackets):
+
+    | 10–20mer subset | molecules | d2 − d3 | difference 6-mer − 10–20mer |
+    |---|---:|---|---|
+    | all accepted | 38 (48) | +0.094 | −0.058 [−0.135, +0.014] |
+    | user keeps and curated only (not the assistant's rules) | 14 (17) | +0.147 | −0.110 [−0.268, +0.021] |
+    | assistant keeps whose reason names an end, head or top | 12 (13) | +0.171 | −0.135 [−0.258, −0.024] |
+    | assistant keeps whose reason names none | 22 (31) | +0.049 | −0.012 [−0.104, +0.070] |
+    | user, curated and end-neutral assistant keeps | 31 (42) | +0.066 | −0.030 [−0.117, +0.050] |
+
+    At N ≥ 8 the last row is −0.037 [−0.115, +0.038].
+  - Same molecule, accepted minus rejected scans (440-scan run): +0.078
+    [−0.098, +0.261] over 10 molecules at N ≥ 9, +0.115 [−0.018, +0.239]
+    over 16 at N ≥ 8, and +0.161 [+0.030, +0.292] over 21 at N ≥ 7.
+  - The gap is not a count offset. Restricted to scans whose own count
+    equals the molecule's final count, it is +0.136 [+0.017, +0.251] over
+    17 molecules at N ≥ 7.
+  - 6-mer: stricter selection does not raise d2 − d3. Elite scans give
+    +0.014 [−0.053, +0.077] (49 molecules) and the others +0.063; elite v2
+    gives +0.008, the others +0.042; rule-accepted +0.031, the others
+    +0.043.
+- **Reading.**
+  - The note holds. Within the same molecule, the images the sort accepts
+    show more end contrast than those it rejects, and keeps whose reason
+    names an end carry most of the excess. The 6-mer selection does not
+    act this way, so the two sides are not selected alike.
+  - The data cannot tell whether the sort reveals a contrast that folds
+    and bulky heads blur, or picks images that show one.
+  - So "a brighter K is excluded" (entries above) is withdrawn.
+  - What stands across the unselected run (+0.001), the accepted scans
+    (−0.058) and the end-neutral subset (−0.030): the difference stays
+    between −0.06 and 0, with intervals within about [−0.14, +0.07]. No
+    contrast readable at 80% (0.24) under Δp ≤ 0.5, and the sign of a small
+    one is open.
+  - The interior variance test (d ≥ 3) does not use the ends and still
+    shows no excess (0.88 [0.39, 1.82]).
+- **Not run.** The note suggests sorting the 6-mer with the same rules. That
+  would not be a symmetric control: the main rejection reasons (folded,
+  bulky or branched heads of long chains) hardly occur on a 6-unit chain,
+  so the sort would change the 6-mer little and would not touch the
+  within-molecule effect. A fair edge comparison needs quality criteria
+  that do not look at the ends (the interior, the background, the tip), or
+  the user's reference pattern.
