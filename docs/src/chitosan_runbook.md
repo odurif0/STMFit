@@ -67,6 +67,9 @@ full146 run takes about 1.5 h on 4 CPUs (MaxRSS about 5 GB). Long chains
 count more slowly. The 255 accepted 10–20mer scans took 3 h 23 on a whole
 node (2026-12-11), and timed out at 3 h on 4 shared cores. Ask for
 `--time=05:00:00` or more for 10–20mer runs.
+The 39 K3N3 scans took 23 min on 16 CPUs of the small partition with
+`STMFIT_COUNT_SHARDS=16` (2026-12-11), when a whole node was estimated 5.5 h
+away: check `sbatch --test-only` and prefer a smaller shape that backfills.
 
 ## Verify and grade
 

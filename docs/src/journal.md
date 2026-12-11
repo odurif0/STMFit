@@ -67,6 +67,9 @@ the chain over repeated scans (2026-10-04).
   `10_20mer_accepted`, recorded in the triage table). The sort judged the
   chain ends, so measurements at the ends depend on it (selection check,
   2026-12-11).
+- K3N3 control (2026-12-11): `data/raw/K3N3` (71 scans, 27–29 Aug 2026,
+  supplied by the user), 39 accepted by eye in set `K3N3_Cu100`
+  (`benchmarks/chitosan_k3n3_cu100_triage.tsv`); run `k3n3_75dff0f`.
 - Decoupled supports (2026-10-25, promoted): counting on the capped support
   and geometry on the legacy one remove the truncated 10–20mer supports. The
   counts are closer to the experimenters' length readings (mean |ΔN| 1.47 →
@@ -130,6 +133,9 @@ the chain over repeated scans (2026-10-04).
   counts, −4 exact chains against the same scans in the 493-scan run.
 
 **Limits:** NKNNKN edge-adjacency confound (N = GlcNAc, K = GlcN). The
+K3N3 control (2026-12-11) resolves it for amplitude: the bright
+position-2 class appears just as strongly where position 2 holds one K and
+one N, so it is positional, not GlcN. The
 benchmark signal, the bright class on the two GlcN at positions 2 and 5, is
 the contrast with the dimmer terminal lobe; without it the image features
 separate the classes only weakly (AUC ≤ 0.66, amplitude) or not at all
@@ -168,6 +174,14 @@ empirical templates; 10–20mer outputs not validated.
    difference lies between −0.06 and 0, with intervals within about
    [−0.14, +0.07]: no contrast readable at 80% (0.24) unless Δp is large,
    and the sign of a small contrast is open.
+   2026-12-11, K3N3 control (KKKNNN, 13–19 molecules): the bright
+   position-2 appearance persists where position 2 holds one K and one N
+   (d2 − d3 +0.145 against +0.059 in NKNNKN). The frozen assignment calls
+   `.#..#.` on KKKNNN, never `###...`. The bright class is positional.
+   A uniform K/N amplitude contrast above |c| ≈ 0.11–0.13 is excluded.
+   Reading N/K needs another observable, such as the experimenters'
+   acetyl side blob, which these Cu(100) images do not resolve (side-blob
+   entries, 2026-12-11).
 2. **Long-chain counting vs assignment geometry.** The capped support rule
    (`half_maximum_cap`, 2026-09-30) fixes long-chain supports. Mean
    |N − N_manual| drops from 1.33 to 0.92, and `251206_013` goes from 4 to 11
@@ -4735,3 +4749,99 @@ At N ≥ 8 the last row is −0.037 [−0.115, +0.038].
   |c| ≈ 0.24 / 0.22 / 0.20 in log amplitude, a K/N amplitude difference of
   about 20–25%. The 6-mer edge contrast d2 − d3 is about 0.1. A null result
   bounds |c| and does not show that N/K is unreadable.
+
+### 2026-12-11 — K3N3 control: no half asymmetry (uniform K/N amplitude contrast below about 0.11–0.13); the bright position-2 class persists where position 2 holds one K and one N, so it is positional
+
+- **Selection.** `benchmarks/chitosan_k3n3_cu100_triage.tsv`:
+  - 71 scans; the technical triage sets aside 21 overviews and 1 object
+    crossing the frame;
+  - the visual review of the 49 usable scans, before any method output,
+    keeps 39 and discards 10: 5 tip artefacts, 4 several objects, 1 with no
+    isolated chain;
+  - set `K3N3_Cu100`.
+
+  The 6-mer benchmark holds similarly blurred scans, so blur was not a
+  reason to discard.
+- **Run.** `k3n3_75dff0f`, the promoted method unchanged (code `75dff0f`,
+  the same as HEAD for `src/`, `scripts/pipeline/`, `packages/` and
+  `config/`). Viper job 14086560 ran on 16 CPUs of the small partition
+  with 16 counting shards, in 23 min. A whole-node request was estimated
+  to start 5.5 h later and was cancelled. Fetched to
+  `results/k3n3_75dff0f/` (untracked).
+- **Molecule identity.**
+  - The consensus makes 24 tracks, but it splits repeat scans of one
+    molecule whose registration correlation falls below `ncc_min` (for
+    example `260828_012`–`016`, centres 0.4–4.8 nm apart, in three tracks).
+  - On the grading side, molecules are therefore also grouped by single
+    linkage of absolute chain centroids under 6 nm in the same session.
+    6 nm is the consensus `max_center_distance_nm`.
+  - The rule was fixed after looking at the centroid distances and before
+    any K3N3 statistic. Repeat scans lie 0–5 nm apart and distinct
+    molecules more than 8 nm apart.
+  - The same rule applied to the 6-mer run turns 89 tracks into 77
+    molecules.
+- **Counting (graded, N = 6).**
+  - 12 of 16 molecules are counted at 6, 3 at 7 and 1 at 5, scan
+    majority.
+  - Per scan, 30 of 39 are at 6.
+  - By track, 19 of 24.
+  - The extended benchmark gives 79% exact N per scan.
+- **Primary test, amplitude.** Excess half contrast T, K3N3 minus NKNNKN:
+  - by track (19 against 89 molecules): −0.002 [−0.052, +0.048];
+  - grouped (13 against 77): −0.002 [−0.043, +0.035];
+  - not informative by the declared rule. The upper ends bound a uniform
+    K/N contrast at |c| < 0.13 (tracks) and < 0.11 (grouped) in log
+    amplitude, an amplitude ratio of about 11–13%.
+  - The raw half contrast S is smaller in K3N3 than in NKNNKN: 0.031
+    against 0.077, difference −0.046 [−0.077, −0.020].
+  - The gradient diagnostic G² is not larger in K3N3: −0.022
+    [−0.116, +0.096].
+  - The K3N3 per-molecule sd of T, 0.08, is half that of the 6-mer, so the
+    bound is tighter than the declared power calculation.
+- **Secondary tests.**
+  - Side-blob S_res: +0.024 [−0.060, +0.131] (14 against 83 molecules),
+    grouped +0.054 [−0.040, +0.178]. Not informative.
+  - Frozen 6-mer assignment, `bright_share`: the T difference is +0.169
+    [+0.052, +0.282], but it is not interpretable.
+    - The NKNNKN null of T is −0.19 [−0.27, −0.11], not 0: discrete calls
+      are not independent across positions.
+    - The difference comes from Q. The half contrast S itself is not larger
+      in K3N3: −0.023 [−0.111, +0.073].
+- **Frozen-assignment patterns on K3N3** (13 grouped molecules, threshold
+  0.8 of the 20 models):
+  - `.#..#.` on 6 molecules, `.#..~.` on 3, `.#....` on 2, and 2 others;
+  - never KKK|NNN (`###...` or `...###`);
+  - bright share by distance: d1 0.01, d2 0.72, d3 0.09. NKNNKN gives
+    0.05, 0.58, 0.19.
+  - The assignment calls position 2 bright whether it holds K (position 2)
+    or N (position 5).
+- **Exploratory, not declared: the edge contrast.** d2 − d3 log amplitude
+  per molecule:
+  - K3N3, where every distance class holds one K and one N: +0.145
+    [+0.060, +0.223] by track, +0.158 [+0.042, +0.255] grouped;
+  - NKNNKN, where d2 is K and d3 is N: +0.059 [+0.017, +0.099] and +0.055
+    [+0.014, +0.094];
+  - NKNNKN − K3N3, the part of the d2 brightness that the K at d2 would
+    add: −0.087 [−0.174, +0.005] and −0.103 [−0.208, +0.014].
+- **Reading.**
+  - The brightness of the second unit from each end, which the 6-mer
+    bright class and the frozen assignment pick up, appears just as
+    strongly where that unit is one K and one N. It is a position effect,
+    not GlcN. This answers the first half of open question 1 for amplitude
+    and the current assignment.
+  - A uniform K/N amplitude contrast above about 11–13% is excluded. A
+    smaller one, or one confined to some positions, is not tested by T.
+  - **Caveats:**
+    - K3N3 (August 2026) and NKNNKN (2024–2025) come from different
+      sessions and tips, so the size of the edge effect may differ between
+      them;
+    - 13–19 molecules, mostly one or two scans each;
+    - the sample is taken as labelled (KKKNNN, the experimenters' sample).
+- **Not done.** The K3N3 imaging continued into September–October 2026
+  according to the thread. Those sessions would add molecules.
+- **Files.** All untracked:
+  - analysis: `results/k3n3_20261211/` (`half_test.py`, `centroids.py`,
+    `primary.txt`, `secondary.txt`, `frozen_patterns.txt`,
+    `edge_profile.txt`);
+  - frozen calls: `results/training_stability_k3n3_75dff0f/` and the
+    in-sample 6-mer null `results/training_stability_6mer_self_e338ec2/`.
