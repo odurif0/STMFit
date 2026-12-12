@@ -4992,3 +4992,27 @@ At N ≥ 8 the last row is −0.037 [−0.115, +0.038].
   - The 10–20mer Ag(111) step is not run.
   - Reading N/K now depends on new data: more K3N3 molecules,
     homo-oligomers, or K3N3 imaged where the acetyls are resolved.
+
+### 2026-12-12 — AG triage check: the "branched" rejects carry extra chain segments, not acetyls
+
+- **Question** (raised in review). The AG triage discarded 10 Ag(111) scans as
+  branched objects: `250706_021`–`028` (one object, 8 scans), `250720_058`
+  and `059`. If their side arms were acetyls, the triage would have removed
+  the scans with the strongest signal.
+- **Check.** Rendered with a 1 nm grid next to accepted chains of the same
+  session. Lobe heights and object area were measured on the smoothed,
+  plane-corrected Z (scratch script, not kept).
+- **Result.** The arms are not acetyls.
+  - `250706_021`–`028`: the object covers 10.7 nm² (range 9.3–11.7) above
+    0.5 Å, against 6.8–8.0 nm² for accepted single chains, so it carries
+    about 45% more material. The arm is a row of ring-size lobes, 1.5–2 nm
+    long and about 1 nm off the chain axis, at 1.9–2.05 Å apparent height,
+    the height of the chain's own lobes. The Zulip acetyl blob is
+    0.66 ± 0.22 Å, sits next to the ring and is not a lobe row.
+  - `250720_058`/`059`: two segments, each about 3 nm long and at the same
+    height (1.4–1.7 Å), joined in a V. These are two chains or a folded
+    chain.
+  - No other rejection reason concerns small side features. The other
+    rejects are aggregates, rafts, hairpins, crossed or cut chains,
+    several objects, tip artefacts and unresolved 20 nm frames.
+- **Decision.** The triage stands; campaign AG is unchanged.
