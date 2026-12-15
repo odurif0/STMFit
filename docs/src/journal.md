@@ -5126,3 +5126,53 @@ At N ≥ 8 the last row is −0.037 [−0.115, +0.038].
     molecule repeats too (campaign J).
 - **Report wording.** `list_application_sequences.jl` now states in its
   report that the calls mark positions, not GlcN or GlcNAc.
+
+### 2026-12-15 — Correction: the length table counted split molecules twice; 67 molecules, not 75; what the repeated count is worth
+
+- **Bug.** `list_application_lengths.jl` took a consensus track as a
+  molecule. The consensus splits the repeated scans of one molecule when two
+  consecutive images correlate badly (seen on K3N3, 2026-12-11). In
+  `acc1020_75dff0f`, 8 pairs of tracks are one molecule each. The lengths in
+  the entry above (75 molecules, 25/12/38) are replaced by the ones below.
+- **Fix.** Tracks of one session with two chain centres closer than
+  `max_center_distance_nm` (6 nm, `config/molecule_consensus.toml`) are
+  merged. The pairs merged here are at most 4.4 nm apart. The next
+  neighbours are at 7.8 nm or more, so the limit is not critical.
+  - The session is the date in the file name. One pair sits in two session
+    folders of the same day, 15 min apart (`260130_001`/`002`, filed under
+    29 January), and is merged too.
+- **Corrected lengths** (`results/lengths_20261215/acc1020/`), 67 molecules:
+
+  | status | molecules | N range | median length (nm) | median SD (nm) |
+  |---|---:|---|---:|---:|
+  | repeated | 23 | 5–16 | 4.80 | 0.16 |
+  | spread | 12 | 4–11 | 5.37 | 0.45 |
+  | few_scans | 32 | 3–12 | 4.49 | 0.35 |
+
+  - Of the 21 `repeated` molecules with a defined count, 15 have fewer than
+    10 units. The sample is called 10–20mer. Either it holds shorter
+    chains, the isolated ones are the short ones, or the count misses
+    units. These data do not tell which.
+- **What the count is worth** (grading side, two controls of known length 6;
+  `results/lengths_20261215/grade_controls.txt`):
+
+  | status | control | molecules | N exact | range N_low–N_high contains 6 |
+  |---|---|---:|---:|---:|
+  | repeated | NKNNKN | 46 | 39 | 46 |
+  | repeated | K3N3 | 6 | 5 | 6 |
+  | few_scans | NKNNKN | 41 | 27 | 31 |
+  | few_scans | K3N3 | 10 | 7 | 7 |
+
+  - For `repeated` molecules the range of the per-scan counts holds the true
+    length in 52 of 52 (one-sided 95% lower bound 94%). The report now says
+    to quote the range. The range was read after the fact as the better
+    summary, and K3N3 alone (6 of 6) is a weak confirmation.
+  - This is a 6-mer result. The coverage on long chains is unknown.
+- **Tried and dropped: counting from the contour length.** The length
+  repeats to 0.16 nm for a spacing of 0.66 nm, so it looked like a better
+  count. On NKNNKN it makes the same errors: molecules counted 5, 6 and 7
+  measure 2.72, 3.32 and 3.83 nm. The miscounted chains look shorter or
+  longer in the image, so the length holds no new information.
+- **Side effect.** Earlier 10–20mer statistics by track (edge contrast,
+  split halves) count these 8 molecules twice. Their intervals are slightly
+  too narrow. Their conclusions were nulls or bounds and were not rerun.
