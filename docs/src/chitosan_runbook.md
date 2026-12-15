@@ -184,7 +184,11 @@ than in a fixed-sequence control (variance components against the 6-mer: it
 does not)? Is a unit's call stable across 6-mer training subsets
 (`report_training_stability.jl`, then `list_application_sequences.jl`: one call
 in five moves)? Read every application sequence with its robustness string. A
-robust call is a call the method repeats, not a verified K or N.
+robust call is a call the method repeats, not a verified K or N. On the KKKNNN
+control the brighter class marks the second unit from each end, whatever its
+type, so a call is a position in the chain. What a 10–20mer run measures is the
+length and the unit positions: `list_application_lengths.jl` lists them per
+molecule, with the spread over the repeated scans.
 
 ## Tests
 
@@ -218,6 +222,7 @@ compares the native mold builder with the Python reference
 | `scripts/grading/report_contrast_ceiling.jl --run NAME=RUN --outdir NEW [--control 010010]` | Grading side: reading ceiling of K against N from one lobe signal on the control (reads the control sequence) |
 | `scripts/grading/report_training_stability.jl --run6 RUN --run-app RUN --config TOML --manifest TOML --quality TSV --outdir NEW` | Grading side, campaign D: dependence of the frozen assignment of an application run on the 6-mer training subset (20 models); writes `application_calls.tsv` |
 | `scripts/data/list_application_sequences.jl --calls application_calls.tsv --outdir NEW [--model full] [--scans TSV]` | Label-free: application sequences with the robustness of every unit over the models of campaign D |
+| `scripts/data/list_application_lengths.jl --run RUN --outdir NEW` | Label-free: one row per molecule of an application run, with its count, the spread of the per-scan counts, its contour length with SD over the scans, and a repeat status (`repeated`, `spread`, `few_scans`) |
 | `scripts/pipeline/report_run_qc.jl --run RUN --data-dir RAW --outdir NEW [--control-run CONTROL_RUN]` | Label-free quality page of a run (cohort, count reproducibility and split halves, track integrity, positions, fusion and uncertain calls; with a control run, brightness and shape variance against it). The pipeline writes it to `qc/` |
 | `scripts/data/replay_count_policy.jl --run RUN --config TOML --outdir NEW [--data-dir RAW]`, `scripts/grading/report_count_variants.jl --counts variant_counts.tsv --manifest TOML --outdir NEW` | Campaign K: offline replay of the per-scan count layers (robust-AICc guard, support midpoint) on or off, consensus and split halves; exact N of each variant by molecule with paired intervals |
 | `scripts/pipeline/select_joint_count.jl --run RUN --data-dir RAW --outdir NEW [--scores DIR]` | Campaign J, stage 1 (not adopted): joint count of a molecule's repeated scans from the per-scan GCV curves (`<scan>/ell_scores.tsv`, `circ_scores.tsv` of the counting run), with split-half agreement |

@@ -67,7 +67,7 @@ function sequences_main(args=ARGS)
     println(tsv, join(["file", "units", "calls", "robustness", "bright", "robust_bright", "unstable"], '\t'))
     md = IOBuffer()
     println(md, "# Sequences of the application run, with the robustness of every unit\n")
-    println(md, "Calls of the model `$model` (0 = dimmer class, 1 = brighter class, ? = unclassified); robustness over the models of `$(basename(o["--calls"]))`: `.` dim, `#` bright, `~` unstable, `?` unknown, at a threshold of $(threshold) of the models. A robust call is a call the method repeats across training subsets, not a verified K or N.\n")
+    println(md, "Calls of the model `$model` (0 = dimmer class, 1 = brighter class, ? = unclassified); robustness over the models of `$(basename(o["--calls"]))`: `.` dim, `#` bright, `~` unstable, `?` unknown, at a threshold of $(threshold) of the models. A robust call is a call the method repeats across training subsets, not a verified K or N. On the KKKNNN control the brighter class marks the second unit from each end, whatever its type: read the calls as positions in the chain, not as GlcN or GlcNAc.\n")
     println(md, "| scan | units | calls | robustness |\n|---|---:|---|---|")
     tally = Dict(:dim => 0, :bright => 0, :unstable => 0, :unknown => 0)
     for f in scans

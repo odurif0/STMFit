@@ -140,7 +140,10 @@ benchmark signal, the bright class on the two GlcN at positions 2 and 5, is
 the contrast with the dimmer terminal lobe; without it the image features
 separate the classes only weakly (AUC ≤ 0.66, amplitude) or not at all
 (shape, DFT molds). The former naming "brighter = GlcNAc" is contradicted by
-the control (2026-10-22). Also: exact chains in molecule-sized
+the control (2026-10-22). What a 10–20mer run measures is the length and
+the unit positions, listed per molecule by
+`scripts/data/list_application_lengths.jl` (2026-12-15); its unit calls are
+positional. Also: exact chains in molecule-sized
 blocks; counting parameters with benchmark-informed provenance; molds are
 empirical templates; 10–20mer outputs not validated.
 
@@ -185,6 +188,11 @@ empirical templates; 10–20mer outputs not validated.
    show an isolated chain, and the Cu(100) counting overcounts them by one,
    leaving 2 molecules: not testable without an Ag(111) counting
    calibration.
+   2026-12-15: a side score that does not need the count (8 Ag(111)
+   molecules) shows no acetyl sign either. The response to the setpoint
+   does not differ between K and N. The response to the bias does in 7 of 8
+   molecules (Holm p 0.078), below the declared criterion: a lead that
+   needs a K3N3 bias series. The N/K line on the existing data is closed.
 2. **Long-chain counting vs assignment geometry.** The capped support rule
    (`half_maximum_cap`, 2026-09-30) fixes long-chain supports. Mean
    |N − N_manual| drops from 1.33 to 0.92, and `251206_013` goes from 4 to 11
@@ -5063,3 +5071,58 @@ At N ≥ 8 the last row is −0.037 [−0.115, +0.038].
   neither is informative, the N/K line on the existing data is closed.
   The 10–20mer deliverable is then lengths and positions with their
   uncertainty.
+
+### 2026-12-15 — Bias/setpoint series and N-free Ag(111) side score: no candidate; the N/K line on the existing data is closed; molecule lengths become the 10–20mer deliverable
+
+- **Test 1, imaging response** (`results/series_20261215/response.py`,
+  output `response.txt`). Slope of the log amplitude, d2 − d3 (K against N):
+
+  | response | molecules | d2 − d3 | 95% bootstrap | p | Holm p |
+  |---|---:|---:|---|---:|---:|
+  | bias (low bias against −0.3 V) | 8 | −0.106 | [−0.188, −0.030] | 0.039 | 0.078 |
+  | setpoint (per ln I) | 26 | −0.004 | [−0.057, +0.039] | 0.89 | 0.89 |
+
+  - The declared criterion (Holm p below 0.05) is not met. No secondary
+    observable (σ∥, σ⟂, S_res) reaches p 0.05 for either response.
+  - Two of the 28 setpoint molecules dropped out (26 fitted); one bias
+    molecule has no S_res.
+  - The bias response has the same sign in 7 of 8 molecules. It is a lead,
+    not a result. With 8 molecules the bootstrap interval is too narrow
+    (Student: [−0.21, −0.00]), many observables were tried before this one,
+    and position 2 is edge-adjacent in NKNNKN.
+  - Even if it were real and purely chemical, the molecule-to-molecule sd
+    is 0.123, so one unit would be read correctly about 67% of the time
+    (rough estimate, equal classes, two biases per molecule).
+  - The test that would settle it is a K3N3 series with −0.3 V and −0.1 V
+    scans alternated at a fixed setpoint on the same molecules.
+- **Test 2, N-free side score on Ag(111)** (`nfree_side.py`, output
+  `nfree_side.txt`): 8 molecules (43 scans), 84 on Cu(100).
+  - S_res: V(Ag) −0.054 [−0.128, +0.018]; V(Cu) −0.003 [−0.025, +0.018];
+    difference −0.051 [−0.126, +0.026].
+  - A_res: V(Ag) −0.071 [−0.206, +0.062]; V(Cu) −0.070 [−0.099, −0.041].
+  - Not informative, and the sign is not the one an acetyl predicts. The
+    count was not what hid the signal in campaign AG, within the dilution
+    stated in the declaration.
+- **Decision.** As declared, the N/K line on the existing data is closed.
+  Nothing is retuned.
+- **Deliverable: lengths.** New label-free script
+  `scripts/data/list_application_lengths.jl` (test
+  `test/test_application_lengths.jl`): one row per molecule with its count,
+  the range of its per-scan counts, its contour length with the SD over
+  scans, and a repeat status. On the accepted 10–20mer run
+  `acc1020_75dff0f` (`results/lengths_acc1020_75dff0f/`), 75 molecules:
+
+  | status | molecules | N range | median length (nm) | median SD (nm) |
+  |---|---:|---|---:|---:|
+  | repeated (≥ 3 scans, counts within 1) | 25 | 5–16 | 5.00 | 0.16 |
+  | spread (≥ 3 scans, further apart) | 12 | 4–11 | 5.37 | 0.45 |
+  | few_scans (1 or 2) | 38 | 3–12 | 4.49 | 0.36 |
+
+  - What the status is worth, graded on the 6-mer run `k3_6mer_e338ec2`:
+    41 of 50 `repeated` molecules have the exact count, and the 49 with a
+    defined count are all within one. This does not carry over to long
+    chains, where an error of one or more is likelier.
+  - A repeated count is not proved right: an error shared by all scans of a
+    molecule repeats too (campaign J).
+- **Report wording.** `list_application_sequences.jl` now states in its
+  report that the calls mark positions, not GlcN or GlcNAc.
