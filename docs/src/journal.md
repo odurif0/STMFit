@@ -5006,13 +5006,15 @@ At N ≥ 8 the last row is −0.037 [−0.115, +0.038].
   - `250706_021`–`028`: the object covers 10.7 nm² (range 9.3–11.7) above
     0.5 Å, against 6.8–8.0 nm² for accepted single chains, so it carries
     about 45% more material. The arm is a row of ring-size lobes, 1.5–2 nm
-    long and about 1 nm off the chain axis, at 1.9–2.05 Å apparent height,
-    the height of the chain's own lobes. The Zulip acetyl blob is
+    long and about 1 nm off the chain axis, at 1.7–2.05 Å apparent height,
+    against 1.5–2.3 Å for the other lobes of the object. The Zulip acetyl blob is
     0.66 ± 0.22 Å, sits next to the ring and is not a lobe row.
-  - `250720_058`/`059`: two segments, each about 3 nm long and at the same
-    height (1.4–1.7 Å), joined in a V. These are two chains or a folded
+  - `250720_058`/`059`: two segments, each about 3 nm long, joined in a V.
+    Their main lobes are at 1.4–1.7 Å; weaker maxima near the junction are
+    at 1.0–1.3 Å, in streaky lines. These are two chains or a folded
     chain.
-  - No other rejection reason concerns small side features. The other
+  - No other rejection note mentions small side features (notes read, scans
+    not rendered again). The other
     rejects are aggregates, rafts, hairpins, crossed or cut chains,
     several objects, tip artefacts and unresolved 20 nm frames.
 - **Decision.** The triage stands; campaign AG is unchanged.
