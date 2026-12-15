@@ -5018,3 +5018,48 @@ At N ≥ 8 the last row is −0.037 [−0.115, +0.038].
     rejects are aggregates, rafts, hairpins, crossed or cut chains,
     several objects, tip artefacts and unresolved 20 nm frames.
 - **Decision.** The triage stands; campaign AG is unchanged.
+
+### 2026-12-15 — Declared: two last N/K tests on the existing data, bias/setpoint series and an N-free side score on Ag(111) (user: "work with what you have", 2026-12-15; time box: the same day)
+
+- **Why.** The user asked to go on with the existing data. Every per-unit
+  observable tested so far was read at one imaging condition. The raw data
+  hold untested variation, found by counting scans only; no amplitude or
+  side score was looked at before this entry:
+  - NKNNKN on Cu(100), N_final = 6, molecules grouped by the 6 nm rule:
+    8 molecules imaged at −0.3 V and at |V| ≤ 0.1 V, and 28 imaged at
+    −0.3 V over a setpoint range of a factor 3 or more.
+  - K3N3: 2 molecules with a setpoint range, 1 with a single −0.1 V scan.
+    Too few for a test.
+- **Test 1, imaging response.** Grading side, run `k3_6mer_e338ec2`.
+  - Per molecule and aligned unit, the observable is regressed over the
+    scans on [1, low-bias indicator (|V| ≤ 0.1 V), ln(I / 1 pA)]. The
+    scans at −0.2 V are left out. Molecules without low-bias scans get no
+    bias term. A static brightness profile, positional or chemical,
+    cancels in the slopes.
+  - Statistic: C = slope(d2) − slope(d3), K against N, neither terminal.
+    The contrast slope(d2) − (slope(d1) + slope(d3))/2 is secondary.
+  - Primary observable: log amplitude minus the scan median. Secondary:
+    σ∥, σ⟂, S_res.
+  - Criterion: a candidate needs a sign-flip p over molecules below 0.05
+    after Holm over the two primary responses (bias, setpoint). Otherwise
+    the 95% bootstrap interval is reported as the bound.
+  - Limit: position 2 is also edge-adjacent here. A candidate would be K
+    or position and would need a K3N3 series. A null bounds the contrast,
+    unless a positional response cancels a chemical one.
+- **Test 2, side score without the count on Ag(111).** Campaign AG kept 2
+  molecules because the count is off by one. The side score does not need
+  the count.
+  - On every scan with a fitted N of 5 to 8, the residual side score
+    (variant B windows, unchanged) is measured at 6 points equally spaced
+    in arc length between the first and last fitted lobes. Only this
+    grading script knows the number 6; the fits stay label-free.
+  - Cu(100) is measured by the same code as the reference.
+  - Statistic and criterion as in campaign AG: V = (d1 + d3)/2 − d2 of
+    S_res, above 0 for Ag and above the Cu value, both intervals excluding
+    0. Expected: 8 Ag molecules.
+  - Limit: an extra fitted lobe beyond the chain shifts the points by up
+    to one unit at one end and dilutes V.
+- **Stop.** One run each, no new windows or thresholds afterwards. If
+  neither is informative, the N/K line on the existing data is closed.
+  The 10–20mer deliverable is then lengths and positions with their
+  uncertainty.
