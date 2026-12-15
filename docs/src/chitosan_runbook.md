@@ -188,7 +188,9 @@ robust call is a call the method repeats, not a verified K or N. On the KKKNNN
 control the brighter class marks the second unit from each end, whatever its
 type, so a call is a position in the chain. What a 10–20mer run measures is the
 length and the unit positions: `list_application_lengths.jl` lists them per
-molecule, with the spread over the repeated scans.
+molecule, with the spread over the repeated scans. They are not the length
+distribution of the sample: the image selection favours short, unfolded chains
+(journal, 2026-12-15).
 
 ## Tests
 

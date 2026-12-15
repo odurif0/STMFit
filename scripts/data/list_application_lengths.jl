@@ -115,7 +115,7 @@ function lengths_main(args=ARGS)
     end
     md = IOBuffer()
     println(md, "# Molecule lengths: $(basename(rstrip(o["--run"], '/')))\n")
-    println(md, "A molecule is a set of consensus tracks of one session with chain centres closer than $(link_nm) nm. `repeated`: at least $MIN_REPEATS scans with per-scan counts within 1; `spread`: at least $MIN_REPEATS scans, counts further apart; `few_scans`: 1 or 2 scans. A count that repeats is not proved right: an error shared by all scans repeats too. Quote the count of a `repeated` molecule as its range N_low–N_high, not as N alone. Lengths run from the first to the last unit centre.\n")
+    println(md, "A molecule is a set of consensus tracks of one session with chain centres closer than $(link_nm) nm. `repeated`: at least $MIN_REPEATS scans with per-scan counts within 1; `spread`: at least $MIN_REPEATS scans, counts further apart; `few_scans`: 1 or 2 scans. A count that repeats is not proved right: an error shared by all scans repeats too. Quote the count of a `repeated` molecule as its range N_low–N_high, not as N alone. Lengths run from the first to the last unit centre. This is not the length distribution of the sample: the run holds only the scans that passed the image selection, which keeps isolated, unfolded chains, and long chains fold or cross more often.\n")
     println(md, "| status | molecules | median N | N range | median length (nm) | median length SD (nm) |\n|---|---:|---:|---|---:|---:|")
     for s in ("repeated", "spread", "few_scans")
         S = [m for m in M if m.status == s]; isempty(S) && continue

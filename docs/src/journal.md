@@ -5152,7 +5152,8 @@ At N ≥ 8 the last row is −0.037 [−0.115, +0.038].
   - Of the 21 `repeated` molecules with a defined count, 15 have fewer than
     10 units. The sample is called 10–20mer. Either it holds shorter
     chains, the isolated ones are the short ones, or the count misses
-    units. These data do not tell which.
+    units. These data do not tell which. The image selection is part of it:
+    see the next entry.
 - **What the count is worth** (grading side, two controls of known length 6;
   `results/lengths_20261215/grade_controls.txt`):
 
@@ -5176,3 +5177,43 @@ At N ≥ 8 the last row is −0.037 [−0.115, +0.038].
 - **Side effect.** Earlier 10–20mer statistics by track (edge contrast,
   split halves) count these 8 molecules twice. Their intervals are slightly
   too narrow. Their conclusions were nulls or bounds and were not rerun.
+
+### 2026-12-15 — The length table is not the length distribution of the sample: the image selection drops large folded objects; under-sampled molecules cannot be completed from the raw data
+
+- **Question** (raised in review). The accepted 10–20mer scans give a median
+  of 8 units. The selection needs both chain ends in the frame, and many
+  frames are 7 nm wide. Are long chains cut by the frame and rejected?
+- **Check** (`results/lengths_20261215/length_bias.py`, `folded_size.py`).
+  Cu(100) scans of 20 nm or less, grouped into sites by frame centre
+  (3.5 nm). 64 sites hold a scan rejected as cut and no accepted scan, and
+  44 hold only folded or crossed scans. One scan per site was looked at by
+  the assistant (one reader, not blind).
+- **Cut by the frame: rare.** Most of the 64 sites show bare surface, step
+  edges, noise, clusters or interrupted scans; the automatic flag
+  (object crosses the frame) fires on steps and noise. One isolated chain is
+  clearly cut by the frame (`251206_016`). A few longer chains were lost to
+  interrupted or edge-touching scans (`251212_011`, `260213_029`, each about
+  10 nm).
+- **Folded or crossed: the real bias.** The 44 sites are 37 distinct objects.
+  - Object area above 0.5 Å, calibrated on the 23 `repeated` molecules:
+    1.45 nm² per unit [1.17, 1.78], Spearman 0.91, inverted residual 0.5
+    unit. A first calibration per scan (r 0.48) was discarded because
+    regression dilution compressed the large sizes.
+  - The folded objects are worth a median of 12 units (quartiles 10–15);
+    26 of 37 are worth 10 or more, against 17 of the 67 accepted molecules.
+  - An object can be one folded chain or several chains, and overlaps hide
+    area. If every one were a single chain, the 104 objects would have a
+    median of 9 and 41% would reach 10 units, against 8 and 25% in the
+    table.
+- **Not measured.** The 89 undecided and 140 otherwise rejected sites, and
+  the choice of molecules by the operator on the overview scans.
+- **Decision.** The table gives lengths of the measured molecules, not of the
+  sample. The report and the runbook say so. The short median is not
+  evidence that the sample holds shorter chains than its name.
+- **Under-sampled molecules** (`more_scans.py`). 32 of the 67 molecules have
+  1 or 2 scans. The raw data hold no other scan of 12 of them. 15 would
+  reach 3 scans only by taking back rejected ones, mostly cut, folded or
+  several objects; with scans that were never rejected, one would
+  (`260115_036`). Repeats have to be imaged, not recovered. For a new
+  session: at least 3 scans per molecule, in a frame 2–3 nm wider than the
+  chain (10 nm for 10 units, 15 nm for 20).
