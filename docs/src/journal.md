@@ -5409,8 +5409,7 @@ At N ≥ 8 the last row is −0.037 [−0.115, +0.038].
   calls and their confidence identical.
 - **Speed.** 10.9 times faster in wall time, on half the CPUs. The gain comes
   from the exact derivatives and from using the CPUs the job reserves.
-- The 6-mer set was not rerun with this config: its counts are expected to be
-  identical, not checked.
+- The 6-mer set is checked in the entry "Fast form checked on the 6-mer" below.
 
 ### 2026-12-16 — Campaign W results: finishing the fits does not improve the counts and degrades the units; the 10–20mer is not run
 
@@ -5496,3 +5495,15 @@ At N ≥ 8 the last row is −0.037 [−0.115, +0.038].
   on NKNNKN and on KKKNNN, with one frozen method, sessions held out. The
   only lead for such a reader is the bias response (p 0.039 alone, 0.078 after
   correction, 8 molecules), which needs KKKNNN scanned at two bias voltages.
+
+### 2026-12-16 — Fast form checked on the 6-mer: `predictions.tsv` identical byte for byte
+
+- **Run.** Job 14191852, source `3e835ee`, 493 6-mer scans,
+  `config/chitosan_unified_hybrid_exact.toml`, 64 processes, 29 min 15 s
+  (`results/bench493_exact_3e835ee`; reference `k3_6mer_e338ec2`, 1 h 50).
+- **Result.** Counts identical at every selection step and after consensus;
+  2965 unit positions unchanged; `predictions.tsv` identical byte for byte.
+  The fast form is therefore equivalent on both data sets (748 scans), and
+  every headline figure stays valid without a new grade.
+- The end-to-end test (`test/runtests.jl` without `--fast`) was last run
+  before the default went back; the fast suite and the docs build pass after.
