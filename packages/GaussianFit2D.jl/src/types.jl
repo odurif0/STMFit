@@ -84,6 +84,9 @@ Base.@kwdef mutable struct ChainSweepConfig
     shared_sigma_types::Int = 0           # 0: per-lobe sigmas; 1/2: shared widths by alternating lobe type
     chain_spacing_model::String = "free"  # "free" | "uniform" | "alternating" axial gap model
     chain_tilted_baseline::Bool = false   # add linear tilt bx·x + by·y to baseline (+2 params)
+    # "finite": central differences on the reference model (the promoted path).
+    # "exact": same model with an analytic Jacobian and a vectorised kernel (chain_kernel.jl).
+    chain_jacobian::String = "finite"
     selection_criterion::String = "gcv"  # model selection: "bic" | "aicc" | "cv" | "gcv"
 end
 

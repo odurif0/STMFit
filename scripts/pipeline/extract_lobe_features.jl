@@ -379,7 +379,7 @@ function _configs(model, preproc, output_dir; selected_context=nothing, support_
         shared_sigma_types=get(model, "shared_sigma_types", 0),
         chain_spacing_model=get(model, "chain_spacing_model", "free"),
         chain_tilted_baseline=get(model, "chain_tilted_baseline", true),
-        peak_profile=Symbol(String(get(model, "peak_profile", "gaussian"))),
+        chain_jacobian=String(get(model, "chain_jacobian", "finite")), peak_profile=Symbol(String(get(model, "peak_profile", "gaussian"))),
         skew_ratio_max=Float64(get(model, "skew_ratio_max", 2.0)),
         intelligent_sweep=true, fuse_z_bwd=true)
     isempty(support_rule) || (ccfg.support_threshold_rule = support_rule)

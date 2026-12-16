@@ -1278,8 +1278,11 @@ function _fit_chain_n(xs, ys, zimg, x, y, z, noise, n::Int, axisctx, ccfg::Chain
     end
     for _ in 1:_chain_skew_param_count(n, ccfg); lower[j] = -5.0; upper[j] = 5.0; j += 1 end
 
+    exact = _chain_jacobian_is_exact(ccfg)
     function _run_one_start(p_start, amp_min, amp_range)
-        model_f = (xydata, p) -> _chain_model_values(view(xydata,1,:), view(xydata,2,:), p, n, axisctx, ccfg;
+        kernel = exact ? ChainKernel(x, y, n, axisctx, ccfg, amp_min, amp_range) : nothing
+        model_f = exact ? (_, p) -> chain_kernel_values(kernel, p) :
+                  (xydata, p) -> _chain_model_values(view(xydata,1,:), view(xydata,2,:), p, n, axisctx, ccfg;
                                                       amp_min=amp_min, amp_range=amp_range)
         p_start = clamp.(p_start, lower .+ 1e-9, upper .- 1e-9)
 
@@ -1287,7 +1290,7 @@ function _fit_chain_n(xs, ys, zimg, x, y, z, noise, n::Int, axisctx, ccfg::Chain
         if !ccfg.skip_global
             objective = let km=ccfg.kappa_max, kw=ccfg.kappa_weight, nf=n, ax=axisctx, c=ccfg
                 (u, _) -> begin
-                    rss_val = sum(abs2, z .- model_f(xy, u))
+                    rss_val = exact ? chain_kernel_rss(kernel, u, z) : sum(abs2, z .- model_f(xy, u))
                     if km > 0 && nf > 1
                         _, _, ts, _, spars, sperps = _decode_chain(u, nf, ax, c;
                                                                    amp_min=amp_min, amp_range=amp_range)
@@ -1313,7 +1316,10 @@ function _fit_chain_n(xs, ys, zimg, x, y, z, noise, n::Int, axisctx, ccfg::Chain
         p_final = p_global
         perr_local = fill(NaN, length(p_global))
         try
-            fit = curve_fit(model_f, xy, z, p_global; lower=lower, upper=upper, maxIter=ccfg.max_iter,
+            fit = exact ?
+                curve_fit(model_f, (_, p) -> chain_kernel_jacobian(kernel, p), xy, z, p_global; lower=lower, upper=upper,
+                          maxIter=ccfg.max_iter, store_trace=false) :
+                curve_fit(model_f, xy, z, p_global; lower=lower, upper=upper, maxIter=ccfg.max_iter,
                             autodiff=:finite, store_trace=false)
             p_final = fit.param
             try
