@@ -5250,3 +5250,59 @@ At N ≥ 8 the last row is −0.037 [−0.115, +0.038].
 - **Criterion.** Proposed as the pre-sort if the gain over the rule has its
   95% interval above 0 in both evaluations. Otherwise it is reported and not
   used. No feature or threshold is changed after the transfer test.
+
+### 2026-12-16 — Campaign V: the learned triage does not beat the rule; the visual sort does
+
+- **Primary evaluation** (`results/triage_ml_20261216/`, untracked:
+  `features.py`, `evaluate.py`, `cv.txt`). 863 Cu(100) 6-mer scans, 493
+  kept, 19 sessions, whole sessions held out:
+
+  | | Agreement | Kept scans found | Discards caught |
+  |---|---:|---:|---:|
+  | Campaign Q rule | 78.2% | 85.2% | 68.9% |
+  | Learned model | 76.2% | 74.8% | 78.1% |
+
+  Model minus rule: −0.020 [−0.107, +0.047] (bootstrap over sessions). The
+  criterion is not met, so the model is not used.
+- **The transfer test was not opened.** The criterion needed both
+  evaluations, so it could no longer change the decision. It stays available
+  for another candidate. The length check, which came with it, was not run.
+- **Rule against visual sort, on the same scans** (`rule_vs_visual.py`; not
+  declared, no setting involved). On 98 of the 100 scans of the blind test of
+  2026-12-11 (two have another file name in the triage table), agreement with
+  the user is 73/98 for the rule and 93/98 for the assistant's visual sort
+  (24 scans right only visually, 4 only by the rule, exact McNemar
+  p 2e-4). The rule keeps 21 of the 60 scans the user discards, the visual
+  sort 2.
+- **Consequence.** For new scans, the pre-sort is the blind visual sort with
+  the 2026-12-11 protocol, not more image descriptors. The 10–20mer and K3N3
+  sets in use already went through it, so this does not change any current
+  result. Its known bias, dropping folded chains, remains.
+
+### 2026-12-16 — The counting fits stop before convergence; faster fitter on branch `fast-fit`
+
+- **Speed.** Branch `fast-fit` (not merged) adds an opt-in exact Jacobian
+  (`chain_jacobian = "exact"`); the default path is unchanged. On the 255
+  accepted 10–20mer scans, the counts are identical to `acc1020_75dff0f` at
+  every selection step and the 2069 unit positions do not move
+  (`results/acc1020_exact_44385f8/compare_counts.txt`). That run then failed
+  in the assignment stage, because the split-profile refit was refused; fixed
+  in 6879883. The end-to-end check, 6-mer included, is not finished.
+- **Convergence.** With one start, as in the promoted config, the circular
+  fit was continued past its 300-iteration cap on 32 fits (8 scans, 4 values
+  of N; `plateau.txt`). RSS relative to the value at 10,000 iterations:
+
+  | Iterations | Median | Worst |
+  |---:|---:|---:|
+  | 300 (current) | 1.28 | 2.45 |
+  | 1000 | 1.10 | 1.64 |
+  | 3000 | 1.03 | 1.28 |
+
+  All 32 were still improving or had only just settled at 10,000. Starting
+  from 2 to 32 points instead of one changed none of them.
+- **Meaning.** N is chosen by comparing fits that are not finished. Whether
+  finishing them changes any count is not known: on four scans of one
+  molecule at 3000 iterations, the selected N did not change. The identical
+  counts above say nothing about this, since the cap was kept on purpose.
+  Testing it changes the scientific behavior: it needs a declared campaign,
+  judged on the 6-mers first.
