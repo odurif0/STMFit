@@ -492,7 +492,7 @@ function _refine_circ_to_ell(results_circ, img, pcfg, ccfg_ell, ctx_circ)
     # Config for LsqFit-only refinement
     ccfg_refine = deepcopy(ccfg_ell)
     ccfg_refine.skip_global = true
-    ccfg_refine.max_iter = 50
+    ccfg_refine.chain_solver == "active_set" || (ccfg_refine.max_iter = 50)  # active_set runs to convergence
     ccfg_refine.multistart = 1
     
     for r_c in results_circ
@@ -1001,6 +1001,7 @@ ccfg = GaussianFit2D.ChainSweepConfig(n_min=get(model, "n_min", 2), n_max=get(mo
     shared_sigma_types=get(model, "shared_sigma_types", 0),
     chain_spacing_model=get(model, "chain_spacing_model", "free"),
     chain_tilted_baseline=get(model, "chain_tilted_baseline", true),
+    chain_jacobian=String(get(model, "chain_jacobian", "finite")), chain_solver=String(get(model, "chain_solver", "lsqfit")),
     peak_profile=Symbol(String(get(model, "peak_profile", "gaussian"))),
     skew_ratio_max=Float64(get(model, "skew_ratio_max", 2.0)),
     intelligent_sweep=true, fuse_z_bwd=true)

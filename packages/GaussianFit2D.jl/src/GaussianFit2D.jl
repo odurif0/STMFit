@@ -27,6 +27,7 @@ export compute_image_artifact_diagnostics
 const EPS = 1e-12
 
 include("types.jl")
+include("chain_kernel.jl")
 include("core.jl")
 include("plot.jl")
 
