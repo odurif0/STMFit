@@ -5217,3 +5217,36 @@ At N ≥ 8 the last row is −0.037 [−0.115, +0.038].
   (`260115_036`). Repeats have to be imaged, not recovered. For a new
   session: at least 3 scans per molecule, in a frame 2–3 nm wider than the
   chain (10 nm for 10 units, 15 nm for 20).
+
+### 2026-12-16 — Declared campaign V: a learned, size-neutral image triage (user: improve the recognition of the images, 2026-12-16; time box: the same day)
+
+- **Why.** The automatic quality rule (campaign Q) agrees with the human
+  triage on 78.5% of the 6-mer scans. It misses tip artefacts and uncertain
+  scans. The human triage also drops long folded chains (2026-12-15), so a
+  learned rule must not see the size of the object.
+- **Deliverable.** A per-scan score "usable image of one chain" to pre-sort
+  new scans. Triage only: it never enters fitting, counting or assignment,
+  and it is trained on image-quality decisions, not on N or on a sequence.
+- **Training set.** The Cu(100) 6-mer scans of 20 nm or less with a human or
+  assistant decision (`benchmarks/chitosan_6mer_cu100_triage.tsv`), without
+  the 25 scans rejected for their length (`pas_6mere_long`,
+  `pas_6mere_court`): those decisions use the expected size.
+- **Features.** Image only, from forward and backward Z: noise, streaks,
+  forward/backward agreement, background, sharpness, apparent heights,
+  other objects, frame margins, and the shape of the main object across its
+  axis (width and its variation, forks, bending per length). Area, length,
+  elongation and frame size are excluded.
+- **Model, fixed now.** Extremely randomised trees, 1000 trees, at least 3
+  samples per leaf, balanced classes, threshold 0.5. No tuning.
+- **Evaluation.**
+  - Primary: cross-validation with whole sessions held out, on the training
+    set. Accuracy against the campaign Q rule (without its size check) on
+    the same scans, paired bootstrap over sessions.
+  - Transfer, opened once: the 10–20mer Cu(100) scans decided by the user
+    (`validation_utilisateur`), never used in training. Balanced accuracy of
+    the model and of the rule.
+  - Length check on the accepted 10–20mer molecules: correlation of the
+    score with the contour length.
+- **Criterion.** Proposed as the pre-sort if the gain over the rule has its
+  95% interval above 0 in both evaluations. Otherwise it is reported and not
+  used. No feature or threshold is changed after the transfer test.
