@@ -9,7 +9,7 @@ const BASE4 = "amp_prominence,amp_neighbor_ratio,integrated_prominence,amp_rel"
 const VALUE_OPTIONS = Set(["--data-dir", "--count-config", "--config", "--outdir",
     "--selected-summary", "--features", "--split-features", "--patches-fwd",
     "--patches-bwd", "--descriptor-patches", "--templates",
-    "--cube0", "--cube1", "--frame0", "--frame1", "--training-scans"])
+    "--cube0", "--cube1", "--frame0", "--frame1", "--training-scans", "--shards"])
 
 function parse_options(args)
     if "--help" in args || "-h" in args
@@ -27,6 +27,8 @@ function parse_options(args)
         --training-scans PATH: molecule-consensus summary; required iff
           assignment_training_scans is corroborated_counts (GMM and k-means learn
           only from scans whose own count agrees with the consensus).
+        --shards N: run the per-scan feature fits as N single-thread processes
+          (default: min(scans, 4)); scans are independent, so results do not change.
         --dry-run: check supplied input paths and print the stages without computing.
 
         Production only: no benchmark labels, expected count, control sequence,
@@ -54,9 +56,10 @@ function parse_options(args)
     end
     isdir(opts["--data-dir"]) || error("Data directory not found")
     for (key, value) in opts
-        key in ("--data-dir", "--outdir", "--dry-run") && continue
+        key in ("--data-dir", "--outdir", "--dry-run", "--shards") && continue
         isfile(value) || error("$key input does not exist: $value")
     end
+    haskey(opts, "--shards") && something(tryparse(Int, opts["--shards"]), 0) < 1 && error("--shards must be a positive integer")
     if !haskey(opts, "--templates")
         all(k -> haskey(opts, k), ("--cube0", "--cube1", "--frame0", "--frame1")) ||
             error("Provide --templates or all four cube/frame inputs")
@@ -146,9 +149,9 @@ function merge_feature_chunks(paths, output)
 end
 
 function export_features(outdir, name, script, args, output; nfiles,
-                         thread_budget=min(Threads.nthreads(), 4), runner=run_stage)
+                         thread_budget=min(Threads.nthreads(), 4), runner=run_stage, shards=nothing)
     nfiles > 0 && thread_budget > 0 || error("Invalid feature-export workload")
-    nchunks = min(nfiles, thread_budget, 4)
+    nchunks = shards === nothing ? min(nfiles, thread_budget, 4) : min(nfiles, shards)
     if nchunks == 1
         runner(outdir, name, script, vcat(args, ["--out", output]); threads=thread_budget)
         return output
@@ -169,7 +172,8 @@ function cached_or_run(opts, key, output, name, script, args, outdir; fit_files=
         return abspath(opts[key])
     end
     if fit_files > 0
-        export_features(outdir, name, script, args, output; nfiles=fit_files)
+        export_features(outdir, name, script, args, output; nfiles=fit_files,
+                        shards=haskey(opts, "--shards") ? parse(Int, opts["--shards"]) : nothing)
     else
         run_stage(outdir, name, script, vcat(args, ["--out", output]))
     end
@@ -276,6 +280,10 @@ function execute_pipeline(opts)
         split_cfg = TOML.parsefile(opts["--count-config"])
         split_cfg["model"]["peak_profile"] = "split"
         split_cfg["model"]["skew_ratio_max"] = cfg["model"]["split_skew_ratio_max"]
+        # The split profile has no exact kernel: a config that runs the main fits to convergence states the budget of this refit.
+        for (key, name) in (("split_max_iter", "max_iter"), ("split_multistart", "multistart"))
+            haskey(split_cfg["model"], key) && (split_cfg["model"][name] = split_cfg["model"][key])
+        end
         split_config_path = joinpath(outdir, "split_config.toml")
         open(io -> TOML.print(io, split_cfg), split_config_path, "w")
         split_features = cached_or_run(opts, "--split-features", joinpath(outdir, "features_split.tsv"), stage,

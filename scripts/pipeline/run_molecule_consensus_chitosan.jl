@@ -9,7 +9,7 @@
 #       --templates dft/molds/chitosan_cc_molds_native_v1.tsv --outdir NEW_DIR [--selected-summary TSV] \
 #       [--count-shards N] [--dry-run]
 #
-# --count-shards N runs the per-scan counting as N single-thread processes
+# --count-shards N runs the per-scan counting and feature fits as N single-thread processes
 # (default: min(scans, 4)), for a full cluster node. Every scan is counted
 # independently, so the shard count does not change any result.
 # If the counting config sets model.geometry_support_threshold_rule to another
@@ -202,7 +202,7 @@ function execute_run(o; runner=run_stage, thread_budget=min(Threads.nthreads(), 
     rawfiles = raw_index(o["--data-dir"]); files = sort(collect(keys(rawfiles)))
     nchunks = haskey(o, "--count-shards") ? min(length(files), parse(Int, o["--count-shards"])) : min(length(files), thread_budget, 4)
     tag = @sprintf("%03d", round(Int, 100cfg["model"]["max_overlap"]))
-    reuse = haskey(o, "--selected-summary")
+    reuse = haskey(o, "--selected-summary"); shards = haskey(o, "--count-shards") ? nchunks : nothing
     println("$(length(files)) raw scans; ", reuse ? "reused per-scan counts" : "$nchunks counting shards",
             " -> scan geometry -> molecule consensus -> assignment -> molecule fusion (if configured) -> positions -> plots")
     decoupled && println("Counting support: $(rules[1]); geometry support: $(rules[2]), counting support where that fit fails")
@@ -242,7 +242,7 @@ function execute_run(o; runner=run_stage, thread_budget=min(Threads.nthreads(), 
             initial_summary = write_support_rules(selected, joinpath(out, "geometry_summary_initial.tsv"), _ -> rules[2])
             initial = export_features(out, stage, "extract_lobe_features.jl", ["--config", abspath(o["--count-config"]),
                 "--data-dir", raw, "--selected-summary", initial_summary], joinpath(out, "scan_geometry_initial.tsv");
-                nfiles=length(files), thread_budget, runner)
+                nfiles=length(files), thread_budget, runner, shards)
             support_summary, geometry, moved = geometry_fallback(out, raw, abspath(o["--count-config"]), selected,
                 initial, counts, rules, runner)
             println("Geometry on the counting support for $(length(moved)) of $(length(files)) scans")
@@ -250,7 +250,7 @@ function execute_run(o; runner=run_stage, thread_budget=min(Threads.nthreads(), 
             geometry = joinpath(out, "scan_geometry.tsv")
             export_features(out, stage, "extract_lobe_features.jl", ["--config", abspath(o["--count-config"]),
                 "--data-dir", raw, "--selected-summary", selected], geometry; nfiles=length(files),
-                thread_budget, runner)
+                thread_budget, runner, shards)
         end
         check_counts(geometry, counts)
         stage = "consensus"
@@ -269,7 +269,8 @@ function execute_run(o; runner=run_stage, thread_budget=min(Threads.nthreads(), 
             ["--data-dir", raw, "--count-config", abspath(o["--count-config"]),
              "--config", abspath(o["--config"]), "--templates", abspath(o["--templates"]),
              "--selected-summary", consensus, "--outdir", dest,
-             (get(sel, "assignment_training_scans", "all") == "corroborated_counts" ? ["--training-scans", consensus] : String[])...];
+             (get(sel, "assignment_training_scans", "all") == "corroborated_counts" ? ["--training-scans", consensus] : String[])...,
+             (shards === nothing ? String[] : ["--shards", string(shards)])...];
             threads=min(thread_budget, 4))
         for name in ("features.tsv", "features_split.tsv", "predictions.tsv")
             check_counts(joinpath(dest, name), final_counts)

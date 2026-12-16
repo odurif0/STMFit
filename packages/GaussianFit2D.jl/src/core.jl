@@ -1278,8 +1278,8 @@ function _fit_chain_n(xs, ys, zimg, x, y, z, noise, n::Int, axisctx, ccfg::Chain
     end
     for _ in 1:_chain_skew_param_count(n, ccfg); lower[j] = -5.0; upper[j] = 5.0; j += 1 end
 
-    exact = _chain_jacobian_is_exact(ccfg)
-    function _run_one_start(p_start, amp_min, amp_range)
+    exact = _chain_jacobian_is_exact(ccfg); active_set = _chain_solver_is_active_set(ccfg)
+    function _run_one_start(p_start, amp_min, amp_range; use_global=!ccfg.skip_global)
         kernel = exact ? ChainKernel(x, y, n, axisctx, ccfg, amp_min, amp_range) : nothing
         model_f = exact ? (_, p) -> chain_kernel_values(kernel, p) :
                   (xydata, p) -> _chain_model_values(view(xydata,1,:), view(xydata,2,:), p, n, axisctx, ccfg;
@@ -1287,7 +1287,7 @@ function _fit_chain_n(xs, ys, zimg, x, y, z, noise, n::Int, axisctx, ccfg::Chain
         p_start = clamp.(p_start, lower .+ 1e-9, upper .- 1e-9)
 
         p_global = p_start
-        if !ccfg.skip_global
+        if use_global
             objective = let km=ccfg.kappa_max, kw=ccfg.kappa_weight, nf=n, ax=axisctx, c=ccfg
                 (u, _) -> begin
                     rss_val = exact ? chain_kernel_rss(kernel, u, z) : sum(abs2, z .- model_f(xy, u))
@@ -1315,6 +1315,10 @@ function _fit_chain_n(xs, ys, zimg, x, y, z, noise, n::Int, axisctx, ccfg::Chain
 
         p_final = p_global
         perr_local = fill(NaN, length(p_global))
+        if active_set
+            fit = chain_active_set_fit(kernel, z, p_global, lower, upper; max_iter=ccfg.max_iter)
+            p_final = fit.params; perr_local = fit.perr
+        else
         try
             fit = exact ?
                 curve_fit(model_f, (_, p) -> chain_kernel_jacobian(kernel, p), xy, z, p_global; lower=lower, upper=upper,
@@ -1328,6 +1332,7 @@ function _fit_chain_n(xs, ys, zimg, x, y, z, noise, n::Int, axisctx, ccfg::Chain
             catch
             end
         catch
+        end
         end
         pred = model_f(xy, p_final)
         rss = sum(abs2, z .- pred)
@@ -1357,6 +1362,13 @@ function _fit_chain_n(xs, ys, zimg, x, y, z, noise, n::Int, axisctx, ccfg::Chain
         else
             # Random perturbation around the standard init for diversity
             p_start, amp_min, amp_range = _pack_chain_initial(xs, ys, zimg, n, axisctx, ccfg)
+            # The global search (DIRECT) ignores its start, so with it every start gives the same fit. The active-set
+            # path runs it once; its second start is the standard init itself, the later ones are perturbed.
+            if active_set && s == 2
+                res = _run_one_start(p_start, amp_min, amp_range; use_global=false)
+                res.rss < best_rss && ((best_rss, best_result, best_perr, best_amp_min, best_amp_range) = (res.rss, res, res.perr, amp_min, amp_range))
+                continue
+            end
             # Add noise to deltas (spacing variation) and sigmas
             # Param order: b0, [bx,by if tilted], amps(n), t0, deltas(n-1), us(n), [spars(n)], [sperps(n)]
             delta_start = n + 3 + (ccfg.chain_tilted_baseline ? 2 : 0)  # 1-based index of first spacing param after t0
@@ -1371,7 +1383,7 @@ function _fit_chain_n(xs, ys, zimg, x, y, z, noise, n::Int, axisctx, ccfg::Chain
             end
         end
 
-        res = _run_one_start(p_start, amp_min, amp_range)
+        res = _run_one_start(p_start, amp_min, amp_range; use_global=!ccfg.skip_global && !(active_set && s > 1))
         if res.rss < best_rss
             best_rss = res.rss
             best_result = res

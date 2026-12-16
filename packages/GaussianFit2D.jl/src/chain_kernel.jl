@@ -136,3 +136,52 @@ function chain_kernel_jacobian(K::ChainKernel, p)
     @views mul!(J[:, 4+n:3+2n], K.dpeak_dt, dts)
     return copy(J)
 end
+
+"""
+Bounded Levenberg-Marquardt with an active set, for the exact chain kernel. LsqFit clamps every step to the
+box and keeps the parameters that sit on a bound in the normal equations, so it stalls; here a parameter held
+at a bound by its gradient leaves the step. Stops when `window` accepted steps gain less than `ftol` of the RSS.
+Returns the parameters, their standard errors (NaN for those at a bound) and the stop reason.
+"""
+function chain_active_set_fit(kernel::ChainKernel, z, p0, lower, upper; max_iter::Int, ftol::Float64=1e-9, window::Int=5)
+    p = clamp.(p0, lower, upper); np = length(p)
+    r = chain_kernel_values(kernel, p) .- z; rss = sum(abs2, r)
+    damping = 1e-3; scale = zeros(np); history = [rss]; reason = :max_iter
+    J = chain_kernel_jacobian(kernel, p); free = collect(1:np)
+    for _ in 1:max_iter
+        g = J' * r; A = J' * J; d = diag(A)
+        scale .= max.(scale ./ 2, d, 1e-6 * maximum(d))
+        free = [i for i in 1:np if !((p[i] <= lower[i] && g[i] > 0) || (p[i] >= upper[i] && g[i] < 0))]
+        accepted = false
+        for _ in 1:25
+            factor = cholesky(Symmetric(A[free, free] + damping * Diagonal(scale[free])); check=false)
+            if issuccess(factor)
+                q = copy(p); q[free] .-= factor \ g[free]; q .= clamp.(q, lower, upper)
+                rq = chain_kernel_values(kernel, q) .- z; trial = sum(abs2, rq)
+                if trial < rss
+                    step = q .- p; gain = (rss - trial) / max(-(2dot(g, step) + dot(step, A * step)), 1e-300)
+                    damping = gain > 0.75 ? max(damping / 5, 1e-12) : gain < 0.25 ? 2damping : damping
+                    p, r, rss, accepted = q, rq, trial, true
+                    break
+                end
+            end
+            damping = 4max(damping, 1e-12)
+        end
+        accepted || (reason = :stationary; break)
+        J = chain_kernel_jacobian(kernel, p); push!(history, rss)
+        length(history) > window && history[end-window] - rss < ftol * rss && (reason = :converged; break)
+    end
+    perr = fill(NaN, np); inside = [i for i in 1:np if lower[i] < p[i] < upper[i]]
+    if length(z) > np && !isempty(inside)
+        factor = cholesky(Symmetric(J[:, inside]' * J[:, inside]); check=false)
+        issuccess(factor) && (perr[inside] = sqrt.(max.(diag(inv(factor)) .* rss ./ (length(z) - np), 0.0)))
+    end
+    return (params=p, perr=perr, rss=rss, reason=reason, iterations=length(history) - 1)
+end
+
+function _chain_solver_is_active_set(ccfg::ChainSweepConfig)
+    solver = lowercase(ccfg.chain_solver)
+    solver in ("lsqfit", "active_set") || error("chain_solver must be lsqfit or active_set, got $(ccfg.chain_solver)")
+    solver == "active_set" && lowercase(ccfg.chain_jacobian) != "exact" && error("chain_solver = active_set needs chain_jacobian = exact")
+    return solver == "active_set" && _chain_jacobian_is_exact(ccfg)
+end

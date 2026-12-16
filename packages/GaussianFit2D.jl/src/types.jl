@@ -86,6 +86,7 @@ Base.@kwdef mutable struct ChainSweepConfig
     chain_tilted_baseline::Bool = false   # add linear tilt bx·x + by·y to baseline (+2 params)
     # "finite": central differences on the reference model (the promoted path).
     # "exact": same model with an analytic Jacobian and a vectorised kernel (chain_kernel.jl).
+    chain_solver::String = "lsqfit"     # local solver: "lsqfit" | "active_set" (needs chain_jacobian = "exact")
     chain_jacobian::String = "finite"
     selection_criterion::String = "gcv"  # model selection: "bic" | "aicc" | "cv" | "gcv"
 end

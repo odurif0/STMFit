@@ -323,7 +323,7 @@ function _refine_circ_to_ell(results_circ, img, pcfg, ccfg_ell, ctx_circ)
         background=GaussianFit2D._off_roi_background(zimg, mask))
     n_eff = max(10, length(zfit) ÷ 9)
     ccfg_refine = deepcopy(ccfg_ell)
-    ccfg_refine.skip_global = true; ccfg_refine.max_iter = 50; ccfg_refine.multistart = 1
+    ccfg_refine.skip_global = true; ccfg_refine.chain_solver == "active_set" || (ccfg_refine.max_iter = 50); ccfg_refine.multistart = 1
     for r_c in results_circ
         r_c.success || continue
         n = r_c.n
@@ -379,7 +379,7 @@ function _configs(model, preproc, output_dir; selected_context=nothing, support_
         shared_sigma_types=get(model, "shared_sigma_types", 0),
         chain_spacing_model=get(model, "chain_spacing_model", "free"),
         chain_tilted_baseline=get(model, "chain_tilted_baseline", true),
-        chain_jacobian=String(get(model, "chain_jacobian", "finite")), peak_profile=Symbol(String(get(model, "peak_profile", "gaussian"))),
+        chain_jacobian=String(get(model, "chain_jacobian", "finite")), chain_solver=String(get(model, "chain_solver", "lsqfit")), peak_profile=Symbol(String(get(model, "peak_profile", "gaussian"))),
         skew_ratio_max=Float64(get(model, "skew_ratio_max", 2.0)),
         intelligent_sweep=true, fuse_z_bwd=true)
     isempty(support_rule) || (ccfg.support_threshold_rule = support_rule)
