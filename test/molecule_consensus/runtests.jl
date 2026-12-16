@@ -195,11 +195,19 @@ end
         delete!(b["model"], "geometry_support_threshold_rule"); b["model"]["support_threshold_rule"] = "profile_quantile_noise"
         @test a == b
     end
-    # The promoted unified config is the 6-mer decoupled config with the count range stated (2026-10-27).
+    # The previous promoted config is the 6-mer decoupled config with the count range stated (2026-10-27).
     u = TOML.parsefile(joinpath(repo, "config", "chitosan_unified_hybrid.toml")); d = TOML.parsefile(joinpath(repo, "config", "chitosan_decoupled_support.toml"))
     @test (u["model"]["n_min"], u["model"]["n_max"]) == (2, 24)
     delete!(u["model"], "n_min"); delete!(u["model"], "n_max")
     @test u == d
+    # The promoted config (2026-12-16) changes only how the fits are computed, and it is the default of the Slurm wrapper.
+    u = TOML.parsefile(joinpath(repo, "config", "chitosan_unified_hybrid.toml")); c = TOML.parsefile(joinpath(repo, "config", "chitosan_converged.toml"))
+    @test (c["model"]["chain_jacobian"], c["model"]["chain_solver"], c["model"]["split_max_iter"], c["model"]["split_multistart"]) ==
+          ("exact", "active_set", u["model"]["max_iter"], u["model"]["multistart"])
+    for k in ("chain_jacobian", "chain_solver", "split_max_iter", "split_multistart"); delete!(c["model"], k); end
+    for k in ("max_iter", "multistart"); delete!(c["model"], k); delete!(u["model"], k); end
+    @test c == u
+    @test occursin("STMFIT_COUNT_CONFIG:-config/chitosan_converged.toml", read(joinpath(repo, "hpc", "run_molecule_consensus.sbatch"), String))
     mktempdir() do dir
         selected = joinpath(dir, "counting_summary.tsv")
         R.write_table(selected, ["filepath", "status", "N_selected"],

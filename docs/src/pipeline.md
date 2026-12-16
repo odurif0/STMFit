@@ -106,8 +106,8 @@ For each scan, `GaussianFit2D.chain_gaussian_sweep`:
 3. fits a tube of half-width `fit_width_nm` around the axis with N Gaussian
    lobes plus a tilted baseline, for each feasible N;
 4. **circular sweep**: deterministic seeds from the raw axial signal, NLopt
-   global search then LsqFit (σ∥ = σ⟂);
-5. **circ→ell refinement**: LsqFit only, warm-started from each circular
+   global search then a local fit (σ∥ = σ⟂), run to convergence from 32 starts;
+5. **circ→ell refinement**: local fit only, warm-started from each circular
    solution. A global elliptical search diverges from the isotropic start and
    is not used;
 6. scores each N by GCV and keeps `min(circular, elliptical)` per N (the

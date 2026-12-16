@@ -31,7 +31,7 @@ penalty(κ) = 0                                    if κ ≤ κ_max
 objective = RSS × (1 + penalty(κ))
 ```
 
-Applied **only in the NLopt global stage** — the LsqFit LM refinement is
+Applied **only in the NLopt global stage** — the local refinement is
 unpenalized to keep the final fit unbiased.
 
 ## Pseudo-Voigt Profile
@@ -148,9 +148,9 @@ poorly constrained relative to each other — the κ penalty helps avoid this.
 
 ### 2D: Jacobian-based Errors
 
-The 2D fit also uses LsqFit for local refinement. Parameter errors are
-extracted from `estimate_covar(fit)` and stored per result. These are
-errors in the *encoded* (sigmoid-transformed) parameter space.
+Parameter errors come from the same formula at the fitted point and are stored
+per result. They are errors in the *encoded* (sigmoid-transformed) parameter
+space; a parameter that sits on a bound has none.
 
 ## Generalized Cross-Validation (GCV)
 
@@ -178,15 +178,18 @@ or when the linear approximation is suspected to be inadequate.
 
 ## Multistart Optimization
 
-Each N in the 2D sweep runs NLopt DIRECT_L (global) followed by LsqFit
-Levenberg-Marquardt (local). The `multistart` parameter controls how many
-randomly perturbed restarts are attempted.
+Each N in the 2D sweep runs NLopt DIRECT_L (global) followed by a local
+least-squares fit. DIRECT_L searches the whole box and ignores its starting
+point, so restarting it gives the same fit each time. Until 2026-12-16 this
+made `multistart` a no-op, read as evidence of a single minimum.
 
-**Default: `multistart=1`**. Benchmarked on chitosan STM data, all restarts
-converge to the same minimum (identical BIC and RSS). The NLopt DIRECT_L
-algorithm is sufficiently robust for this landscape — additional starts add
-linear time cost with no improvement in fit quality. Increase only if you
-observe convergence to a clearly wrong local minimum.
+With `chain_solver = "active_set"` (promoted), the global search runs once and
+the other starts go straight to the local solver: the standard start, then
+random perturbations of its spacings and widths. Several minima do exist: on
+32 fits of 8 scans, one start is within 1% of the best RSS in 19, 32 starts in
+31. The local solver holds a parameter that its gradient pushes against a
+bound, removes it from the step, and stops when five steps gain less than
+1e-9 of the RSS.
 
 ## ROI Detection with Otsu Thresholding
 

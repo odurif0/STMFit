@@ -19,18 +19,20 @@ git show archive/pre-cleanup-20260929:docs/src/journal.md
 git show archive/pre-cleanup-20260929:docs/src/journal_archive.md
 ```
 
-## Current state (2026-10-27)
+## Current state (2026-12-16)
 
 **Method** (promoted): per-scan GCV counting on the capped support, with
 fixed-N geometry refits on the legacy support
-(`chitosan_unified_hybrid.toml` since 2026-10-27, the decoupled config with
-the count range stated), then repeated-scan
+(`chitosan_converged.toml` since 2026-12-16, by the user's decision before its
+benchmark grade: the previous `chitosan_unified_hybrid.toml` with the fits run
+to convergence from 32 starts), then repeated-scan
 molecule consensus with registered-ROI refits (`molecule_consensus.toml`),
 then per-scan assignment learned on corroborated scans
 (`unit_assignment_corroborated_training.toml`), then binomial latent-class
 fusion. Entry point: `scripts/pipeline/run_molecule_consensus_chitosan.jl`.
-The 10–20mer application uses the same config (experiment K3; current
-application run `k3_1020_e338ec2`); every run ends with its label-free
+The 10–20mer application uses the same config. Every figure below, and the
+length table (`acc1020_75dff0f`), comes from the previous config until the
+runs of campaign W are graded; every run ends with its label-free
 quality page `qc/`.
 
 **Benchmark** (fresh raw run, 12380719, `70a9baa`; full145 own-N): 137/145
@@ -5375,3 +5377,21 @@ At N ≥ 8 the last row is −0.037 [−0.115, +0.038].
   curated scans) is run unchanged and reported next to the current counts.
   Promotion is the user's decision. If GCV over-counts with converged fits,
   changing the selection is a new declared campaign with held-out sessions.
+
+### 2026-12-16 — Converged fits become the default method (user decision, before the 6-mer grade)
+
+- **Decision.** The user asked to make the new method the default while its
+  6-mer run (campaign W, job 14190285) was still counting. The declared rule
+  left promotion to the user; its test was not finished. The rule for reading
+  the test does not change: if the exact-N difference is negative, that is
+  reported, with a proposal to go back.
+- **Change.** `fast-fit` merged into main. `config/chitosan_converged.toml`
+  is the default of `hpc/run_molecule_consensus.sbatch`, the README and the
+  runbook. The wrapper now uses every CPU of the job instead of 4. The
+  previous config stays in place, unchanged:
+  `STMFIT_COUNT_CONFIG=config/chitosan_unified_hybrid.toml` gives the former
+  method back.
+- **Not affected.** `scripts/tools/inspect_one_file.jl` has its own older
+  settings and still uses the former fits.
+- **Headlines.** The README, index and runbook figures are still those of the
+  previous config. They change only with the grade of campaign W.

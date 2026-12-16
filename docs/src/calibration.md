@@ -5,7 +5,7 @@ predicting. It is *independently calibrated* only when its value was also
 chosen without benchmark grades. This page states which parameters satisfy
 which condition.
 
-## Counting (`config/chitosan.toml`, promoted as `config/chitosan_unified_hybrid.toml`)
+## Counting (`config/chitosan.toml`, promoted as `config/chitosan_converged.toml`)
 
 | Parameter | Value | Basis |
 |---|---|---|
@@ -15,6 +15,7 @@ which condition.
 | `fit_width_nm` | 0.16 | Tube half-width. Chosen 0.15 → 0.16 on benchmark counting sweeps |
 | `support_noise_k`, `support_padding_nm` | 2.5, 0.25 | Support threshold and padding. Padding chosen 0.20 → 0.25 on benchmark sweeps |
 | `support_threshold_rule`, `geometry_support_threshold_rule` | `half_maximum_cap`, `profile_quantile_noise` (promoted); `profile_quantile_noise` for both in `chitosan.toml` | The capped rule was declared from label-free profiles only (2026-09-30). Its use for counting with a legacy geometry support was a declared experiment, graded on the 6-mer and compared (not validated) with 10–20mer length readings, then adopted by the user after the grade (2026-10-25) |
+| `chain_solver`, `multistart`, `max_iter` | `active_set`, 32, 3000 (promoted) | Numerical, not physical. Chosen on the residual sum of squares of 32 fits of 8 scans, without looking at any count (journal 2026-12-16): 31 of 32 fits within 1% of the best of 64 starts |
 | `kappa_max` | 10 | Condition-number penalty. Chosen 8 → 10 on benchmark sweeps |
 | `selection_criterion` | `gcv` | Methodological choice ([Model selection](selection.md)) |
 | `robust_guard_nu`, `gcv_ambiguity_rel_threshold`, `support_midpoint_up_gcv_rel_threshold` | 8, 0.05, 0.30 | Hybrid rule thresholds, adopted after benchmark grades |

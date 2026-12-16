@@ -13,8 +13,9 @@ set -euo pipefail
 # STMFIT_COUNT_CONFIG (default: the promoted config, the same for the 6-mer and
 # the 10-20mer), STMFIT_ASSIGNMENT_CONFIG,
 # STMFIT_TEMPLATES (default: tracked frozen molds), STMFIT_SELECTED_SUMMARY
-# (reuse per-scan counts; development only) and STMFIT_COUNT_SHARDS (count in
-# that many single-thread processes; request as many CPUs).
+# (reuse per-scan counts; development only) and STMFIT_COUNT_SHARDS (count and
+# fit in that many single-thread processes; default: every CPU of the job, about
+# 1 GB of memory each).
 if [[ $# -gt 1 ]] || [[ $# -eq 1 && "$1" != "--dry-run" ]]; then
     echo "Usage: $0 [--dry-run]" >&2; exit 2
 fi
@@ -31,11 +32,12 @@ if [[ $# -eq 0 ]]; then
     : "${SLURM_JOB_ID:?Run on a compute node}"
     [[ "${SLURM_CPUS_PER_TASK:-0}" -ge 4 ]] || { echo "Four CPUs required" >&2; exit 2; }
 fi
+shards="${STMFIT_COUNT_SHARDS:-${SLURM_CPUS_PER_TASK:-}}"
 export GKSwstype=100 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 JULIA_NUM_THREADS=4
 exec "$JULIA_BIN" --startup-file=no -t 4 --project=. scripts/pipeline/run_molecule_consensus_chitosan.jl \
-    --data-dir "$STMFIT_INPUT_DIR/${STMFIT_RAW_SUBDIR:-full146_raw}" --count-config "${STMFIT_COUNT_CONFIG:-config/chitosan_unified_hybrid.toml}" \
+    --data-dir "$STMFIT_INPUT_DIR/${STMFIT_RAW_SUBDIR:-full146_raw}" --count-config "${STMFIT_COUNT_CONFIG:-config/chitosan_converged.toml}" \
     --config "${STMFIT_ASSIGNMENT_CONFIG:-config/unit_assignment_corroborated_training.toml}" \
     --consensus-config config/molecule_consensus.toml \
     --templates "${STMFIT_TEMPLATES:-dft/molds/chitosan_cc_molds_native_v1.tsv}" --outdir "$STMFIT_OUTDIR" \
     ${STMFIT_SELECTED_SUMMARY:+--selected-summary "$STMFIT_SELECTED_SUMMARY"} \
-    ${STMFIT_COUNT_SHARDS:+--count-shards "$STMFIT_COUNT_SHARDS"} "$@"
+    ${shards:+--count-shards "$shards"} "$@"

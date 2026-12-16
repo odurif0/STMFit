@@ -1,5 +1,6 @@
 # STMFit counting config: config/chitosan_unified_hybrid.toml with the fits run to convergence (campaign W, 2026-12-16).
-# Same model, constraints and selection; exact derivatives, active-set solver, 32 starts (chosen on RSS only). Not promoted.
+# Same model, constraints and selection; exact derivatives, active-set solver, 32 starts (chosen on RSS only).
+# Promoted on 2026-12-16 by the user, before its benchmark grade.
 # STMFit counting config — chitosan on Cu(100), the promoted 6-mer count policy for both the
 # 6-mer benchmark and the 10–20mer application (experiment K3, declared 2026-10-26).
 # Identical to config/chitosan_decoupled_support.toml except that n_min and n_max are stated
