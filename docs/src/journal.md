@@ -5354,8 +5354,8 @@ At N ≥ 8 the last row is −0.037 [−0.115, +0.038].
   fits; 32 starts (one after the global search, one from the standard start,
   30 perturbed). Model, constraints, GCV, guards and the assignment stay as
   promoted. The split-profile refit keeps its promoted budget.
-- **Choices made on RSS only**, on 8 scans and 32 fits (two to three of them
-  6-mer scans; no count looked at). One start of the new solver (about 100
+- **Choices made on RSS only**, on 8 scans and 32 fits (4 scans of the 6-mer
+  folder, 4 of the 10–20mer; no count looked at). One start of the new solver (about 100
   steps, 0.1 s) is better than 10,000 LsqFit iterations in 28 of 32 fits.
   With 32 starts, 31 of 32 fits are within 1% of the best RSS found with 64;
   with 1 start, 19 of 32.
