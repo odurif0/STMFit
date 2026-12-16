@@ -3,7 +3,7 @@
 # accepted by eye; 10_20mer_candidates = usable scans awaiting the visual review; empty = discarded, for the reason in motif.
 # source: auto (catalog status), validation_utilisateur (the user's visual review, 2026-10-22), tri_assistant_aveugle (the
 # assistant's blind visual sort of the undecided scans of the 10-20mer runs, 2026-12-11, after a blind test against the
-# user: 95 of 100). raw: path under data/raw/.
+# user: 95 of 100; the last 178 on 2026-12-16, 28 of 30 hidden controls). raw: path under data/raw/.
 # scripts/grading/report_data_sets.jl builds data/sets/ and data/INDEX.tsv from it. No label: application inputs only; never read by the method.
 file	session	set	motif	source	note	sha256	raw
 260326_001.sxm	Cu100LHe03252026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	65c58fc67ce0dd977ee00a1a089a87900843c6e9faa3c89b842ff4b9d07a9669	10_20mer/Cu100LHe03252026/260326_001.sxm
@@ -24,9 +24,9 @@ file	session	set	motif	source	note	sha256	raw
 260327_004.sxm	Cu100LHe03272026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	f721d5197fee44296fd66a6d55ecb089cba05f14dee87642ce7b455047af6942	10_20mer/Cu100LHe03272026/260327_004.sxm
 260327_005.sxm	Cu100LHe03272026		vue_large	auto	cadre 70.00x70.00 nm > 20 nm	876f0399a7b26843c01bc359cdbe8a784ef17c5c5f6d9a3d1328ee222f25c05d	10_20mer/Cu100LHe03272026/260327_005.sxm
 260327_006.sxm	Cu100LHe03272026		vue_large	auto	cadre 50.00x50.00 nm > 20 nm	549e8d5f470425120d4e8f49dd15c0b7a36ceef9918165d8f4d93ec8434042f3	10_20mer/Cu100LHe03272026/260327_006.sxm
-260327_007.sxm	Cu100LHe03272026	10_20mer_candidates		auto	roi_touches_border	402529ee337fcee1dc7319ab8f41162521c7f9f6dca502749aea030519d60975	10_20mer/Cu100LHe03272026/260327_007.sxm
+260327_007.sxm	Cu100LHe03272026		folded_or_crossed	tri_assistant_aveugle	roi_touches_border; assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	402529ee337fcee1dc7319ab8f41162521c7f9f6dca502749aea030519d60975	10_20mer/Cu100LHe03272026/260327_007.sxm
 260327_008.sxm	Cu100LHe03272026		not_chitosan	validation_utilisateur		8ecdb0beca45a5f42b5897bb79cc414707e1136d27ec6abb8db771da9ced806d	10_20mer/Cu100LHe03272026/260327_008.sxm
-260327_009.sxm	Cu100LHe03272026	10_20mer_candidates		auto		2b1db02fea81523596b5c2db06a30c2692c5bfda1e2dcb0f9d6bdfa7b4f067d2	10_20mer/Cu100LHe03272026/260327_009.sxm
+260327_009.sxm	Cu100LHe03272026		tip_artifact	tri_assistant_aveugle	assistant 2026-12-16: no_molecule_or_tip_artifact	2b1db02fea81523596b5c2db06a30c2692c5bfda1e2dcb0f9d6bdfa7b4f067d2	10_20mer/Cu100LHe03272026/260327_009.sxm
 260327_010.sxm	Cu100LHe03272026		vue_large	auto	cadre 50.00x50.00 nm > 20 nm	ed7cdc284334dccaa2fc19216d19790ce2609dd4617a81edd45d06bf4eabe0b9	10_20mer/Cu100LHe03272026/260327_010.sxm
 260327_011.sxm	Cu100LHe03272026		vue_large	auto	cadre 50.00x50.00 nm > 20 nm	2f14a8fe3895b231407587962c37ba99bba775d08eca012e4aaf51413ba68d54	10_20mer/Cu100LHe03272026/260327_011.sxm
 260330_001.sxm	Cu100LHe03272026		not_chitosan	validation_utilisateur	roi_touches_border	cd976ef7a7affea33074f02012b52dde33acdd97f59e1fdac14a7cf38215f0ba	10_20mer/Cu100LHe03272026/260330_001.sxm
@@ -81,7 +81,7 @@ file	session	set	motif	source	note	sha256	raw
 251206_017.sxm	Cu100LHe06122025	10_20mer_accepted		validation_utilisateur		947bef817087ebbe7b4634d982fd37933297a1758c0a66aa00cff3bfbe2c44d5	10_20mer/Cu100LHe06122025/251206_017.sxm
 251206_018.sxm	Cu100LHe06122025	10_20mer_accepted		validation_utilisateur		a2a3c0aa975b252ed61cd7663bb8a5a26aaba32792d36c9810a586b733f2b3fa	10_20mer/Cu100LHe06122025/251206_018.sxm
 251206_020.sxm	Cu100LHe06122025		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	c936c83a2c25fa4d024e4b81f7fd078389426673a77d00c1ef99a57c79ef73be	10_20mer/Cu100LHe06122025/251206_020.sxm
-251206_021.sxm	Cu100LHe06122025	10_20mer_candidates		auto		e49ae76bd77753e2042ffea8488eb788404bfc23bca289e7d4720ff4e45030fc	10_20mer/Cu100LHe06122025/251206_021.sxm
+251206_021.sxm	Cu100LHe06122025		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	e49ae76bd77753e2042ffea8488eb788404bfc23bca289e7d4720ff4e45030fc	10_20mer/Cu100LHe06122025/251206_021.sxm
 251206_022.sxm	Cu100LHe06122025		vue_large	auto	cadre 200.00x200.00 nm > 20 nm	745e22d2a60eb2acba8be98dfebbcbb188764fbe8a5258e336d579b9995be279	10_20mer/Cu100LHe06122025/251206_022.sxm
 251206_023.sxm	Cu100LHe06122025		vue_large	auto	cadre 50.00x50.00 nm > 20 nm	86c76ef5d1bd836c7ab4ec60da17fe433b243b6f4dc01061e1fc7fb18990bb6a	10_20mer/Cu100LHe06122025/251206_023.sxm
 251206_024.sxm	Cu100LHe06122025		vue_large	auto	cadre 200.00x200.00 nm > 20 nm	9e8bc79800b8c23f15bd7935d4c7af504b1b27473096d69e4a11c4857fee04fe	10_20mer/Cu100LHe06122025/251206_024.sxm
@@ -141,7 +141,7 @@ file	session	set	motif	source	note	sha256	raw
 251210_005.sxm	Cu100LHe10122025		vue_large	auto	cadre 200.00x200.00 nm > 20 nm	d071d43ae8fea091ef26b627b6a6ade1b1b95b6df5c98b0bcf4c85edbb478039	10_20mer/Cu100LHe11122025/Cu100LHe10122025/251210_005.sxm
 251210_006.sxm	Cu100LHe10122025		vue_large	auto	cadre 200.00x200.00 nm > 20 nm	20a66b894e44d2115b2a7c3a556ab051f0229a3d2706d7090570f2969f6c4f4d	10_20mer/Cu100LHe11122025/Cu100LHe10122025/251210_006.sxm
 251210_007.sxm	Cu100LHe10122025		several_objects	validation_utilisateur	roi_touches_border, several_objects	6f842848051bb2a4f99de44d52b89a3a66e00eb7e6b185601a4e467f3dbaec59	10_20mer/Cu100LHe11122025/Cu100LHe10122025/251210_007.sxm
-251210_008.sxm	Cu100LHe10122025	10_20mer_candidates		auto		f9d1e17220a07762af1d621a26bdcc59fc354b49b22e37c1d009356682fb0f1c	10_20mer/Cu100LHe11122025/Cu100LHe10122025/251210_008.sxm
+251210_008.sxm	Cu100LHe10122025		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	f9d1e17220a07762af1d621a26bdcc59fc354b49b22e37c1d009356682fb0f1c	10_20mer/Cu100LHe11122025/Cu100LHe10122025/251210_008.sxm
 251210_009.sxm	Cu100LHe10122025		uncertain	validation_utilisateur	several_objects	2dbff6aea791e58db118cf46233e135343384328216c2ac0cacaa9628a271c5a	10_20mer/Cu100LHe11122025/Cu100LHe10122025/251210_009.sxm
 251210_010.sxm	Cu100LHe10122025		uncertain	validation_utilisateur	several_objects	bc89c6ff7a63f06be05c06d6676bfe0f134b89afafb26900b670a5d6e97bc0b6	10_20mer/Cu100LHe11122025/Cu100LHe10122025/251210_010.sxm
 251210_011.sxm	Cu100LHe10122025		cut_chain	validation_utilisateur	partial_scan, roi_touches_unscanned, roi_touches_border, several_objects	2a57ca11d5b0e3cc5db3cd84b9f072f6c0f0551dfa97dc772297f2a9df4a090c	10_20mer/Cu100LHe11122025/Cu100LHe10122025/251210_011.sxm
@@ -255,7 +255,7 @@ file	session	set	motif	source	note	sha256	raw
 260112_019.sxm	Cu100LHe12012026		vue_large	auto	cadre 200.00x200.00 nm > 20 nm	c718ff378a22d34ef87604b0ef1e9c47bf4e03322b309db67bc389a3b793c698	10_20mer/Cu100LHe12012026/260112_019.sxm
 260112_020.sxm	Cu100LHe12012026		vue_large	auto	cadre 200.00x200.00 nm > 20 nm	1a0407b3ea9f9079bd84ab131d5d8029cc1470e4943ac4d56c7abc048a193375	10_20mer/Cu100LHe12012026/260112_020.sxm
 260112_021.sxm	Cu100LHe12012026		vue_large	auto	cadre 30.00x30.00 nm > 20 nm	76e094423da59f00342eb15b39856ceb9ff3ebded4ff0180da05e77dac560880	10_20mer/Cu100LHe12012026/260112_021.sxm
-260112_022.sxm	Cu100LHe12012026	10_20mer_candidates		auto	partial_scan	adfd6910d66c94e4ffe9ac1b69b9f493b385864eea4cbd0d37de45d502784d3e	10_20mer/Cu100LHe12012026/260112_022.sxm
+260112_022.sxm	Cu100LHe12012026		uncertain	tri_assistant_aveugle	partial_scan; assistant 2026-12-16: uncertain_or_fragment	adfd6910d66c94e4ffe9ac1b69b9f493b385864eea4cbd0d37de45d502784d3e	10_20mer/Cu100LHe12012026/260112_022.sxm
 260112_023.sxm	Cu100LHe12012026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	abcc27aa53b8f3998ecc034cb81b5a6fef879aa36cb9dc70489ce2638c69b15d	10_20mer/Cu100LHe12012026/260112_023.sxm
 260212_001.sxm	Cu100LHe12022026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	bcb39afe79bb91637c1e98d01b6e5dfffe69e9bd327547664722de32688049bd	10_20mer/Cu100LHe12022026/260212_001.sxm
 260212_002.sxm	Cu100LHe12022026		no_molecule	validation_utilisateur	roi_touches_border, several_objects, fwd_bwd_mismatch	0213a7a9adc31a710eaca94264c9ee9adc58eda843547a62d863c5d04b3b1148	10_20mer/Cu100LHe12022026/260212_002.sxm
@@ -268,8 +268,8 @@ file	session	set	motif	source	note	sha256	raw
 260212_009.sxm	Cu100LHe12022026		no_molecule	validation_utilisateur	roi_touches_border, several_objects	56d92b16c21d4d20259db4ba7f7a122bdf946f9a1d5fca680a74c0862b81a1a7	10_20mer/Cu100LHe12022026/260212_009.sxm
 260212_010.sxm	Cu100LHe12022026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	ae22a82a52c02a6f40fc79f76f20889f82c78aa2086af5f9626480b0ca665c3f	10_20mer/Cu100LHe12022026/260212_010.sxm
 260212_011.sxm	Cu100LHe12022026		vue_large	auto	cadre 30.00x30.00 nm > 20 nm	9c189bb80a192f192d08f31825208c1284c764ec875d8f07734c2e0f7c96e331	10_20mer/Cu100LHe12022026/260212_011.sxm
-260212_012.sxm	Cu100LHe12022026	10_20mer_candidates		auto		3db34ec5632df2debee7b49ad44726d33a6684c6643b8f1ba6cf743d78e6b215	10_20mer/Cu100LHe12022026/260212_012.sxm
-260212_013.sxm	Cu100LHe12022026	10_20mer_candidates		auto		37819aa7c7b7ae27120e5f90e6bb7375bd1788bae6f3ca6921dad51932d2f9db	10_20mer/Cu100LHe12022026/260212_013.sxm
+260212_012.sxm	Cu100LHe12022026		uncertain	tri_assistant_aveugle	assistant 2026-12-16: uncertain_or_fragment	3db34ec5632df2debee7b49ad44726d33a6684c6643b8f1ba6cf743d78e6b215	10_20mer/Cu100LHe12022026/260212_012.sxm
+260212_013.sxm	Cu100LHe12022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	37819aa7c7b7ae27120e5f90e6bb7375bd1788bae6f3ca6921dad51932d2f9db	10_20mer/Cu100LHe12022026/260212_013.sxm
 260212_014.sxm	Cu100LHe12022026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	f0d746d8be19f3918cc29997d71943ddf3a69cea79faf4e7e84c4c12412ba9cd	10_20mer/Cu100LHe12022026/260212_014.sxm
 260212_015.sxm	Cu100LHe12022026	10_20mer_accepted		tri_assistant_aveugle	assistant: linear chain across a step	4ec391ac74319c3ef233bc520f8a57e06f17cc80353c91e2a213a5d7c8dc21c1	10_20mer/Cu100LHe12022026/260212_015.sxm
 260212_016.sxm	Cu100LHe12022026	10_20mer_accepted		tri_assistant_aveugle	assistant: short chain across a step, artefact band (as 260212_015)	d0557d4b47766cdbe50533bbf4407df2e3fc1f7d060186db4ff85378bf0b6b65	10_20mer/Cu100LHe12022026/260212_016.sxm
@@ -303,17 +303,17 @@ file	session	set	motif	source	note	sha256	raw
 260212_044.sxm	Cu100LHe12022026		vue_large	auto	cadre 50.00x50.00 nm > 20 nm	0db9bfaea353e36c9b09475e84f04d09442aba9c6cf55fb8c77276f66f4da13f	10_20mer/Cu100LHe12022026/260212_044.sxm
 260212_045.sxm	Cu100LHe12022026		uncertain	validation_utilisateur	partial_scan, roi_touches_unscanned, roi_touches_border, several_objects	681b6b185d15ce3da987a239575784cc5cb4c4c89001158fc4baa49ca8275e88	10_20mer/Cu100LHe12022026/260212_045.sxm
 260212_046.sxm	Cu100LHe12022026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	0ab73150e38bc66480e082cbf69f0570904751bdf6973281b48868465e88c645	10_20mer/Cu100LHe12022026/260212_046.sxm
-260212_047.sxm	Cu100LHe12022026	10_20mer_candidates		auto	partial_scan	0ba663d80e6a24a7dbcee1bebafdf186bbbb194549251f05aef5b7835f836de8	10_20mer/Cu100LHe12022026/260212_047.sxm
-260212_048.sxm	Cu100LHe12022026	10_20mer_candidates		auto	partial_scan, roi_touches_unscanned, roi_touches_border, several_objects	bea7dd1b2b25d0049520a011caf7c244099cfaf7798043dff7e95a8f15961a6c	10_20mer/Cu100LHe12022026/260212_048.sxm
+260212_047.sxm	Cu100LHe12022026		folded_or_crossed	tri_assistant_aveugle	partial_scan; assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	0ba663d80e6a24a7dbcee1bebafdf186bbbb194549251f05aef5b7835f836de8	10_20mer/Cu100LHe12022026/260212_047.sxm
+260212_048.sxm	Cu100LHe12022026		tip_artifact	tri_assistant_aveugle	partial_scan, roi_touches_unscanned, roi_touches_border, several_objects; assistant 2026-12-16: no_molecule_or_tip_artifact	bea7dd1b2b25d0049520a011caf7c244099cfaf7798043dff7e95a8f15961a6c	10_20mer/Cu100LHe12022026/260212_048.sxm
 260212_049.sxm	Cu100LHe12022026		vue_large	auto	cadre 50.00x50.00 nm > 20 nm	95d7ef5c878044bf975439ae2729ca8719f89af37f584899d74c4f3149da8582	10_20mer/Cu100LHe12022026/260212_049.sxm
 260212_050.sxm	Cu100LHe12022026		vue_large	auto	cadre 40.00x40.00 nm > 20 nm	4236ac926aa6af20900a90d990504399cfef18bc278ef0d250df4f19606a08de	10_20mer/Cu100LHe12022026/260212_050.sxm
-260212_051.sxm	Cu100LHe12022026	10_20mer_candidates		auto		5793157e239cc552160d3ee8b5fe126d4899e65dcf4b8f1466bf5a140ba1089a	10_20mer/Cu100LHe12022026/260212_051.sxm
+260212_051.sxm	Cu100LHe12022026		uncertain	tri_assistant_aveugle	assistant 2026-12-16: uncertain_or_fragment	5793157e239cc552160d3ee8b5fe126d4899e65dcf4b8f1466bf5a140ba1089a	10_20mer/Cu100LHe12022026/260212_051.sxm
 260212_052.sxm	Cu100LHe12022026		no_molecule	validation_utilisateur	roi_touches_border, several_objects	235303bed2d2fcb693c0c19cfe32a280a9a57861c7ea63065657480b23b523b0	10_20mer/Cu100LHe12022026/260212_052.sxm
 260212_053.sxm	Cu100LHe12022026		cut_chain	validation_utilisateur	roi_touches_border	5331ca51ead22e7320ea79ac8d82ea20d0eeb35481f44de40c201c40c07c890b	10_20mer/Cu100LHe12022026/260212_053.sxm
 260212_054.sxm	Cu100LHe12022026		vue_large	auto	cadre 60.00x60.00 nm > 20 nm	40bafa8b7c9590df137865eff3fc38a9bf131499368cb2cc5e760425713d95fb	10_20mer/Cu100LHe12022026/260212_054.sxm
 260212_055.sxm	Cu100LHe12022026		chaine_coupee	auto	la zone de la molécule traverse le cadre	106c8c00908717bbf675f924a54b904aae7e630cff9e1bb277e0a74fb764a416	10_20mer/Cu100LHe12022026/260212_055.sxm
 260212_056.sxm	Cu100LHe12022026		vue_large	auto	cadre 50.00x50.00 nm > 20 nm	6620255e111fd40190d6b473543e0697afc239afbdf89cc16f0bb9c17bd71e62	10_20mer/Cu100LHe12022026/260212_056.sxm
-260212_057.sxm	Cu100LHe12022026	10_20mer_candidates		auto		450a72abc92b141bdaea04545f990993b720ad37f1ba2959591c30170df31421	10_20mer/Cu100LHe12022026/260212_057.sxm
+260212_057.sxm	Cu100LHe12022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	450a72abc92b141bdaea04545f990993b720ad37f1ba2959591c30170df31421	10_20mer/Cu100LHe12022026/260212_057.sxm
 260212_058.sxm	Cu100LHe12022026		vue_large	auto	cadre 30.00x30.00 nm > 20 nm	4372df48c0b33fe830158afb1037a83d78caedec0fc9ab4810fdc3798cdbcd50	10_20mer/Cu100LHe12022026/260212_058.sxm
 260212_059.sxm	Cu100LHe12022026		folded_or_crossed	tri_assistant_aveugle	partial_scan; assistant: large blob at end, short	8590571ddf40aa727df1de88487f3c829ce9f6da488e630d75b322e488b415e2	10_20mer/Cu100LHe12022026/260212_059.sxm
 260212_060.sxm	Cu100LHe12022026		folded_or_crossed	tri_assistant_aveugle	partial_scan; assistant: large blob at end, as 260212_059	c0e9999d73b9567032c17945424a6c7abfbbb7fbfb49e4be2f9ff293073c362e	10_20mer/Cu100LHe12022026/260212_060.sxm
@@ -361,8 +361,8 @@ file	session	set	motif	source	note	sha256	raw
 260113_006.sxm	Cu100LHe13012026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	acd3c697a9525786c5af0708b45dbe26cc25a5c560f67d01fbc80035ccd6fdb2	10_20mer/Cu100LHe13012026/260113_006.sxm
 260113_007.sxm	Cu100LHe13012026		vue_large	auto	cadre 40.00x40.00 nm > 20 nm	31c3de321a3228c16351288a190a816571e83215ad0b54809648f1618d726186	10_20mer/Cu100LHe13012026/260113_007.sxm
 260113_008.sxm	Cu100LHe13012026		several_objects	validation_utilisateur	partial_scan, roi_touches_border, several_objects	7260e974b9123a19580439370649a487bcbb88d0b86ea3e82413e6967df87d12	10_20mer/Cu100LHe13012026/260113_008.sxm
-260113_009.sxm	Cu100LHe13012026	10_20mer_candidates		auto	partial_scan	b28f99be911618faf17d96672d4a6fa388777c274d63a3207420875ce86826e1	10_20mer/Cu100LHe13012026/260113_009.sxm
-260113_010.sxm	Cu100LHe13012026	10_20mer_candidates		auto	partial_scan	d42a8c480f6a9297cc6bf05a5e9ecded6ff266bb4e922bf5aa6eeb230cdd0d06	10_20mer/Cu100LHe13012026/260113_010.sxm
+260113_009.sxm	Cu100LHe13012026	10_20mer_accepted		tri_assistant_aveugle	partial_scan; assistant 2026-12-16: linear unbranched lobed chain	b28f99be911618faf17d96672d4a6fa388777c274d63a3207420875ce86826e1	10_20mer/Cu100LHe13012026/260113_009.sxm
+260113_010.sxm	Cu100LHe13012026	10_20mer_accepted		tri_assistant_aveugle	partial_scan; assistant 2026-12-16: linear unbranched lobed chain	d42a8c480f6a9297cc6bf05a5e9ecded6ff266bb4e922bf5aa6eeb230cdd0d06	10_20mer/Cu100LHe13012026/260113_010.sxm
 260113_011.sxm	Cu100LHe13012026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	2e6ec6f910d68f6c19f438e5ce254dca866b3c2aa5e3ab214323add7958cce2d	10_20mer/Cu100LHe13012026/260113_011.sxm
 260113_012.sxm	Cu100LHe13012026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	a6e89661b7487b82aa5fac9796c3e8db7151cfc78063893178dee28cc79649bf	10_20mer/Cu100LHe13012026/260113_012.sxm
 260113_013.sxm	Cu100LHe13012026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	94cedc8e4341d345478b1f69f1c923f99e9d93b7e6997d8f54d22679f04174dd	10_20mer/Cu100LHe13012026/260113_013.sxm
@@ -373,18 +373,18 @@ file	session	set	motif	source	note	sha256	raw
 260113_018.sxm	Cu100LHe13012026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	6ca90c6cb9cc5c0325c2721e58d900cb93eea7d0cd2615471ccb1fff91bdfb1d	10_20mer/Cu100LHe13012026/260113_018.sxm
 260213_001.sxm	Cu100LHe13022026		vue_large	auto	cadre 40.00x40.00 nm > 20 nm	901591a8288b72dcf3464b0ba7c15f4c667fde147e2a21d9283273430db354ca	10_20mer/Cu100LHe13022026/260213_001.sxm
 260213_002.sxm	Cu100LHe13022026		vue_large	auto	cadre 70.00x70.00 nm > 20 nm	79762d66e919c202f3356c168aab4deecc3c0c7a9e4e8977e95b9ebef71b31f7	10_20mer/Cu100LHe13022026/260213_002.sxm
-260213_003.sxm	Cu100LHe13022026	10_20mer_candidates		auto	several_objects	0239bce0b57e00be430438fa8b20be6de0e47589dd9c0ac3dc5ab7f943e05b95	10_20mer/Cu100LHe13022026/260213_003.sxm
-260213_004.sxm	Cu100LHe13022026	10_20mer_candidates		auto	several_objects	6f2d68261e222209ab92fa4ca15ef4043a437e74aca21e455142f2adc4571e0d	10_20mer/Cu100LHe13022026/260213_004.sxm
+260213_003.sxm	Cu100LHe13022026		several_objects	tri_assistant_aveugle	several_objects; assistant 2026-12-16: several_objects	0239bce0b57e00be430438fa8b20be6de0e47589dd9c0ac3dc5ab7f943e05b95	10_20mer/Cu100LHe13022026/260213_003.sxm
+260213_004.sxm	Cu100LHe13022026		several_objects	tri_assistant_aveugle	several_objects; assistant 2026-12-16: several_objects	6f2d68261e222209ab92fa4ca15ef4043a437e74aca21e455142f2adc4571e0d	10_20mer/Cu100LHe13022026/260213_004.sxm
 260213_005.sxm	Cu100LHe13022026		vue_large	auto	cadre 50.00x50.00 nm > 20 nm	a3693eeb5ea3b45b801d5d8407cce7a3b5a09b0851ee69175afdb699b2444db1	10_20mer/Cu100LHe13022026/260213_005.sxm
 260213_006.sxm	Cu100LHe13022026		vue_large	auto	cadre 30.00x30.00 nm > 20 nm	34a79079b17d6a3898dc4744e55847ccef0a2e7a03936c0d2a5cdcb5028b3bb4	10_20mer/Cu100LHe13022026/260213_006.sxm
-260213_007.sxm	Cu100LHe13022026	10_20mer_candidates		auto		2c3b476f0764b808fd50866e4bd059d281450c0561f7023310b6d0fe6c13af91	10_20mer/Cu100LHe13022026/260213_007.sxm
-260213_008.sxm	Cu100LHe13022026	10_20mer_candidates		auto		f22988343105114d4f079bfaa44cfea88f767eecf9b7b96119b716ba8347cc15	10_20mer/Cu100LHe13022026/260213_008.sxm
+260213_007.sxm	Cu100LHe13022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	2c3b476f0764b808fd50866e4bd059d281450c0561f7023310b6d0fe6c13af91	10_20mer/Cu100LHe13022026/260213_007.sxm
+260213_008.sxm	Cu100LHe13022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	f22988343105114d4f079bfaa44cfea88f767eecf9b7b96119b716ba8347cc15	10_20mer/Cu100LHe13022026/260213_008.sxm
 260213_009.sxm	Cu100LHe13022026		vue_large	auto	cadre 30.00x30.00 nm > 20 nm	7b6488ef91caf6205fd5fa94e315ca2a3573b7a471ef8fce609d0a00773cca15	10_20mer/Cu100LHe13022026/260213_009.sxm
-260213_010.sxm	Cu100LHe13022026	10_20mer_candidates		auto		8508ddd5c6540546ab437c31819f6f17cb3895af897a9b56675bd8436e07c8e1	10_20mer/Cu100LHe13022026/260213_010.sxm
-260213_011.sxm	Cu100LHe13022026	10_20mer_candidates		auto		ffe7ce8da686a80b7d3cc33799ac2fcf7da3714a906da2fd3b3c2d66b12326f5	10_20mer/Cu100LHe13022026/260213_011.sxm
-260213_012.sxm	Cu100LHe13022026	10_20mer_candidates		auto		89e25648103937e1e465aa1a6e2e3d07340050c56804989410a78a7fe8290646	10_20mer/Cu100LHe13022026/260213_012.sxm
+260213_010.sxm	Cu100LHe13022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	8508ddd5c6540546ab437c31819f6f17cb3895af897a9b56675bd8436e07c8e1	10_20mer/Cu100LHe13022026/260213_010.sxm
+260213_011.sxm	Cu100LHe13022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	ffe7ce8da686a80b7d3cc33799ac2fcf7da3714a906da2fd3b3c2d66b12326f5	10_20mer/Cu100LHe13022026/260213_011.sxm
+260213_012.sxm	Cu100LHe13022026	10_20mer_accepted		tri_assistant_aveugle	assistant 2026-12-16: linear unbranched lobed chain	89e25648103937e1e465aa1a6e2e3d07340050c56804989410a78a7fe8290646	10_20mer/Cu100LHe13022026/260213_012.sxm
 260213_013.sxm	Cu100LHe13022026		chaine_coupee	auto	la zone de la molécule traverse le cadre	210828005b736dbf922fff0b3865be130573789890beb884ac99add762e89bdc	10_20mer/Cu100LHe13022026/260213_013.sxm
-260213_014.sxm	Cu100LHe13022026	10_20mer_candidates		auto	partial_scan	7281548dea1c16fa533132012b71b0532433cbf10b2398fda47cc4b271fa9ad4	10_20mer/Cu100LHe13022026/260213_014.sxm
+260213_014.sxm	Cu100LHe13022026		tip_artifact	tri_assistant_aveugle	partial_scan; assistant 2026-12-16: no_molecule_or_tip_artifact	7281548dea1c16fa533132012b71b0532433cbf10b2398fda47cc4b271fa9ad4	10_20mer/Cu100LHe13022026/260213_014.sxm
 260213_015.sxm	Cu100LHe13022026		uncertain	validation_utilisateur	user: what molecule are these data???	43f88ebcdb245709fb31c729a09ffecf39e739382a9a4fc9dcc7058aabae23ad	10_20mer/Cu100LHe13022026/260213_015.sxm
 260213_016.sxm	Cu100LHe13022026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	da4d17ebab74071426d84537c43427ac5cdd91abeef9dd9fa5c6f0e7abecfb7b	10_20mer/Cu100LHe13022026/260213_016.sxm
 260213_017.sxm	Cu100LHe13022026		vue_large	auto	cadre 30.00x30.00 nm > 20 nm	8cb3a31f0cb13825e56f8e8de6759e3204829c4fd4bd380c51138ea4b6c5b0ee	10_20mer/Cu100LHe13022026/260213_017.sxm
@@ -392,8 +392,8 @@ file	session	set	motif	source	note	sha256	raw
 260213_019.sxm	Cu100LHe13022026		chaine_coupee	auto	la zone de la molécule traverse le cadre	30b34452ae2aa2a1c49a9fed71375a6fca564669d9581a55ad79f3951b09e676	10_20mer/Cu100LHe13022026/260213_019.sxm
 260213_020.sxm	Cu100LHe13022026		chaine_coupee	auto	la zone de la molécule traverse le cadre	9745d87deb3c5ec3bd411d7b5663388a280d8aed0e66e455be704b769822a7e4	10_20mer/Cu100LHe13022026/260213_020.sxm
 260213_021.sxm	Cu100LHe13022026		several_objects	validation_utilisateur	roi_touches_border, several_objects	80c5a5264539dd2507592dfa869038e0ea5ab6811f11ac287bb951b8ceff0513	10_20mer/Cu100LHe13022026/260213_021.sxm
-260213_022.sxm	Cu100LHe13022026	10_20mer_candidates		auto	partial_scan	496b283c3f0d610a821d22547fd3b1d3f4fde09f51607dc971f95a737c978037	10_20mer/Cu100LHe13022026/260213_022.sxm
-260213_023.sxm	Cu100LHe13022026	10_20mer_candidates		auto		184f88e46035f2c166af870419c09d621c878dfb0f99b9d7be2ab6cc00e8632b	10_20mer/Cu100LHe13022026/260213_023.sxm
+260213_022.sxm	Cu100LHe13022026	10_20mer_accepted		tri_assistant_aveugle	partial_scan; assistant 2026-12-16: linear unbranched lobed chain	496b283c3f0d610a821d22547fd3b1d3f4fde09f51607dc971f95a737c978037	10_20mer/Cu100LHe13022026/260213_022.sxm
+260213_023.sxm	Cu100LHe13022026		uncertain	tri_assistant_aveugle	assistant 2026-12-16: uncertain_or_fragment	184f88e46035f2c166af870419c09d621c878dfb0f99b9d7be2ab6cc00e8632b	10_20mer/Cu100LHe13022026/260213_023.sxm
 260213_024.sxm	Cu100LHe13022026		several_objects	validation_utilisateur	partial_scan, roi_touches_border, several_objects	c39f33eaee893dbba3fcde163e33846b2a2687481d1e053dcfc49eb0e51686f9	10_20mer/Cu100LHe13022026/260213_024.sxm
 260213_025.sxm	Cu100LHe13022026		several_objects	validation_utilisateur	partial_scan, several_objects	8dbb54c6ecfe43f1443f2f80eaaef400be2c823e0165ae70b010922548015230	10_20mer/Cu100LHe13022026/260213_025.sxm
 260213_026.sxm	Cu100LHe13022026		vue_large	auto	cadre 50.00x50.00 nm > 20 nm	69e84317f0815a34af198dcefd5c6da9b4bee1f49ef44bd972ccdd81b1434ba5	10_20mer/Cu100LHe13022026/260213_026.sxm
@@ -419,18 +419,18 @@ file	session	set	motif	source	note	sha256	raw
 260213_046.sxm	Cu100LHe13022026		uncertain	tri_assistant_aveugle	assistant: wide double row, streaks	5408a3c0b712998782bc754edc867482b3e5d9bb65019d62f9fea703c6a3d25e	10_20mer/Cu100LHe13022026/260213_046.sxm
 260213_047.sxm	Cu100LHe13022026		vue_large	auto	cadre 50.00x50.00 nm > 20 nm	90124f355113919fc32d3ed9ead060e61a06f45e51bbe1738af25d74a5e7895d	10_20mer/Cu100LHe13022026/260213_047.sxm
 260213_048.sxm	Cu100LHe13022026		folded_or_crossed	tri_assistant_aveugle	assistant: bulky head, cut at frame edge	001b2ab8126255d14a68670f7f2cca87f0bb49bfc8365e7f54397b055f72dbae	10_20mer/Cu100LHe13022026/260213_048.sxm
-260213_049.sxm	Cu100LHe13022026	10_20mer_candidates		auto	roi_touches_border	e540fbd96777b102d974e3853cae840c6f34054259d15e80814a57bf7fe74e8e	10_20mer/Cu100LHe13022026/260213_049.sxm
+260213_049.sxm	Cu100LHe13022026		folded_or_crossed	tri_assistant_aveugle	roi_touches_border; assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	e540fbd96777b102d974e3853cae840c6f34054259d15e80814a57bf7fe74e8e	10_20mer/Cu100LHe13022026/260213_049.sxm
 260213_050.sxm	Cu100LHe13022026		vue_large	auto	cadre 30.00x30.00 nm > 20 nm	8f1ee9bea7a4c0cdbd5f96e6399fa751992439e43ef87d013201fe2efd560962	10_20mer/Cu100LHe13022026/260213_050.sxm
-260213_051.sxm	Cu100LHe13022026	10_20mer_candidates		auto	several_objects	e7a3a1253823a470f366b2755867c6ebed9f6268dd932c2b361d552dd6b18f6b	10_20mer/Cu100LHe13022026/260213_051.sxm
-260213_052.sxm	Cu100LHe13022026	10_20mer_candidates		auto	several_objects	efce0600b6f11e3421251199d732827907eb9ab17eb7f55eed78e9cac35525c6	10_20mer/Cu100LHe13022026/260213_052.sxm
+260213_051.sxm	Cu100LHe13022026		folded_or_crossed	tri_assistant_aveugle	several_objects; assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	e7a3a1253823a470f366b2755867c6ebed9f6268dd932c2b361d552dd6b18f6b	10_20mer/Cu100LHe13022026/260213_051.sxm
+260213_052.sxm	Cu100LHe13022026		folded_or_crossed	tri_assistant_aveugle	several_objects; assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	efce0600b6f11e3421251199d732827907eb9ab17eb7f55eed78e9cac35525c6	10_20mer/Cu100LHe13022026/260213_052.sxm
 260213_053.sxm	Cu100LHe13022026		cut_chain	tri_assistant_aveugle	roi_touches_border; assistant: bulky top cut by frame edge	6e9750502842a01a704dbcec581b5f4d4b7f036256529d90dbcd89d5fc115891	10_20mer/Cu100LHe13022026/260213_053.sxm
 260213_054.sxm	Cu100LHe13022026		cut_chain	tri_assistant_aveugle	roi_touches_border; assistant: bulky top at frame edge, as 260213_053	d0f3dc337d91e18d694c793dc46840f32cee9ca45152601d55e0d0c08d954cb0	10_20mer/Cu100LHe13022026/260213_054.sxm
-260213_055.sxm	Cu100LHe13022026	10_20mer_candidates		auto	roi_touches_border, several_objects	4b9b67d8c0314865f17bbdc423b5cc2ecf8abbf54f09907b5c68eb418bcfab32	10_20mer/Cu100LHe13022026/260213_055.sxm
-260213_056.sxm	Cu100LHe13022026	10_20mer_candidates		auto	several_objects	b4b067f8507f6cc8e68d58ff68a1bf802c91af0831b19d5e7e116c3844c6dfe5	10_20mer/Cu100LHe13022026/260213_056.sxm
+260213_055.sxm	Cu100LHe13022026		folded_or_crossed	tri_assistant_aveugle	roi_touches_border, several_objects; assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	4b9b67d8c0314865f17bbdc423b5cc2ecf8abbf54f09907b5c68eb418bcfab32	10_20mer/Cu100LHe13022026/260213_055.sxm
+260213_056.sxm	Cu100LHe13022026		folded_or_crossed	tri_assistant_aveugle	several_objects; assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	b4b067f8507f6cc8e68d58ff68a1bf802c91af0831b19d5e7e116c3844c6dfe5	10_20mer/Cu100LHe13022026/260213_056.sxm
 260213_057.sxm	Cu100LHe13022026		no_molecule	validation_utilisateur	roi_touches_border, several_objects	100a36f432cd0fa3e29b563e4eec90fbcc0a8f5d0a2adfc00f424ab9f94bdb74	10_20mer/Cu100LHe13022026/260213_057.sxm
-260213_058.sxm	Cu100LHe13022026	10_20mer_candidates		auto	several_objects	73bbb6a18eefad86400d36e6985ff38f1a0cef1f4e5ec9871c76ba82e2087f90	10_20mer/Cu100LHe13022026/260213_058.sxm
-260213_059.sxm	Cu100LHe13022026	10_20mer_candidates		auto	several_objects	8ea3f9728d668318bd13bbccf435f539d433972b73ac0939c21b85e5c3d60991	10_20mer/Cu100LHe13022026/260213_059.sxm
-260213_060.sxm	Cu100LHe13022026	10_20mer_candidates		auto	several_objects	0c3e0375ac102dede0498746b8ebcc78e8b78f375d6a1c7085cbe343a41c8633	10_20mer/Cu100LHe13022026/260213_060.sxm
+260213_058.sxm	Cu100LHe13022026		folded_or_crossed	tri_assistant_aveugle	several_objects; assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	73bbb6a18eefad86400d36e6985ff38f1a0cef1f4e5ec9871c76ba82e2087f90	10_20mer/Cu100LHe13022026/260213_058.sxm
+260213_059.sxm	Cu100LHe13022026		folded_or_crossed	tri_assistant_aveugle	several_objects; assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	8ea3f9728d668318bd13bbccf435f539d433972b73ac0939c21b85e5c3d60991	10_20mer/Cu100LHe13022026/260213_059.sxm
+260213_060.sxm	Cu100LHe13022026		folded_or_crossed	tri_assistant_aveugle	several_objects; assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	0c3e0375ac102dede0498746b8ebcc78e8b78f375d6a1c7085cbe343a41c8633	10_20mer/Cu100LHe13022026/260213_060.sxm
 260213_062.sxm	Cu100LHe13022026		no_molecule	validation_utilisateur	partial_scan, roi_touches_border, several_objects	e75d0a6d7f976592790d71d2ef1e8d4137403d0a9875010d2931583ac903aae7	10_20mer/Cu100LHe13022026/260213_062.sxm
 260213_063.sxm	Cu100LHe13022026	10_20mer_accepted		tri_assistant_aveugle	assistant: short zigzag chain	85859759022502582a83f82325837e2e58a3408ee84dbe3b27f47ea6de2e0ac7	10_20mer/Cu100LHe13022026/260213_063.sxm
 260213_064.sxm	Cu100LHe13022026	10_20mer_accepted		tri_assistant_aveugle	roi_touches_border; assistant: short chain	beed68cbde11d2bcd75468b0663587b97148723f34cebd4f01dfcd3846cf4946	10_20mer/Cu100LHe13022026/260213_064.sxm
@@ -522,7 +522,7 @@ file	session	set	motif	source	note	sha256	raw
 260115_031.sxm	Cu100LHe15012026		vue_large	auto	cadre 200.00x200.00 nm > 20 nm	4d42bb10d0d062153b899249663fcaca835b04f804f2cff3da21bcd1902ebb15	10_20mer/Cu100LHe15012026/260115_031.sxm
 260115_032.sxm	Cu100LHe15012026		vue_large	auto	cadre 200.00x200.00 nm > 20 nm	00e2cbd5010ed9571fe9426df93f3264102dbe40adb2f51cc1723bb6e1fc70ab	10_20mer/Cu100LHe15012026/260115_032.sxm
 260115_033.sxm	Cu100LHe15012026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	20871a8d49c3992cbb1d5ccb6e48b0b1318603378c57c64012a06d88b351c278	10_20mer/Cu100LHe15012026/260115_033.sxm
-260115_034.sxm	Cu100LHe15012026	10_20mer_candidates		auto	partial_scan, roi_touches_unscanned, roi_touches_border, several_objects	e20f4abc5ec33dbd1b037015f0a205621839d111c3565df2f6ed388ac001624e	10_20mer/Cu100LHe15012026/260115_034.sxm
+260115_034.sxm	Cu100LHe15012026		uncertain	tri_assistant_aveugle	partial_scan, roi_touches_unscanned, roi_touches_border, several_objects; assistant 2026-12-16: uncertain_or_fragment	e20f4abc5ec33dbd1b037015f0a205621839d111c3565df2f6ed388ac001624e	10_20mer/Cu100LHe15012026/260115_034.sxm
 260115_035.sxm	Cu100LHe15012026		tip_artifact	tri_assistant_aveugle	assistant: blurred streaky blob	ba71d9a45ea60b23532011ad8d4552683bf19706c5f7bdf3b88b114c45e9c247	10_20mer/Cu100LHe15012026/260115_035.sxm
 260115_036.sxm	Cu100LHe15012026	10_20mer_accepted		tri_assistant_aveugle	partial_scan, several_objects; assistant: short smooth chain, partial frame	f110d4c0b230fafb664072fc20d1d7a3e6e8c91509cb03184ef19feb420bc846	10_20mer/Cu100LHe15012026/260115_036.sxm
 260115_037.sxm	Cu100LHe15012026		chaine_coupee	auto	la zone de la molécule traverse le cadre	94230832e0f016fe02bcb1bc3b9cf8ce1701a4abcd305d4b6b839f0912733533	10_20mer/Cu100LHe15012026/260115_037.sxm
@@ -566,7 +566,7 @@ file	session	set	motif	source	note	sha256	raw
 260215_036.sxm	Cu100LHe15022026		several_objects	validation_utilisateur	several_objects	3c0cba65f771f7a75ec6964e7a3fe30930a86e902db0f5b58792e23eca0671fb	10_20mer/Cu100LHe15022026/260215_036.sxm
 260215_037.sxm	Cu100LHe15022026		not_chitosan	validation_utilisateur	several_objects	1d69aca3b78d8d6934a837cbc141fe98e302c3c6f8abd25fecbcff9e3de2a9a3	10_20mer/Cu100LHe15022026/260215_037.sxm
 260215_038.sxm	Cu100LHe15022026		not_chitosan	validation_utilisateur	partial_scan, several_objects	b4f5bb64479f34bd6a711c30fd7c5d23b13ff9ef760f2b29e8b81185f55e3da2	10_20mer/Cu100LHe15022026/260215_038.sxm
-260215_039.sxm	Cu100LHe15022026	10_20mer_candidates		auto		8aca74c720a7bd4dc0001b5168db7e0fe251660245b5c0454ecfa9ef191113f5	10_20mer/Cu100LHe15022026/260215_039.sxm
+260215_039.sxm	Cu100LHe15022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	8aca74c720a7bd4dc0001b5168db7e0fe251660245b5c0454ecfa9ef191113f5	10_20mer/Cu100LHe15022026/260215_039.sxm
 260215_040.sxm	Cu100LHe15022026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	af8cf2db68eb789e08789079920c6e0c847dd12300657c468c075274bb9f30ff	10_20mer/Cu100LHe15022026/260215_040.sxm
 260215_041.sxm	Cu100LHe15022026		vue_large	auto	cadre 50.00x50.00 nm > 20 nm	cf02e4c185e7b8566e3a7a4de0550f7b9b1a1ecbae374814eb84ff6364ada6e8	10_20mer/Cu100LHe15022026/260215_041.sxm
 260215_042.sxm	Cu100LHe15022026		not_chitosan	validation_utilisateur		7e372328e6d0ca4c30471caff51801bada67ecef11af83c660f8a299df17a2de	10_20mer/Cu100LHe15022026/260215_042.sxm
@@ -576,27 +576,27 @@ file	session	set	motif	source	note	sha256	raw
 260215_046.sxm	Cu100LHe15022026		several_objects	validation_utilisateur	several_objects	3385195eb20339bfd930044dbc37765fed93574eba1efece1291b951a3e09336	10_20mer/Cu100LHe15022026/260215_046.sxm
 260215_047.sxm	Cu100LHe15022026		short_fragment	validation_utilisateur		99c9803bdbbcb052fc3d10d5dbd7a73310cf880b50206646957bc97ebe3e0cd6	10_20mer/Cu100LHe15022026/260215_047.sxm
 260215_048.sxm	Cu100LHe15022026		short_fragment	validation_utilisateur		a91a6ff301402c19800ef1094b9a618e5ed3bac7043dcb7f8a0d1e4357355fe2	10_20mer/Cu100LHe15022026/260215_048.sxm
-260215_049.sxm	Cu100LHe15022026	10_20mer_candidates		auto		108d06f85f7e5f9ac6911f090644180bcd1a320eab8c7f6a366409d5f91fa825	10_20mer/Cu100LHe15022026/260215_049.sxm
-260215_050.sxm	Cu100LHe15022026	10_20mer_candidates		auto	partial_scan	27338f4a42e58110fb1b2aeec5d2f4b25758d845a235d12f686190983043c3d6	10_20mer/Cu100LHe15022026/260215_050.sxm
-260215_051.sxm	Cu100LHe15022026	10_20mer_candidates		auto		50493409d1d505a99ac915d4e8f748575619fe1a5a989ad27a7750258b409748	10_20mer/Cu100LHe15022026/260215_051.sxm
+260215_049.sxm	Cu100LHe15022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	108d06f85f7e5f9ac6911f090644180bcd1a320eab8c7f6a366409d5f91fa825	10_20mer/Cu100LHe15022026/260215_049.sxm
+260215_050.sxm	Cu100LHe15022026		folded_or_crossed	tri_assistant_aveugle	partial_scan; assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	27338f4a42e58110fb1b2aeec5d2f4b25758d845a235d12f686190983043c3d6	10_20mer/Cu100LHe15022026/260215_050.sxm
+260215_051.sxm	Cu100LHe15022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	50493409d1d505a99ac915d4e8f748575619fe1a5a989ad27a7750258b409748	10_20mer/Cu100LHe15022026/260215_051.sxm
 260215_052.sxm	Cu100LHe15022026		vue_large	auto	cadre 30.00x30.00 nm > 20 nm	c7547b604091cfdf72c293c2ce14bd019b04e0ae5bb981b78f9484fcbf8952b8	10_20mer/Cu100LHe15022026/260215_052.sxm
-260215_053.sxm	Cu100LHe15022026	10_20mer_candidates		auto		64be8525ddfd0c96042728eb680faf9a869ee06388321e6a40549efff4d214c5	10_20mer/Cu100LHe15022026/260215_053.sxm
+260215_053.sxm	Cu100LHe15022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	64be8525ddfd0c96042728eb680faf9a869ee06388321e6a40549efff4d214c5	10_20mer/Cu100LHe15022026/260215_053.sxm
 260215_054.sxm	Cu100LHe15022026		vue_large	auto	cadre 50.00x50.00 nm > 20 nm	38a684b183ed8c7eac5ece94fd3aabe335ea94aa1947772078a8feae12c83382	10_20mer/Cu100LHe15022026/260215_054.sxm
 260215_055.sxm	Cu100LHe15022026		folded_or_crossed	validation_utilisateur		77ef5928e03346e480bb00d0a587c45faa8c3b6e26ea81839f077ccc1df5e59d	10_20mer/Cu100LHe15022026/260215_055.sxm
 260215_056.sxm	Cu100LHe15022026		folded_or_crossed	validation_utilisateur		63aafe8572cc7e42d042dddbcd1492b55a50f9de073c3f929a19bb257a7ccaae	10_20mer/Cu100LHe15022026/260215_056.sxm
-260215_057.sxm	Cu100LHe15022026	10_20mer_candidates		auto		73dc4129bf10db52b76277ac849e68755b6d42c237f49213c59e4615099b9004	10_20mer/Cu100LHe15022026/260215_057.sxm
-260215_058.sxm	Cu100LHe15022026	10_20mer_candidates		auto		bf331aeb9a110facc9f689b4089ab47b96950a92a644d06406963fa8579b69f5	10_20mer/Cu100LHe15022026/260215_058.sxm
-260215_059.sxm	Cu100LHe15022026	10_20mer_candidates		auto		1e18603b61d8d8bd50bfa51dededcfbc0d4c86d06aacb87e45792d453b2780c4	10_20mer/Cu100LHe15022026/260215_059.sxm
-260215_060.sxm	Cu100LHe15022026	10_20mer_candidates		auto		a1285428af82186300566fd2684951cab251d7e4cdfe91f7dafe891498577662	10_20mer/Cu100LHe15022026/260215_060.sxm
-260215_061.sxm	Cu100LHe15022026	10_20mer_candidates		auto		96391b160b4bd39f7b0a6816331eb4534238dbc8790b860b3f80ad804112f40c	10_20mer/Cu100LHe15022026/260215_061.sxm
-260215_062.sxm	Cu100LHe15022026	10_20mer_candidates		auto		9dbf71b7d2eceb3b3fe6810c3ab22e2db5d10859595802aeca1feca707e3d96f	10_20mer/Cu100LHe15022026/260215_062.sxm
-260215_063.sxm	Cu100LHe15022026	10_20mer_candidates		auto		11f072d2074653e6b99bf44ec56fc7660bc1ac5fa58ffb69932c87021407147d	10_20mer/Cu100LHe15022026/260215_063.sxm
+260215_057.sxm	Cu100LHe15022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	73dc4129bf10db52b76277ac849e68755b6d42c237f49213c59e4615099b9004	10_20mer/Cu100LHe15022026/260215_057.sxm
+260215_058.sxm	Cu100LHe15022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	bf331aeb9a110facc9f689b4089ab47b96950a92a644d06406963fa8579b69f5	10_20mer/Cu100LHe15022026/260215_058.sxm
+260215_059.sxm	Cu100LHe15022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	1e18603b61d8d8bd50bfa51dededcfbc0d4c86d06aacb87e45792d453b2780c4	10_20mer/Cu100LHe15022026/260215_059.sxm
+260215_060.sxm	Cu100LHe15022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	a1285428af82186300566fd2684951cab251d7e4cdfe91f7dafe891498577662	10_20mer/Cu100LHe15022026/260215_060.sxm
+260215_061.sxm	Cu100LHe15022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	96391b160b4bd39f7b0a6816331eb4534238dbc8790b860b3f80ad804112f40c	10_20mer/Cu100LHe15022026/260215_061.sxm
+260215_062.sxm	Cu100LHe15022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	9dbf71b7d2eceb3b3fe6810c3ab22e2db5d10859595802aeca1feca707e3d96f	10_20mer/Cu100LHe15022026/260215_062.sxm
+260215_063.sxm	Cu100LHe15022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	11f072d2074653e6b99bf44ec56fc7660bc1ac5fa58ffb69932c87021407147d	10_20mer/Cu100LHe15022026/260215_063.sxm
 260215_064.sxm	Cu100LHe15022026		no_molecule	validation_utilisateur	roi_touches_border, several_objects	594ea147d226ecbe2d090bd7b3f216fa1af3d9f4cf2b85ffdb90bfeceef4ecb5	10_20mer/Cu100LHe15022026/260215_064.sxm
-260215_065.sxm	Cu100LHe15022026	10_20mer_candidates		auto		c4c6fd11637f2dc6bf444cbebb55587b59e755caf4bc463528870286d3f34791	10_20mer/Cu100LHe15022026/260215_065.sxm
-260215_066.sxm	Cu100LHe15022026	10_20mer_candidates		auto		d323745571facdf7e5405d43143dc591a051f32951bac18430ef2e4a9f17474c	10_20mer/Cu100LHe15022026/260215_066.sxm
+260215_065.sxm	Cu100LHe15022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	c4c6fd11637f2dc6bf444cbebb55587b59e755caf4bc463528870286d3f34791	10_20mer/Cu100LHe15022026/260215_065.sxm
+260215_066.sxm	Cu100LHe15022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	d323745571facdf7e5405d43143dc591a051f32951bac18430ef2e4a9f17474c	10_20mer/Cu100LHe15022026/260215_066.sxm
 260215_067.sxm	Cu100LHe15022026		vue_large	auto	cadre 30.00x30.00 nm > 20 nm	fec34ca97b4260a19c57cbcf1aa8f5ab759b117d7a0a5e2dba122e99a9e4dc6b	10_20mer/Cu100LHe15022026/260215_067.sxm
 260215_068.sxm	Cu100LHe15022026		vue_large	auto	cadre 50.00x50.00 nm > 20 nm	c3e4f3b1c0f301e81a92df2c01c2271e6fd1fe7da5c9bdd2c2a6715dd3eababa	10_20mer/Cu100LHe15022026/260215_068.sxm
-260215_069.sxm	Cu100LHe15022026	10_20mer_candidates		auto		1685606fb87bb1359d6d1631ec1b32e7d7d835183b6966191b40200f9976b0b3	10_20mer/Cu100LHe15022026/260215_069.sxm
+260215_069.sxm	Cu100LHe15022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	1685606fb87bb1359d6d1631ec1b32e7d7d835183b6966191b40200f9976b0b3	10_20mer/Cu100LHe15022026/260215_069.sxm
 260215_070.sxm	Cu100LHe15022026	10_20mer_accepted		tri_assistant_aveugle	assistant: L-shaped lobed chain	32a6f9a1bef2de1de68956fcacc4c371b0c5706909430c2a916e3ccb24d3108e	10_20mer/Cu100LHe15022026/260215_070.sxm
 260215_071.sxm	Cu100LHe15022026	10_20mer_accepted		tri_assistant_aveugle	assistant: L-shaped chain	74ed3fb436752a23028fb56ceffb01c5c6bf395c3418ecca5e65c81c5dcdbc15	10_20mer/Cu100LHe15022026/260215_071.sxm
 260215_072.sxm	Cu100LHe15022026		cut_chain	tri_assistant_aveugle	partial_scan; assistant: at frame edge, streaks	21c0738e3ddd090419714662641becb8f8cfccf90dc0488c7e73ba53dd68b66a	10_20mer/Cu100LHe15022026/260215_072.sxm
@@ -604,8 +604,8 @@ file	session	set	motif	source	note	sha256	raw
 260215_074.sxm	Cu100LHe15022026		folded_or_crossed	tri_assistant_aveugle	assistant: branched lower part	63c34f87113e58cf5735cb9006c411a4e478bc363caf767eeea3b4b675283355	10_20mer/Cu100LHe15022026/260215_074.sxm
 260215_075.sxm	Cu100LHe15022026		folded_or_crossed	tri_assistant_aveugle	assistant: irregular bulky lower part, as 260215_073	5725b522239a59c81b4814b417bea3d008fe9e200c424deb7a0229a8f7ed78d5	10_20mer/Cu100LHe15022026/260215_075.sxm
 260116_001.sxm	Cu100LHe16012026		vue_large	auto	cadre 200.00x200.00 nm > 20 nm	53fbf874d2b1e2ad0adf9e92805ceee2354271aef20aaaeb58327e55a651f5df	10_20mer/Cu100LHe16012026/260116_001.sxm
-260116_002.sxm	Cu100LHe16012026	10_20mer_candidates		auto		e4cc7b3364c5bdd24d54daf962e199b1fb9127b343c24390a3a1a77b1d53c054	10_20mer/Cu100LHe16012026/260116_002.sxm
-260116_003.sxm	Cu100LHe16012026	10_20mer_candidates		auto		458f29c3a5fe9bc215756ea4eb11759c12e1381eb0969eaf0427d78131ed7e7e	10_20mer/Cu100LHe16012026/260116_003.sxm
+260116_002.sxm	Cu100LHe16012026		uncertain	tri_assistant_aveugle	assistant 2026-12-16: uncertain_or_fragment	e4cc7b3364c5bdd24d54daf962e199b1fb9127b343c24390a3a1a77b1d53c054	10_20mer/Cu100LHe16012026/260116_002.sxm
+260116_003.sxm	Cu100LHe16012026	10_20mer_accepted		tri_assistant_aveugle	assistant 2026-12-16: linear unbranched lobed chain	458f29c3a5fe9bc215756ea4eb11759c12e1381eb0969eaf0427d78131ed7e7e	10_20mer/Cu100LHe16012026/260116_003.sxm
 260116_004.sxm	Cu100LHe16012026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	030708866c57bd316e0f3e21b1feb3abe05152a552be8061d67d8f519bb109ec	10_20mer/Cu100LHe16012026/260116_004.sxm
 260116_005.sxm	Cu100LHe16012026	10_20mer_accepted		tri_assistant_aveugle	assistant: short chain, small lobe at end, streak	e35975dd928310b0787a65f201fae22f5a0a3df20c5c3f11b2d2f172d8b3d7a4	10_20mer/Cu100LHe16012026/260116_005.sxm
 260116_007.sxm	Cu100LHe16012026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	830ada75d4e03f216ec9a85fd1ff9776965d3a731d986bb755180804cf131f08	10_20mer/Cu100LHe16012026/260116_007.sxm
@@ -619,9 +619,9 @@ file	session	set	motif	source	note	sha256	raw
 260116_015.sxm	Cu100LHe16012026		chaine_coupee	auto	la zone de la molécule traverse le cadre	238fc28e0e7a7cac78aa0657bfe124d0d6a580352ffaae0204bd90753500c33f	10_20mer/Cu100LHe16012026/260116_015.sxm
 260116_016.sxm	Cu100LHe16012026		vue_large	auto	cadre 30.00x30.00 nm > 20 nm	859f3b23866a74bbf8fc772af1882ed37963148f095d28685017da127bd9ea69	10_20mer/Cu100LHe16012026/260116_016.sxm
 260116_018.sxm	Cu100LHe16012026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	1701639c9c8b654720fd5370cb39c39f0bfa7a731dc22bb66a6ff8a39c84e1a2	10_20mer/Cu100LHe16012026/260116_018.sxm
-260116_019.sxm	Cu100LHe16012026	10_20mer_candidates		auto		2db44c05bd20cf77279c937c4172b9e19748b3ac0f3b2e8554d797969fa4708d	10_20mer/Cu100LHe16012026/260116_019.sxm
-260116_020.sxm	Cu100LHe16012026	10_20mer_candidates		auto	partial_scan, roi_touches_unscanned, roi_touches_border, several_objects	c1ffc43369e351eefbc5b9eb58ea70548508881fecf5758848c4bf357250f3fc	10_20mer/Cu100LHe16012026/260116_020.sxm
-260116_021.sxm	Cu100LHe16012026	10_20mer_candidates		auto	partial_scan, roi_touches_unscanned, roi_touches_border, several_objects	2ca3b3aba8e9ce6233af418b9912cc0eff27afabe563bd0f6eebdc58d9d052d7	10_20mer/Cu100LHe16012026/260116_021.sxm
+260116_019.sxm	Cu100LHe16012026	10_20mer_accepted		tri_assistant_aveugle	assistant 2026-12-16: linear unbranched lobed chain	2db44c05bd20cf77279c937c4172b9e19748b3ac0f3b2e8554d797969fa4708d	10_20mer/Cu100LHe16012026/260116_019.sxm
+260116_020.sxm	Cu100LHe16012026	10_20mer_accepted		tri_assistant_aveugle	partial_scan, roi_touches_unscanned, roi_touches_border, several_objects; assistant 2026-12-16: linear unbranched lobed chain	c1ffc43369e351eefbc5b9eb58ea70548508881fecf5758848c4bf357250f3fc	10_20mer/Cu100LHe16012026/260116_020.sxm
+260116_021.sxm	Cu100LHe16012026	10_20mer_accepted		tri_assistant_aveugle	partial_scan, roi_touches_unscanned, roi_touches_border, several_objects; assistant 2026-12-16: linear unbranched lobed chain	2ca3b3aba8e9ce6233af418b9912cc0eff27afabe563bd0f6eebdc58d9d052d7	10_20mer/Cu100LHe16012026/260116_021.sxm
 260116_022.sxm	Cu100LHe16012026		cut_chain	validation_utilisateur	partial_scan, roi_touches_unscanned, roi_touches_border, several_objects	7d92e10764dd337eec62a5e70fc25de851d49fcb4cdf6114243155d96934344a	10_20mer/Cu100LHe16012026/260116_022.sxm
 260116_023.sxm	Cu100LHe16012026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	e4314bc779a3918c9b2d073fe678fa726b318eccaaf00318e00092e55e320a2d	10_20mer/Cu100LHe16012026/260116_023.sxm
 260116_024.sxm	Cu100LHe16012026		chaine_coupee	auto	la zone de la molécule traverse le cadre	f0a35bd035a942b562b8c96f2b8e0d6588a8f56b1961de3db97d75fb95d483b8	10_20mer/Cu100LHe16012026/260116_024.sxm
@@ -665,8 +665,8 @@ file	session	set	motif	source	note	sha256	raw
 260116_063.sxm	Cu100LHe16012026		folded_or_crossed	tri_assistant_aveugle	assistant: frayed end	4162f98ed4917c8b12b62b964c63c57f9316c1bab4f0ea6eaee5c7a716f7ade0	10_20mer/Cu100LHe16012026/260116_063.sxm
 260116_064.sxm	Cu100LHe16012026	10_20mer_accepted		tri_assistant_aveugle	assistant: lobed chain, artefact band	88c21f2d159c510e7cd2a05d821c2eb6713dc6e208bf47f5e271b09a6e166904	10_20mer/Cu100LHe16012026/260116_064.sxm
 260116_065.sxm	Cu100LHe16012026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	541083e9dc1c8ec8510d5dacb5100fe1437b2051f227b824cf645f65e84190d1	10_20mer/Cu100LHe16012026/260116_065.sxm
-260116_066.sxm	Cu100LHe16012026	10_20mer_candidates		auto	partial_scan	f341615c66577625e8f275123a7cdae73fca3c3357ae881ef4402dfc1d2d0cbb	10_20mer/Cu100LHe16012026/260116_066.sxm
-260116_067.sxm	Cu100LHe16012026	10_20mer_candidates		auto	partial_scan	1f60be954d8f58f535bf618f24b2952eaeb7564d1ad4b6ce4d463a50ef06a4e5	10_20mer/Cu100LHe16012026/260116_067.sxm
+260116_066.sxm	Cu100LHe16012026		folded_or_crossed	tri_assistant_aveugle	partial_scan; assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	f341615c66577625e8f275123a7cdae73fca3c3357ae881ef4402dfc1d2d0cbb	10_20mer/Cu100LHe16012026/260116_066.sxm
+260116_067.sxm	Cu100LHe16012026		folded_or_crossed	tri_assistant_aveugle	partial_scan; assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	1f60be954d8f58f535bf618f24b2952eaeb7564d1ad4b6ce4d463a50ef06a4e5	10_20mer/Cu100LHe16012026/260116_067.sxm
 260116_068.sxm	Cu100LHe16012026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	37d07d4a339cb8df1c8dc40d77abb665e30f3190c5c03dd838aa38b60d8bec79	10_20mer/Cu100LHe16012026/260116_068.sxm
 260116_069.sxm	Cu100LHe16012026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	4b0f5605cb1ea9581a0953c6eca6bc363360c76dc2ce3120494c00528182a4f8	10_20mer/Cu100LHe16012026/260116_069.sxm
 260116_070.sxm	Cu100LHe16012026		vue_large	auto	cadre 40.00x40.00 nm > 20 nm	2af91f8c341fe63b02aa1f4675fac6677d2fa46a75553ab42640b1c495a87260	10_20mer/Cu100LHe16012026/260116_070.sxm
@@ -681,8 +681,8 @@ file	session	set	motif	source	note	sha256	raw
 260117_004.sxm	Cu100LHe17012026	10_20mer_accepted		tri_assistant_aveugle	assistant: linear chain, slight kink at end (as 260117_006)	95420f04081fd989b3b02ed064b5bec8e9930eaf7cd039eda0a5079c629cb258	10_20mer/Cu100LHe17012026/260117_004.sxm
 260117_006.sxm	Cu100LHe17012026	10_20mer_accepted		tri_assistant_aveugle	assistant: linear chain, slight kink at end	4c35fe65c1038668f19a91ece0a244e9586bf19456fdae88805ed1ed83431f1e	10_20mer/Cu100LHe17012026/260117_006.sxm
 260117_007.sxm	Cu100LHe17012026		chaine_coupee	auto	la zone de la molécule traverse le cadre	046249dce3d90667ec76a49d9f723e21d140032a983c79e5e11b54224cf7cbf0	10_20mer/Cu100LHe17012026/260117_007.sxm
-260117_008.sxm	Cu100LHe17012026	10_20mer_candidates		auto	partial_scan, roi_touches_unscanned, roi_touches_border	d8e2c64baf9f89e557597e3e544ea74c25a06b7516f8f874ff0466dca9d6bde2	10_20mer/Cu100LHe17012026/260117_008.sxm
-260117_009.sxm	Cu100LHe17012026	10_20mer_candidates		auto	roi_touches_border, several_objects	f146558762d9b240bc3d3fccca8151354905cae7ad8aa88017ac942777456ace	10_20mer/Cu100LHe17012026/260117_009.sxm
+260117_008.sxm	Cu100LHe17012026		cut_chain	tri_assistant_aveugle	partial_scan, roi_touches_unscanned, roi_touches_border; assistant 2026-12-16: cut_chain	d8e2c64baf9f89e557597e3e544ea74c25a06b7516f8f874ff0466dca9d6bde2	10_20mer/Cu100LHe17012026/260117_008.sxm
+260117_009.sxm	Cu100LHe17012026		cut_chain	tri_assistant_aveugle	roi_touches_border, several_objects; assistant 2026-12-16: cut_chain	f146558762d9b240bc3d3fccca8151354905cae7ad8aa88017ac942777456ace	10_20mer/Cu100LHe17012026/260117_009.sxm
 260117_010.sxm	Cu100LHe17012026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	026b8263ee857d734648a25d41a9e0d8c943e292bd7d12381983a999a7bb7057	10_20mer/Cu100LHe17012026/260117_010.sxm
 260117_011.sxm	Cu100LHe17012026		vue_large	auto	cadre 30.00x30.00 nm > 20 nm	922232c1ecb67b4b5c2802a66624612f081ebce1c178fb122d5aba83eddf1c3c	10_20mer/Cu100LHe17012026/260117_011.sxm
 260117_012.sxm	Cu100LHe17012026		several_objects	validation_utilisateur	partial_scan, several_objects	78464a7648fdedfce111f129a24b1d94b185a425099e184c040c7622e5bd330d	10_20mer/Cu100LHe17012026/260117_012.sxm
@@ -694,9 +694,9 @@ file	session	set	motif	source	note	sha256	raw
 260117_018.sxm	Cu100LHe17012026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	94b539234584fee537511ae0c823ee6068a621948a4a27731c342134e06af641	10_20mer/Cu100LHe17012026/260117_018.sxm
 260117_019.sxm	Cu100LHe17012026		vue_large	auto	cadre 30.00x30.00 nm > 20 nm	c6bbe27352d73b73f7f6dc70fa2cd32f13e0bf1ba03744f2be0dfcbdedcf94a2	10_20mer/Cu100LHe17012026/260117_019.sxm
 260117_020.sxm	Cu100LHe17012026		short_fragment	validation_utilisateur	partial_scan; user: I dont know, what is this molecule/data?	fc1874936972db1f9120b5fe8424af3bbdc4589aa4a75bc28b79bdf61a1017f1	10_20mer/Cu100LHe17012026/260117_020.sxm
-260117_021.sxm	Cu100LHe17012026	10_20mer_candidates		auto	partial_scan	868aeb95ed067acbc8f25966f30a8a44d13c14aa4dd427c1057cb21edac382d8	10_20mer/Cu100LHe17012026/260117_021.sxm
+260117_021.sxm	Cu100LHe17012026	10_20mer_accepted		tri_assistant_aveugle	partial_scan; assistant 2026-12-16: linear unbranched lobed chain	868aeb95ed067acbc8f25966f30a8a44d13c14aa4dd427c1057cb21edac382d8	10_20mer/Cu100LHe17012026/260117_021.sxm
 260117_022.sxm	Cu100LHe17012026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	e248d0c67e88a646d6da5d0f5255d1521456496a18a836aaae450729739d035a	10_20mer/Cu100LHe17012026/260117_022.sxm
-260117_023.sxm	Cu100LHe17012026	10_20mer_candidates		auto		d271c61bc66117f970d31f2ae561661826e2888b53ef8049fe2be0e05808cad0	10_20mer/Cu100LHe17012026/260117_023.sxm
+260117_023.sxm	Cu100LHe17012026		tip_artifact	tri_assistant_aveugle	assistant 2026-12-16: no_molecule_or_tip_artifact	d271c61bc66117f970d31f2ae561661826e2888b53ef8049fe2be0e05808cad0	10_20mer/Cu100LHe17012026/260117_023.sxm
 260117_024.sxm	Cu100LHe17012026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	dab3c5e43bee628272e985d372c11dfbf7b7643ecf58f87905b1aa75e8464170	10_20mer/Cu100LHe17012026/260117_024.sxm
 260117_025.sxm	Cu100LHe17012026		folded_or_crossed	validation_utilisateur	partial_scan	0c537f32e41e50afafc04293a30732d1db2ab7ad228163f144af004df6c23c7c	10_20mer/Cu100LHe17012026/260117_025.sxm
 260117_026.sxm	Cu100LHe17012026		folded_or_crossed	validation_utilisateur	partial_scan	1be010ccbafb450a019a200add21e3224423bf8e463528d57615116c487f1b23	10_20mer/Cu100LHe17012026/260117_026.sxm
@@ -706,10 +706,10 @@ file	session	set	motif	source	note	sha256	raw
 260117_030.sxm	Cu100LHe17012026		folded_or_crossed	validation_utilisateur	partial_scan; user: I dont know, what is this molecule/data?	6420c84338410bb14c03c6c677af762a45e7a6d6fc1c795f13be15f90bfd7216	10_20mer/Cu100LHe17012026/260117_030.sxm
 260117_031.sxm	Cu100LHe17012026		folded_or_crossed	validation_utilisateur	partial_scan; user: I dont know, what is this molecule/data?	7d9538d9cc8ecca1efc1011d46856b7703596beffc175bc4d8d84060ed41d723	10_20mer/Cu100LHe17012026/260117_031.sxm
 260117_032.sxm	Cu100LHe17012026		vue_large	auto	cadre 30.00x30.00 nm > 20 nm	28eb86a3414bbc3a45e88c8378f34ba5544334d78225148910bb179a74625d3d	10_20mer/Cu100LHe17012026/260117_032.sxm
-260117_033.sxm	Cu100LHe17012026	10_20mer_candidates		auto		a3b59d801a91d926e88b1870a6613761a3c07497ef0a8775a3720af6a3d59642	10_20mer/Cu100LHe17012026/260117_033.sxm
-260117_034.sxm	Cu100LHe17012026	10_20mer_candidates		auto		31d90e3ba556af4e3d50548f5a4ba868e658a7872ed061f08e734f4e283181bb	10_20mer/Cu100LHe17012026/260117_034.sxm
-260117_035.sxm	Cu100LHe17012026	10_20mer_candidates		auto	partial_scan, roi_touches_unscanned	b952d5f4462239f1c1faf0569741142b40914ef1e2ee23f793f82b417902808f	10_20mer/Cu100LHe17012026/260117_035.sxm
-260117_036.sxm	Cu100LHe17012026	10_20mer_candidates		auto		09a0491ee0fde63d6488f75ec17669254fd132af109bcdc403e9f53f58d244b5	10_20mer/Cu100LHe17012026/260117_036.sxm
+260117_033.sxm	Cu100LHe17012026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	a3b59d801a91d926e88b1870a6613761a3c07497ef0a8775a3720af6a3d59642	10_20mer/Cu100LHe17012026/260117_033.sxm
+260117_034.sxm	Cu100LHe17012026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	31d90e3ba556af4e3d50548f5a4ba868e658a7872ed061f08e734f4e283181bb	10_20mer/Cu100LHe17012026/260117_034.sxm
+260117_035.sxm	Cu100LHe17012026		cut_chain	tri_assistant_aveugle	partial_scan, roi_touches_unscanned; assistant 2026-12-16: cut_chain	b952d5f4462239f1c1faf0569741142b40914ef1e2ee23f793f82b417902808f	10_20mer/Cu100LHe17012026/260117_035.sxm
+260117_036.sxm	Cu100LHe17012026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	09a0491ee0fde63d6488f75ec17669254fd132af109bcdc403e9f53f58d244b5	10_20mer/Cu100LHe17012026/260117_036.sxm
 260117_037.sxm	Cu100LHe17012026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	0facbfb1084d4840d9c8f893aa2964cdf43a75ca25044233ed656d2a843be7c4	10_20mer/Cu100LHe17012026/260117_037.sxm
 260117_038.sxm	Cu100LHe17012026		vue_large	auto	cadre 200.00x200.00 nm > 20 nm	320ecd49a7a45ad4a091c7c08de0d38b039be70ae2e775b870d8ded0c6d6c04e	10_20mer/Cu100LHe17012026/260117_038.sxm
 260117_039.sxm	Cu100LHe17012026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	b7fec51dac6604acddd6c7ff06d5a1476c98a8410eacce3f6e40031fe33e2b19	10_20mer/Cu100LHe17012026/260117_039.sxm
@@ -754,7 +754,7 @@ file	session	set	motif	source	note	sha256	raw
 260217_012.sxm	Cu100LHe17022026		vue_large	auto	cadre 40.00x40.00 nm > 20 nm	d6bd1e9281d692b2a61742fded9afd29e05e584f2a58eed55ccab9ad90afd917	10_20mer/Cu100LHe17022026/260217_012.sxm
 260217_013.sxm	Cu100LHe17022026		several_objects	validation_utilisateur		317767c5dd82a558576adeb27b44ceed2ef9eb4d0daa92571e7c1a9cd6155c2f	10_20mer/Cu100LHe17022026/260217_013.sxm
 260217_014.sxm	Cu100LHe17022026		uncertain	validation_utilisateur		8c9570262d79e8b47a42093a9a340bb33e98b61b4808752c37f7e8ecd6c7391f	10_20mer/Cu100LHe17022026/260217_014.sxm
-260217_015.sxm	Cu100LHe17022026	10_20mer_candidates		auto	several_objects	8552b02d726ed0007d9088339aadeacc3db08dee0851430e9bc7600233dd1e9d	10_20mer/Cu100LHe17022026/260217_015.sxm
+260217_015.sxm	Cu100LHe17022026	10_20mer_accepted		tri_assistant_aveugle	several_objects; assistant 2026-12-16: linear unbranched lobed chain	8552b02d726ed0007d9088339aadeacc3db08dee0851430e9bc7600233dd1e9d	10_20mer/Cu100LHe17022026/260217_015.sxm
 260217_016.sxm	Cu100LHe17022026		folded_or_crossed	validation_utilisateur		940454932c682a670fffdcffd20e570780708a628cf6231544900aa30f688c02	10_20mer/Cu100LHe17022026/260217_016.sxm
 260217_017.sxm	Cu100LHe17022026		folded_or_crossed	validation_utilisateur		28870d1afeaf4704109a483f05f44c23b48d41e68390c3c48c08c3efba5e7cef	10_20mer/Cu100LHe17022026/260217_017.sxm
 260217_018.sxm	Cu100LHe17022026		folded_or_crossed	validation_utilisateur	partial_scan, several_objects	732a6f8d7ab53788c6e691fb8878efa27b09a21d0b909b24464902f2a78f2b05	10_20mer/Cu100LHe17022026/260217_018.sxm
@@ -768,21 +768,21 @@ file	session	set	motif	source	note	sha256	raw
 260217_026.sxm	Cu100LHe17022026		vue_large	auto	cadre 60.00x60.00 nm > 20 nm	0aef6f417a0f9dce4081d256db0e6da65c9e2f6f24b11418d522da4db32d8497	10_20mer/Cu100LHe17022026/260217_026.sxm
 260217_027.sxm	Cu100LHe17022026		several_objects	validation_utilisateur		c81cf19bed6873a24afdb6bbea201ecb33a7a3a463648a12be165ee8683a21ac	10_20mer/Cu100LHe17022026/260217_027.sxm
 260217_028.sxm	Cu100LHe17022026		several_objects	validation_utilisateur		f7e2dfebd4f72fdb7959c11f7343712075feef3d77022c2725b41a64bdfc26f3	10_20mer/Cu100LHe17022026/260217_028.sxm
-260217_029.sxm	Cu100LHe17022026	10_20mer_candidates		auto		c7fe93a72f38efed12140dd1b29de121ceb7f24824c0f4917c8624d4a81c22d5	10_20mer/Cu100LHe17022026/260217_029.sxm
-260217_030.sxm	Cu100LHe17022026	10_20mer_candidates		auto		e14f5b9f81d1423a9c341ee245bdc1106b34eb4c5db360e9cfe51abb4e0e84bd	10_20mer/Cu100LHe17022026/260217_030.sxm
+260217_029.sxm	Cu100LHe17022026	10_20mer_accepted		tri_assistant_aveugle	assistant 2026-12-16: linear unbranched lobed chain	c7fe93a72f38efed12140dd1b29de121ceb7f24824c0f4917c8624d4a81c22d5	10_20mer/Cu100LHe17022026/260217_029.sxm
+260217_030.sxm	Cu100LHe17022026	10_20mer_accepted		tri_assistant_aveugle	assistant 2026-12-16: linear unbranched lobed chain	e14f5b9f81d1423a9c341ee245bdc1106b34eb4c5db360e9cfe51abb4e0e84bd	10_20mer/Cu100LHe17022026/260217_030.sxm
 260217_031.sxm	Cu100LHe17022026		uncertain	validation_utilisateur	user: I dont know, what is this molecule/data?	853688c5d0cbbea7860537cbf189d230d930658cac79d16cc37b1ba946d5a9fb	10_20mer/Cu100LHe17022026/260217_031.sxm
 260217_032.sxm	Cu100LHe17022026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	6190171d5eee29457e95798220c71f7b542b95d8aa3a2a98e9d9440a326bae24	10_20mer/Cu100LHe17022026/260217_032.sxm
 260217_033.sxm	Cu100LHe17022026		vue_large	auto	cadre 40.00x40.00 nm > 20 nm	53cd83d17a54142231557e5bda8602771361c42638760598805ab1259a774e6f	10_20mer/Cu100LHe17022026/260217_033.sxm
 260217_034.sxm	Cu100LHe17022026		uncertain	validation_utilisateur	user: I dont know, what is this molecule/data?	ba466e9cb29c73c41ca16695b489daf05366f7936d65289afa1aadd0538c1f09	10_20mer/Cu100LHe17022026/260217_034.sxm
-260217_035.sxm	Cu100LHe17022026	10_20mer_candidates		auto		a34fd91016d7bd27ae87115201bc513cae872fe274759edc2aa8d3d4073576e7	10_20mer/Cu100LHe17022026/260217_035.sxm
+260217_035.sxm	Cu100LHe17022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	a34fd91016d7bd27ae87115201bc513cae872fe274759edc2aa8d3d4073576e7	10_20mer/Cu100LHe17022026/260217_035.sxm
 260217_036.sxm	Cu100LHe17022026		vue_large	auto	cadre 50.00x50.00 nm > 20 nm	7fe0e7d7bd3ad605edc9002d433d1bbe7c99742c696ecbfa0e6f53f7be8914c7	10_20mer/Cu100LHe17022026/260217_036.sxm
 260217_037.sxm	Cu100LHe17022026		uncertain	validation_utilisateur	several_objects; user: I dont know, what is this molecule/data?	7fe57b8aa913a9504c42ce9fa055c6f24ee4a3df1a80403e6b973f74ac7bcffd	10_20mer/Cu100LHe17022026/260217_037.sxm
 260217_038.sxm	Cu100LHe17022026		vue_large	auto	cadre 30.00x30.00 nm > 20 nm	5b1a88c8624a7c13142bfa1d53fb247255308e23a6469c80ca8427a48276bf2a	10_20mer/Cu100LHe17022026/260217_038.sxm
 260217_039.sxm	Cu100LHe17022026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	1fb04ae0bf99b904edb4dd293f3b091e00c16ea517ca952fe038c2e151dcea68	10_20mer/Cu100LHe17022026/260217_039.sxm
 260217_040.sxm	Cu100LHe17022026		vue_large	auto	cadre 30.00x30.00 nm > 20 nm	5b5ed23cfefa90cbb6112a6c92d83883b4b2352f925dffb2c8a87eafbc7c3ff9	10_20mer/Cu100LHe17022026/260217_040.sxm
 260217_041.sxm	Cu100LHe17022026		no_molecule	validation_utilisateur	roi_touches_border, several_objects	1cd4f5a592b35a97d51a0aa3191b401a0b30f022984e48cb922765ddf34df417	10_20mer/Cu100LHe17022026/260217_041.sxm
-260217_042.sxm	Cu100LHe17022026	10_20mer_candidates		auto		24c32cba2fd016b566b178c4a9167e0c7b88b65a3a3a6cae84ab42f45d965a0b	10_20mer/Cu100LHe17022026/260217_042.sxm
-260217_043.sxm	Cu100LHe17022026	10_20mer_candidates		auto		b5aebf476d8064333f0f4c4d7b6d0b7bf587c2ae35190cd6636ae6168c4e8547	10_20mer/Cu100LHe17022026/260217_043.sxm
+260217_042.sxm	Cu100LHe17022026		tip_artifact	tri_assistant_aveugle	assistant 2026-12-16: no_molecule_or_tip_artifact	24c32cba2fd016b566b178c4a9167e0c7b88b65a3a3a6cae84ab42f45d965a0b	10_20mer/Cu100LHe17022026/260217_042.sxm
+260217_043.sxm	Cu100LHe17022026		tip_artifact	tri_assistant_aveugle	assistant 2026-12-16: no_molecule_or_tip_artifact	b5aebf476d8064333f0f4c4d7b6d0b7bf587c2ae35190cd6636ae6168c4e8547	10_20mer/Cu100LHe17022026/260217_043.sxm
 260217_044.sxm	Cu100LHe17022026		vue_large	auto	cadre 50.00x50.00 nm > 20 nm	63c6f04fc99bfb47f7767bac422c0dedaa4a0ec11299454610dcbe34ea3a0f80	10_20mer/Cu100LHe17022026/260217_044.sxm
 260217_045.sxm	Cu100LHe17022026	10_20mer_accepted		tri_assistant_aveugle	assistant: bent lobed chain, bright end (as 260217_058)	5909d3cb72480992580ab922bb770fc6f913eeedbe3212a5284a0447e4969056	10_20mer/Cu100LHe17022026/260217_045.sxm
 260217_046.sxm	Cu100LHe17022026		uncertain	validation_utilisateur		861d8b76cdc7cd7dd82b985a26d61c6198ec684a18d3138269cac1634a900a39	10_20mer/Cu100LHe17022026/260217_046.sxm
@@ -790,7 +790,7 @@ file	session	set	motif	source	note	sha256	raw
 260217_048.sxm	Cu100LHe17022026		uncertain	validation_utilisateur		ea974066c599a8ea3fc4c7b06d0c8e95b39ee2956bcfcb4cb4be936407ef0e22	10_20mer/Cu100LHe17022026/260217_048.sxm
 260217_049.sxm	Cu100LHe17022026		uncertain	validation_utilisateur	user: I dont know, what is this molecule/data?	100cbd3991d1afef054d636bc2961c8524a052c7a0cc12ab9c52ceadc8ac4130	10_20mer/Cu100LHe17022026/260217_049.sxm
 260217_050.sxm	Cu100LHe17022026		not_chitosan	validation_utilisateur	user: I dont know, what is this molecule/data?	f448381f4424a3cba16561a3e15dad7331c409816a89d0a91f748357ba758092	10_20mer/Cu100LHe17022026/260217_050.sxm
-260217_051.sxm	Cu100LHe17022026	10_20mer_candidates		auto		1c2dab5bc6ed87bc3629bc99e422707baaf2ea6db1c4ce07bd0aa8b3c8349786	10_20mer/Cu100LHe17022026/260217_051.sxm
+260217_051.sxm	Cu100LHe17022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	1c2dab5bc6ed87bc3629bc99e422707baaf2ea6db1c4ce07bd0aa8b3c8349786	10_20mer/Cu100LHe17022026/260217_051.sxm
 260217_052.sxm	Cu100LHe17022026	10_20mer_accepted		tri_assistant_aveugle	assistant: curved lobed chain, bright end	ddf466b4e1bd259d7c234498819f6228bf8dadf52e1d640c53265e4ecb6309b1	10_20mer/Cu100LHe17022026/260217_052.sxm
 260217_053.sxm	Cu100LHe17022026	10_20mer_accepted		tri_assistant_aveugle	assistant: bent lobed chain, bright end (as 260217_056)	5d5c29c31af5cb7689bf6771d2a6a4482cc49bfa1642b978366a714004f13354	10_20mer/Cu100LHe17022026/260217_053.sxm
 260217_054.sxm	Cu100LHe17022026	10_20mer_accepted		tri_assistant_aveugle	assistant: bent lobed chain, bright end (as 260217_056)	f05cb0d0c4980c613e2fb2dc4e8a551444b2b2088a6f44ab1f61fc2c55c9ef56	10_20mer/Cu100LHe17022026/260217_054.sxm
@@ -809,27 +809,27 @@ file	session	set	motif	source	note	sha256	raw
 260118_002.sxm	Cu100LHe18012026		not_chitosan	validation_utilisateur		ae6106058b7e8e4628703f9884f7c9943b0bcdae089a6c3983cd50d85aa547a7	10_20mer/Cu100LHe18012026/260118_002.sxm
 260118_003.sxm	Cu100LHe18012026		chaine_coupee	auto	la zone de la molécule traverse le cadre	1301d2b9708651ba4eab037f1fcfc2f9f2d3521fdf402f3f6482bc645d663859	10_20mer/Cu100LHe18012026/260118_003.sxm
 260118_004.sxm	Cu100LHe18012026		chaine_coupee	auto	la zone de la molécule traverse le cadre	a5a205ae553e86471e28c9d7db0837a7c232d87ceec90dd719506e2c2031b663	10_20mer/Cu100LHe18012026/260118_004.sxm
-260118_005.sxm	Cu100LHe18012026	10_20mer_candidates		auto		f6525cd7859460eacbb7b5e7f5fe48d29f1bcaa5af4de67d4b8c6f13bc707a15	10_20mer/Cu100LHe18012026/260118_005.sxm
+260118_005.sxm	Cu100LHe18012026		tip_artifact	tri_assistant_aveugle	assistant 2026-12-16: no_molecule_or_tip_artifact	f6525cd7859460eacbb7b5e7f5fe48d29f1bcaa5af4de67d4b8c6f13bc707a15	10_20mer/Cu100LHe18012026/260118_005.sxm
 260218_001.sxm	Cu100LHe18022026		vue_large	auto	cadre 40.00x40.00 nm > 20 nm	e066e1e1c34dfbfa0f759890595fb71756eb9cb6a90da05b98478bdcac8056a3	10_20mer/Cu100LHe18022026/260218_001.sxm
 260218_002.sxm	Cu100LHe18022026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	af28d6b6b1d23020af04e94c49d9371cdd487a19943c35c9d4045dcf33ab8f9f	10_20mer/Cu100LHe18022026/260218_002.sxm
 260218_003.sxm	Cu100LHe18022026		chaine_coupee	auto	la zone de la molécule traverse le cadre	55141265e3686ed9541556c68352525cb48fcb04b06238f29176f4bae80b238f	10_20mer/Cu100LHe18022026/260218_003.sxm
 260218_004.sxm	Cu100LHe18022026		folded_or_crossed	validation_utilisateur	user: I dont know, what is this molecule/data?	0c9f5f8b467fc6d256cf6347d3cb674202fb09b773b9fec2502c2618d8eccafb	10_20mer/Cu100LHe18022026/260218_004.sxm
-260218_005.sxm	Cu100LHe18022026	10_20mer_candidates		auto		d2399943b1cda7bcddeb391c8153bcd3507b299f2a3433478d88cc342fdf557a	10_20mer/Cu100LHe18022026/260218_005.sxm
-260218_006.sxm	Cu100LHe18022026	10_20mer_candidates		auto		3a1d794132a4f4c2b8869fdd240d4da09fc5e462530c86b6ddbbe35c56bfed3d	10_20mer/Cu100LHe18022026/260218_006.sxm
-260218_007.sxm	Cu100LHe18022026	10_20mer_candidates		auto		0fedf6075ca6665fa45ab6df28228dfb949e78f145ef9c8f0e63fafcca993a61	10_20mer/Cu100LHe18022026/260218_007.sxm
-260218_008.sxm	Cu100LHe18022026	10_20mer_candidates		auto		f8f5f7f63fa0ae5fe659eb953fac431ed0c50be6ca0860f0017574fd22fe98a8	10_20mer/Cu100LHe18022026/260218_008.sxm
-260218_009.sxm	Cu100LHe18022026	10_20mer_candidates		auto		5444964f27e394be9f271080723c2668a5fa67253e6bcd0da31fe7cb5f43e8f6	10_20mer/Cu100LHe18022026/260218_009.sxm
-260218_010.sxm	Cu100LHe18022026	10_20mer_candidates		auto		828207d556017ea98d59ef7f70d1316fa0a112ce5a1428db101a283dbf4fc636	10_20mer/Cu100LHe18022026/260218_010.sxm
-260218_011.sxm	Cu100LHe18022026	10_20mer_candidates		auto		7f3a17ced3ec56d6be3f7f7acfc003810020065e07de8b8576ad099714e330db	10_20mer/Cu100LHe18022026/260218_011.sxm
-260218_012.sxm	Cu100LHe18022026	10_20mer_candidates		auto		64c0b97180818988b24ed323e828cde9ea59c362ee0c6269f76606b244af8b2c	10_20mer/Cu100LHe18022026/260218_012.sxm
-260218_013.sxm	Cu100LHe18022026	10_20mer_candidates		auto		9d7ac38fab18ff2aa1445fce930563f1a5173da5e573c94065e3d7db7d597f44	10_20mer/Cu100LHe18022026/260218_013.sxm
+260218_005.sxm	Cu100LHe18022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	d2399943b1cda7bcddeb391c8153bcd3507b299f2a3433478d88cc342fdf557a	10_20mer/Cu100LHe18022026/260218_005.sxm
+260218_006.sxm	Cu100LHe18022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	3a1d794132a4f4c2b8869fdd240d4da09fc5e462530c86b6ddbbe35c56bfed3d	10_20mer/Cu100LHe18022026/260218_006.sxm
+260218_007.sxm	Cu100LHe18022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	0fedf6075ca6665fa45ab6df28228dfb949e78f145ef9c8f0e63fafcca993a61	10_20mer/Cu100LHe18022026/260218_007.sxm
+260218_008.sxm	Cu100LHe18022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	f8f5f7f63fa0ae5fe659eb953fac431ed0c50be6ca0860f0017574fd22fe98a8	10_20mer/Cu100LHe18022026/260218_008.sxm
+260218_009.sxm	Cu100LHe18022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	5444964f27e394be9f271080723c2668a5fa67253e6bcd0da31fe7cb5f43e8f6	10_20mer/Cu100LHe18022026/260218_009.sxm
+260218_010.sxm	Cu100LHe18022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	828207d556017ea98d59ef7f70d1316fa0a112ce5a1428db101a283dbf4fc636	10_20mer/Cu100LHe18022026/260218_010.sxm
+260218_011.sxm	Cu100LHe18022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	7f3a17ced3ec56d6be3f7f7acfc003810020065e07de8b8576ad099714e330db	10_20mer/Cu100LHe18022026/260218_011.sxm
+260218_012.sxm	Cu100LHe18022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	64c0b97180818988b24ed323e828cde9ea59c362ee0c6269f76606b244af8b2c	10_20mer/Cu100LHe18022026/260218_012.sxm
+260218_013.sxm	Cu100LHe18022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	9d7ac38fab18ff2aa1445fce930563f1a5173da5e573c94065e3d7db7d597f44	10_20mer/Cu100LHe18022026/260218_013.sxm
 260218_014.sxm	Cu100LHe18022026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	67fcd17a27a1d722618c4f10a84a49e31b79579c6d8d5c5cc76f21b5017e5cb6	10_20mer/Cu100LHe18022026/260218_014.sxm
 260218_015.sxm	Cu100LHe18022026		chaine_coupee	auto	la zone de la molécule traverse le cadre	d52798443fa79ffc1c7913df70b8db943cefd89d7549931e1e399c23caf1e897	10_20mer/Cu100LHe18022026/260218_015.sxm
 260218_016.sxm	Cu100LHe18022026		not_chitosan	validation_utilisateur	roi_touches_border; user: I dont know, what is this molecule/data?	e04144335dc65565a5a3458a17aca54338c266a28f8f9a5764ca4233650ff3c2	10_20mer/Cu100LHe18022026/260218_016.sxm
 260218_017.sxm	Cu100LHe18022026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	93fc35946749b94e76202e1279e82ac434472c9c0d5ff4c28c70c4a06e2b066c	10_20mer/Cu100LHe18022026/260218_017.sxm
 260218_018.sxm	Cu100LHe18022026		uncertain	validation_utilisateur	user: I dont know, what is this molecule/data?	3815d11c0e8936d6083e7d0987b742cd026e91370732ad7757ba772bd60fc1fd	10_20mer/Cu100LHe18022026/260218_018.sxm
-260218_019.sxm	Cu100LHe18022026	10_20mer_candidates		auto	partial_scan	fa38f406d3f204b4d3b94f4ccf645f8ac57f601efa97906adf82eba94f9e2b72	10_20mer/Cu100LHe18022026/260218_019.sxm
-260218_020.sxm	Cu100LHe18022026	10_20mer_candidates		auto		e103e3575f29b95b700ef974e169389f041f2a0c67b377dcbfaae953c1fbfc80	10_20mer/Cu100LHe18022026/260218_020.sxm
+260218_019.sxm	Cu100LHe18022026		folded_or_crossed	tri_assistant_aveugle	partial_scan; assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	fa38f406d3f204b4d3b94f4ccf645f8ac57f601efa97906adf82eba94f9e2b72	10_20mer/Cu100LHe18022026/260218_019.sxm
+260218_020.sxm	Cu100LHe18022026		tip_artifact	tri_assistant_aveugle	assistant 2026-12-16: no_molecule_or_tip_artifact	e103e3575f29b95b700ef974e169389f041f2a0c67b377dcbfaae953c1fbfc80	10_20mer/Cu100LHe18022026/260218_020.sxm
 260218_021.sxm	Cu100LHe18022026		uncertain	validation_utilisateur	user: I dont know, what is this molecule/data?	1b2d6459287c7396f8312f8429d2abbc99c324a65f35361480d17db43b32241f	10_20mer/Cu100LHe18022026/260218_021.sxm
 260218_022.sxm	Cu100LHe18022026		folded_or_crossed	tri_assistant_aveugle	assistant: bulky head, as 260218_024	b9b1041bdc906efacff350ce816a2e88c38d8e65b6bbe8f5bf8f630da599a8a4	10_20mer/Cu100LHe18022026/260218_022.sxm
 260218_023.sxm	Cu100LHe18022026		folded_or_crossed	tri_assistant_aveugle	assistant: bulky head, as 260218_024	fbbe6b8d895390ea0499226ff1ead15935c71dc509f7f2de812e94839547920b	10_20mer/Cu100LHe18022026/260218_023.sxm
@@ -850,12 +850,12 @@ file	session	set	motif	source	note	sha256	raw
 260218_038.sxm	Cu100LHe18022026		folded_or_crossed	tri_assistant_aveugle	assistant: bulky irregular head	37c5ceea381ca96f5c38180d4d267383f8e7f1c5585260a01db0940901fffbeb	10_20mer/Cu100LHe18022026/260218_038.sxm
 260218_039.sxm	Cu100LHe18022026		cut_chain	validation_utilisateur	roi_touches_border	197fe8e36184ca2a10ad4925203b3480a1daf8d977cb2c1fc778d1fba6123d4b	10_20mer/Cu100LHe18022026/260218_039.sxm
 260218_040.sxm	Cu100LHe18022026		cut_chain	validation_utilisateur	roi_touches_border	38b180c9b9f684920d0a8820037adc961bf04bebc2e6357bd3f497d669f4549c	10_20mer/Cu100LHe18022026/260218_040.sxm
-260218_041.sxm	Cu100LHe18022026	10_20mer_candidates		auto		764ee9673ddf399dee6bcf7da77c96e7df817e23f6b9eeba68aed4325090174c	10_20mer/Cu100LHe18022026/260218_041.sxm
+260218_041.sxm	Cu100LHe18022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	764ee9673ddf399dee6bcf7da77c96e7df817e23f6b9eeba68aed4325090174c	10_20mer/Cu100LHe18022026/260218_041.sxm
 260218_042.sxm	Cu100LHe18022026		several_objects	validation_utilisateur	several_objects	39126cf63b13823b97352c899f03b8cf0f11bba2e5d82dda332ff0a6a618ebd8	10_20mer/Cu100LHe18022026/260218_042.sxm
-260218_043.sxm	Cu100LHe18022026	10_20mer_candidates		auto		9351825816f72f57d9cc793cab764149b318a0790d796f25aee3c331a79bb388	10_20mer/Cu100LHe18022026/260218_043.sxm
+260218_043.sxm	Cu100LHe18022026		uncertain	tri_assistant_aveugle	assistant 2026-12-16: uncertain_or_fragment	9351825816f72f57d9cc793cab764149b318a0790d796f25aee3c331a79bb388	10_20mer/Cu100LHe18022026/260218_043.sxm
 260218_044.sxm	Cu100LHe18022026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	980b762ac9899a7defe45ef0e7293363935ded0acdc4a4f8c5bdc753f06ddad3	10_20mer/Cu100LHe18022026/260218_044.sxm
 260218_045.sxm	Cu100LHe18022026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	f350ca5d11dcb542c96d45931e3c6df41aed8b7edb6684ee142885237e9690bf	10_20mer/Cu100LHe18022026/260218_045.sxm
-260218_046.sxm	Cu100LHe18022026	10_20mer_candidates		auto		a3f8303490782f9d01bef04750b660011c5cd476eed12565471b18a11a78f60c	10_20mer/Cu100LHe18022026/260218_046.sxm
+260218_046.sxm	Cu100LHe18022026	10_20mer_accepted		tri_assistant_aveugle	assistant 2026-12-16: linear unbranched lobed chain	a3f8303490782f9d01bef04750b660011c5cd476eed12565471b18a11a78f60c	10_20mer/Cu100LHe18022026/260218_046.sxm
 260218_047.sxm	Cu100LHe18022026		several_objects	validation_utilisateur		74cc8529554a61a358a202a4fd3266fed8d925e93e880227e2e1a8e962094a35	10_20mer/Cu100LHe18022026/260218_047.sxm
 260218_048.sxm	Cu100LHe18022026		chaine_coupee	auto	la zone de la molécule traverse le cadre	d87c49c5ba981685234f832cb73733f9742bb1c36b06d074df555cd207ea8096	10_20mer/Cu100LHe18022026/260218_048.sxm
 260218_049.sxm	Cu100LHe18022026		tip_artifact	tri_assistant_aveugle	partial_scan; assistant: chain broken by tip change, ghost blob	a33280028043a205a8044fa248440beaf6eff91d02374532c21d24d3e4125a83	10_20mer/Cu100LHe18022026/260218_049.sxm
@@ -863,17 +863,17 @@ file	session	set	motif	source	note	sha256	raw
 260218_051.sxm	Cu100LHe18022026		vue_large	auto	cadre 50.00x50.00 nm > 20 nm	01a3ac3995e5394805679ae7703d8ffbf4f6e1ef5b6cc2a9aa9a9a6b0cdcddab	10_20mer/Cu100LHe18022026/260218_051.sxm
 260218_052.sxm	Cu100LHe18022026		not_chitosan	validation_utilisateur		71b55f9037ec20eaa5cfda6c9735b28fec329ccd6bb33d788f8a756549097fa3	10_20mer/Cu100LHe18022026/260218_052.sxm
 260218_053.sxm	Cu100LHe18022026		not_chitosan	validation_utilisateur		562b3fd8beb856834131c7d51460d6f5ea25777a9cba14a763007eab6f40a7c7	10_20mer/Cu100LHe18022026/260218_053.sxm
-260218_054.sxm	Cu100LHe18022026	10_20mer_candidates		auto		75dccfa31aea959fccc807599fcf647b58e5f0d11bb7d08bad8db2743b6f3b64	10_20mer/Cu100LHe18022026/260218_054.sxm
-260218_055.sxm	Cu100LHe18022026	10_20mer_candidates		auto		2adf912aea680d23be67533e89dfd24e197515bfced5efa27b0aeaed802e0a67	10_20mer/Cu100LHe18022026/260218_055.sxm
+260218_054.sxm	Cu100LHe18022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	75dccfa31aea959fccc807599fcf647b58e5f0d11bb7d08bad8db2743b6f3b64	10_20mer/Cu100LHe18022026/260218_054.sxm
+260218_055.sxm	Cu100LHe18022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	2adf912aea680d23be67533e89dfd24e197515bfced5efa27b0aeaed802e0a67	10_20mer/Cu100LHe18022026/260218_055.sxm
 260218_056.sxm	Cu100LHe18022026		not_chitosan	validation_utilisateur	partial_scan, roi_touches_unscanned, roi_touches_border, several_objects; user: I dont know, what is this molecule/data?	60e2dd718ddc4d87c844dc97904718a4308991c07e7e39e8ee8a93aef64d3984	10_20mer/Cu100LHe18022026/260218_056.sxm
 260218_057.sxm	Cu100LHe18022026		not_chitosan	validation_utilisateur	user: I dont know, what is this molecule/data?	da0400fc6b38fa097dc03718328348a193a83d908cb2b30c28b04dc4a496dad2	10_20mer/Cu100LHe18022026/260218_057.sxm
 260218_058.sxm	Cu100LHe18022026		not_chitosan	validation_utilisateur	user: I dont know, what is this molecule/data?	17ab503569147d5b1b351fc85be216e3b8e8c02682c556543b7e185ae6015737	10_20mer/Cu100LHe18022026/260218_058.sxm
 260218_059.sxm	Cu100LHe18022026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	5ae5823b406022179678630b750fac4d5247a027160df8a53956ea9fb09bc6f9	10_20mer/Cu100LHe18022026/260218_059.sxm
 260218_060.sxm	Cu100LHe18022026		short_fragment	validation_utilisateur	roi_touches_border, several_objects; user: I dont know, what is this molecule/data?	43702682ed20b8f0461c635371a987ebda5b0c5361aa28ee3143d2441722abca	10_20mer/Cu100LHe18022026/260218_060.sxm
 260218_061.sxm	Cu100LHe18022026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	6e031926a5e163938a9c29e38e134ee2f1ff8a2c278409b178db06f31c2ed171	10_20mer/Cu100LHe18022026/260218_061.sxm
-260218_062.sxm	Cu100LHe18022026	10_20mer_candidates		auto		7b011868d371ec7e3f0f9fcc0cf3edb4dfc51ece26b58c090267647b63c1171a	10_20mer/Cu100LHe18022026/260218_062.sxm
+260218_062.sxm	Cu100LHe18022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	7b011868d371ec7e3f0f9fcc0cf3edb4dfc51ece26b58c090267647b63c1171a	10_20mer/Cu100LHe18022026/260218_062.sxm
 260218_063.sxm	Cu100LHe18022026		not_chitosan	validation_utilisateur	several_objects; user: I dont know, what is this molecule/data?	9be5239043035c14e7c02e454e8658b830e47c86f0e639bfe8202e174563cb55	10_20mer/Cu100LHe18022026/260218_063.sxm
-260218_064.sxm	Cu100LHe18022026	10_20mer_candidates		auto		df32dd20742dbaa9aeb2f2052fd8f2a972d7e4c71f9ca2c5b8cb70e86d2310b4	10_20mer/Cu100LHe18022026/260218_064.sxm
+260218_064.sxm	Cu100LHe18022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	df32dd20742dbaa9aeb2f2052fd8f2a972d7e4c71f9ca2c5b8cb70e86d2310b4	10_20mer/Cu100LHe18022026/260218_064.sxm
 260218_065.sxm	Cu100LHe18022026		chaine_coupee	auto	la zone de la molécule traverse le cadre	b7e279f6adfaaf716914b07125624d6ed31ad93c6ecf4a144a8b1b2f07c5339f	10_20mer/Cu100LHe18022026/260218_065.sxm
 260218_066.sxm	Cu100LHe18022026		uncertain	validation_utilisateur	partial_scan	f79675fc5347327a129f80c837c45a760fb03c5b393eb91b95c69d7882da49f9	10_20mer/Cu100LHe18022026/260218_066.sxm
 260218_067.sxm	Cu100LHe18022026	10_20mer_accepted		tri_assistant_aveugle	assistant: lobed chain, artefact bands, partial frame (as 260220_069)	1dc6cd180ada7361d53cad3faefdeb22ea5cbcdc032d48b2a9dde25c2b3e814e	10_20mer/Cu100LHe18022026/260218_067.sxm
@@ -904,32 +904,32 @@ file	session	set	motif	source	note	sha256	raw
 260219_015.sxm	Cu100LHe19022026		vue_large	auto	cadre 30.00x30.00 nm > 20 nm	60f22ddcae1f674c9b5954484b74265e1a4974816914169a99699b466497e692	10_20mer/Cu100LHe19022026/260219_015.sxm
 260219_016.sxm	Cu100LHe19022026		no_molecule	validation_utilisateur	roi_touches_border, several_objects	ed2697122df69292b190c330f04349326e4a4279721168cf8eb44e55187ffccb	10_20mer/Cu100LHe19022026/260219_016.sxm
 260219_017.sxm	Cu100LHe19022026		folded_or_crossed	validation_utilisateur	partial_scan; user: I dont know, what is this molecule/data?	c3245a46d99391e62134a74a591ab229c2ffaa6f5e454251e4c1683ae3c86e57	10_20mer/Cu100LHe19022026/260219_017.sxm
-260219_018.sxm	Cu100LHe19022026	10_20mer_candidates		auto		e38d8caccbf2b01e9da30fd7e79f97f7edfa08e30166b76cfd888190761fc7f2	10_20mer/Cu100LHe19022026/260219_018.sxm
-260219_019.sxm	Cu100LHe19022026	10_20mer_candidates		auto	several_objects	f92c385dbc50a341732cfc6a1606b21e9737c74b56752e9aabd54641b852db51	10_20mer/Cu100LHe19022026/260219_019.sxm
+260219_018.sxm	Cu100LHe19022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	e38d8caccbf2b01e9da30fd7e79f97f7edfa08e30166b76cfd888190761fc7f2	10_20mer/Cu100LHe19022026/260219_018.sxm
+260219_019.sxm	Cu100LHe19022026		tip_artifact	tri_assistant_aveugle	several_objects; assistant 2026-12-16: no_molecule_or_tip_artifact	f92c385dbc50a341732cfc6a1606b21e9737c74b56752e9aabd54641b852db51	10_20mer/Cu100LHe19022026/260219_019.sxm
 260219_020.sxm	Cu100LHe19022026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	124489df70faec90645de2c41ced2b16552cb741c0eaa9d205501ca3c56285b2	10_20mer/Cu100LHe19022026/260219_020.sxm
-260219_021.sxm	Cu100LHe19022026	10_20mer_candidates		auto	partial_scan, several_objects	1d1ef70a8f066be2d1871e6175e35e70f2da9c4f835721ef4456baddaae2226c	10_20mer/Cu100LHe19022026/260219_021.sxm
-260219_022.sxm	Cu100LHe19022026	10_20mer_candidates		auto		5f705fe0cef62f34f388714d4b13ed229bdd60c99917e603cee91899ec031d67	10_20mer/Cu100LHe19022026/260219_022.sxm
-260219_023.sxm	Cu100LHe19022026	10_20mer_candidates		auto		c7b2be16d9e736fa6d7793c8192e070e733f403358b8b47886e984ff9e3f5639	10_20mer/Cu100LHe19022026/260219_023.sxm
+260219_021.sxm	Cu100LHe19022026		folded_or_crossed	tri_assistant_aveugle	partial_scan, several_objects; assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	1d1ef70a8f066be2d1871e6175e35e70f2da9c4f835721ef4456baddaae2226c	10_20mer/Cu100LHe19022026/260219_021.sxm
+260219_022.sxm	Cu100LHe19022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	5f705fe0cef62f34f388714d4b13ed229bdd60c99917e603cee91899ec031d67	10_20mer/Cu100LHe19022026/260219_022.sxm
+260219_023.sxm	Cu100LHe19022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	c7b2be16d9e736fa6d7793c8192e070e733f403358b8b47886e984ff9e3f5639	10_20mer/Cu100LHe19022026/260219_023.sxm
 260219_024.sxm	Cu100LHe19022026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	53fe4441e015e677b6ace6861d9de039f0896e7ab5325843976e1f92aa2d87ab	10_20mer/Cu100LHe19022026/260219_024.sxm
-260219_025.sxm	Cu100LHe19022026	10_20mer_candidates		auto	partial_scan	9830f17cfbab0ea983f63a9b8b1612320757f46f14992b32dd53d9098eefab18	10_20mer/Cu100LHe19022026/260219_025.sxm
+260219_025.sxm	Cu100LHe19022026		folded_or_crossed	tri_assistant_aveugle	partial_scan; assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	9830f17cfbab0ea983f63a9b8b1612320757f46f14992b32dd53d9098eefab18	10_20mer/Cu100LHe19022026/260219_025.sxm
 260219_026.sxm	Cu100LHe19022026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	653eda9a7f0d8f871ab834def4f2c9c3cdc2366b003850e4081db4e9898e2c28	10_20mer/Cu100LHe19022026/260219_026.sxm
 260219_027.sxm	Cu100LHe19022026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	65f0cabfe45df093e9aad5aa34821cbc385708552c3c07a9295045adace62eb8	10_20mer/Cu100LHe19022026/260219_027.sxm
 260219_028.sxm	Cu100LHe19022026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	e88f513db7c2f088dbb293cd3ef9ac63decd3662c20306c0be210fba592d9d2b	10_20mer/Cu100LHe19022026/260219_028.sxm
 260219_029.sxm	Cu100LHe19022026		vue_large	auto	cadre 30.00x30.00 nm > 20 nm	9ef28ad60bbc30f7b6ce68253e88a0f3271d8e718137d539bda6b5dedc5aa007	10_20mer/Cu100LHe19022026/260219_029.sxm
-260219_030.sxm	Cu100LHe19022026	10_20mer_candidates		auto	partial_scan, several_objects	209d8d2ab3f7a6726a6f7cdef0df92a4bafbbd098a33cb4dd504cc94ac6033ab	10_20mer/Cu100LHe19022026/260219_030.sxm
-260219_031.sxm	Cu100LHe19022026	10_20mer_candidates		auto		f2fcc6fa5748a7231ae15ca9405c3381875d52dce085d20e6268126543fa2687	10_20mer/Cu100LHe19022026/260219_031.sxm
-260219_032.sxm	Cu100LHe19022026	10_20mer_candidates		auto		038aec66360bd2f798e76f5a45b434739803f5a0754aadfa7d2faf708c309b7e	10_20mer/Cu100LHe19022026/260219_032.sxm
-260219_033.sxm	Cu100LHe19022026	10_20mer_candidates		auto		59b1bd1b7c0665c4570e47ad49a5c54e48c3ebf359368ec19b988bee5f0c4162	10_20mer/Cu100LHe19022026/260219_033.sxm
-260219_034.sxm	Cu100LHe19022026	10_20mer_candidates		auto		8d3756b6fb6edaeb1aac61fdacae1a0840a30a9b75d93078ff22e7fb090b84fe	10_20mer/Cu100LHe19022026/260219_034.sxm
-260219_035.sxm	Cu100LHe19022026	10_20mer_candidates		auto	several_objects	1b5a4a96dafe09622ae5757ddca7399cce8cb2171a3530ca143384f107f31d27	10_20mer/Cu100LHe19022026/260219_035.sxm
-260219_036.sxm	Cu100LHe19022026	10_20mer_candidates		auto		1e48aa61aab7ae5a8e00036879ff16e77dc2f2f41ab81c892ab0b3606765718a	10_20mer/Cu100LHe19022026/260219_036.sxm
-260219_037.sxm	Cu100LHe19022026	10_20mer_candidates		auto		d82d8bff13e06096b8f6c8c6539b672333cdb17e087cd20f9f0e4ac1bf630e23	10_20mer/Cu100LHe19022026/260219_037.sxm
+260219_030.sxm	Cu100LHe19022026		folded_or_crossed	tri_assistant_aveugle	partial_scan, several_objects; assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	209d8d2ab3f7a6726a6f7cdef0df92a4bafbbd098a33cb4dd504cc94ac6033ab	10_20mer/Cu100LHe19022026/260219_030.sxm
+260219_031.sxm	Cu100LHe19022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	f2fcc6fa5748a7231ae15ca9405c3381875d52dce085d20e6268126543fa2687	10_20mer/Cu100LHe19022026/260219_031.sxm
+260219_032.sxm	Cu100LHe19022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	038aec66360bd2f798e76f5a45b434739803f5a0754aadfa7d2faf708c309b7e	10_20mer/Cu100LHe19022026/260219_032.sxm
+260219_033.sxm	Cu100LHe19022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	59b1bd1b7c0665c4570e47ad49a5c54e48c3ebf359368ec19b988bee5f0c4162	10_20mer/Cu100LHe19022026/260219_033.sxm
+260219_034.sxm	Cu100LHe19022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	8d3756b6fb6edaeb1aac61fdacae1a0840a30a9b75d93078ff22e7fb090b84fe	10_20mer/Cu100LHe19022026/260219_034.sxm
+260219_035.sxm	Cu100LHe19022026		folded_or_crossed	tri_assistant_aveugle	several_objects; assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	1b5a4a96dafe09622ae5757ddca7399cce8cb2171a3530ca143384f107f31d27	10_20mer/Cu100LHe19022026/260219_035.sxm
+260219_036.sxm	Cu100LHe19022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	1e48aa61aab7ae5a8e00036879ff16e77dc2f2f41ab81c892ab0b3606765718a	10_20mer/Cu100LHe19022026/260219_036.sxm
+260219_037.sxm	Cu100LHe19022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	d82d8bff13e06096b8f6c8c6539b672333cdb17e087cd20f9f0e4ac1bf630e23	10_20mer/Cu100LHe19022026/260219_037.sxm
 260219_038.sxm	Cu100LHe19022026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	7b188d25140e59a0d91f26ddc4edcc9aa5cb1c8c8a49d86f0dfb5fe900ce2a41	10_20mer/Cu100LHe19022026/260219_038.sxm
 260219_039.sxm	Cu100LHe19022026		vue_large	auto	cadre 30.00x30.00 nm > 20 nm	56d76593bbd2ef6bbb5e63fdbb877003ae8976c83b2000236ac2fda0c2ef1977	10_20mer/Cu100LHe19022026/260219_039.sxm
 260219_040.sxm	Cu100LHe19022026		vue_large	auto	cadre 40.00x40.00 nm > 20 nm	b8a0adb5d4e8df690ec758bc605b3e9ccb4775a6bf464f46bfaad13936edf67f	10_20mer/Cu100LHe19022026/260219_040.sxm
-260219_041.sxm	Cu100LHe19022026	10_20mer_candidates		auto		fbb9ede5cf975413cbaa2ee08dbf5a104ea8e5bc6c33c618badd3b66c007a4c5	10_20mer/Cu100LHe19022026/260219_041.sxm
-260219_042.sxm	Cu100LHe19022026	10_20mer_candidates		auto		52eaf938ba15a622f5eec71a2ad72c6f0219daf3f1715d99e80a40d137d259e1	10_20mer/Cu100LHe19022026/260219_042.sxm
-260219_043.sxm	Cu100LHe19022026	10_20mer_candidates		auto		8acc4bf61330d2251f641130be9e95d36a17ec265738dafb8534db808d648d51	10_20mer/Cu100LHe19022026/260219_043.sxm
+260219_041.sxm	Cu100LHe19022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	fbb9ede5cf975413cbaa2ee08dbf5a104ea8e5bc6c33c618badd3b66c007a4c5	10_20mer/Cu100LHe19022026/260219_041.sxm
+260219_042.sxm	Cu100LHe19022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	52eaf938ba15a622f5eec71a2ad72c6f0219daf3f1715d99e80a40d137d259e1	10_20mer/Cu100LHe19022026/260219_042.sxm
+260219_043.sxm	Cu100LHe19022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	8acc4bf61330d2251f641130be9e95d36a17ec265738dafb8534db808d648d51	10_20mer/Cu100LHe19022026/260219_043.sxm
 260219_044.sxm	Cu100LHe19022026		folded_or_crossed	tri_assistant_aveugle	assistant: looped top, as 260219_045	61d78d80d794a9eb190cf2b285b31b2fd3119fed367917a9574ab116f2e6d241	10_20mer/Cu100LHe19022026/260219_044.sxm
 260219_045.sxm	Cu100LHe19022026		folded_or_crossed	tri_assistant_aveugle	partial_scan, roi_touches_border; assistant: looped top	5e535de52545b0854df2e43a32fa710347e4ece9eb8f8d56a2532c245d6f1d1c	10_20mer/Cu100LHe19022026/260219_045.sxm
 260219_046.sxm	Cu100LHe19022026		folded_or_crossed	tri_assistant_aveugle	assistant: looped top, as 260219_045	ea755b0ee0e32b77ee162879b4edd802517069a5b1ff09948fe14e196e4b1949	10_20mer/Cu100LHe19022026/260219_046.sxm
@@ -947,25 +947,25 @@ file	session	set	motif	source	note	sha256	raw
 260219_058.sxm	Cu100LHe19022026	10_20mer_accepted		tri_assistant_aveugle	assistant: linear chain, small side bump (as 260219_052)	ba627b9655c1a68d7877b45d75e44fc61c1db6f8f095ce179406976673ddbd24	10_20mer/Cu100LHe19022026/260219_058.sxm
 260219_059.sxm	Cu100LHe19022026	10_20mer_accepted		tri_assistant_aveugle	assistant: linear chain, small side bump (as 260219_052)	0bba87c9b029d5b558deaca501cd302ed7ae25886efdde387b96150c06a2012a	10_20mer/Cu100LHe19022026/260219_059.sxm
 260220_001.sxm	Cu100LHe20022026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	b8b01bbce6a7eb095e9c717220fc969dcf0092097067f2dd8297d159aaff8fd9	10_20mer/Cu100LHe20022026/260220_001.sxm
-260220_002.sxm	Cu100LHe20022026	10_20mer_candidates		auto		92215fa3a7a61bb3ec80cb6da29305f4886e1c9412bac9b0d88d66d91674c491	10_20mer/Cu100LHe20022026/260220_002.sxm
-260220_003.sxm	Cu100LHe20022026	10_20mer_candidates		auto	roi_touches_border, several_objects	0c079ebaa6eae338dcefb31f046f01cfe0254d0e93cfe853bb6069a2bc058347	10_20mer/Cu100LHe20022026/260220_003.sxm
-260220_004.sxm	Cu100LHe20022026	10_20mer_candidates		auto	roi_touches_border	7a114897d523684c9bc76c3f29d17ccf9d80012c914f9485b9eda87fb6d1da4a	10_20mer/Cu100LHe20022026/260220_004.sxm
-260220_005.sxm	Cu100LHe20022026	10_20mer_candidates		auto		d959c06083a3e59fd5ce1802f8fb32f61ad9125b4b681fdcc9db0826910b99d2	10_20mer/Cu100LHe20022026/260220_005.sxm
-260220_006.sxm	Cu100LHe20022026	10_20mer_candidates		auto	partial_scan	5a644ed3e43cdbd555043cf07df93728a1b3a82670196d627ab0c0c78cdfa741	10_20mer/Cu100LHe20022026/260220_006.sxm
-260220_007.sxm	Cu100LHe20022026	10_20mer_candidates		auto		4e354cc353224f09157ffe0124938bfe55fb89bf3cdf4cd35de539af4f302309	10_20mer/Cu100LHe20022026/260220_007.sxm
-260220_008.sxm	Cu100LHe20022026	10_20mer_candidates		auto	partial_scan	8a0d8a12d7c98ff7fe2cad4cb7f909518017c204535f75887226ee7cb2e274f5	10_20mer/Cu100LHe20022026/260220_008.sxm
-260220_009.sxm	Cu100LHe20022026	10_20mer_candidates		auto		8667f8761a3e841f931c2e505520d0f268afb09e8c2289a04b1ad6aeef090ede	10_20mer/Cu100LHe20022026/260220_009.sxm
-260220_010.sxm	Cu100LHe20022026	10_20mer_candidates		auto		37a9e538ff2ad7251526c314148e86e399198b7033813d92661f40456891222a	10_20mer/Cu100LHe20022026/260220_010.sxm
-260220_011.sxm	Cu100LHe20022026	10_20mer_candidates		auto		b517c25692c98852ff294e903f8c826f5ea09b55a933512436a653052210d894	10_20mer/Cu100LHe20022026/260220_011.sxm
-260220_012.sxm	Cu100LHe20022026	10_20mer_candidates		auto		d5a3c2f7479f7545e3b4027549434af2acc14c0ecc752f9dbc8e838689bb691a	10_20mer/Cu100LHe20022026/260220_012.sxm
-260220_013.sxm	Cu100LHe20022026	10_20mer_candidates		auto		2aef54cbc3020219e209981139dbc0b1101ab6c51465004fef1711ae24fb8912	10_20mer/Cu100LHe20022026/260220_013.sxm
-260220_014.sxm	Cu100LHe20022026	10_20mer_candidates		auto		69bc90b85c1ce30fd6369e69f3ab6add719d882eadd881375025228ba23731b2	10_20mer/Cu100LHe20022026/260220_014.sxm
+260220_002.sxm	Cu100LHe20022026		tip_artifact	tri_assistant_aveugle	assistant 2026-12-16: no_molecule_or_tip_artifact	92215fa3a7a61bb3ec80cb6da29305f4886e1c9412bac9b0d88d66d91674c491	10_20mer/Cu100LHe20022026/260220_002.sxm
+260220_003.sxm	Cu100LHe20022026		tip_artifact	tri_assistant_aveugle	roi_touches_border, several_objects; assistant 2026-12-16: no_molecule_or_tip_artifact	0c079ebaa6eae338dcefb31f046f01cfe0254d0e93cfe853bb6069a2bc058347	10_20mer/Cu100LHe20022026/260220_003.sxm
+260220_004.sxm	Cu100LHe20022026		cut_chain	tri_assistant_aveugle	roi_touches_border; assistant 2026-12-16: cut_chain	7a114897d523684c9bc76c3f29d17ccf9d80012c914f9485b9eda87fb6d1da4a	10_20mer/Cu100LHe20022026/260220_004.sxm
+260220_005.sxm	Cu100LHe20022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	d959c06083a3e59fd5ce1802f8fb32f61ad9125b4b681fdcc9db0826910b99d2	10_20mer/Cu100LHe20022026/260220_005.sxm
+260220_006.sxm	Cu100LHe20022026		folded_or_crossed	tri_assistant_aveugle	partial_scan; assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	5a644ed3e43cdbd555043cf07df93728a1b3a82670196d627ab0c0c78cdfa741	10_20mer/Cu100LHe20022026/260220_006.sxm
+260220_007.sxm	Cu100LHe20022026		uncertain	tri_assistant_aveugle	assistant 2026-12-16: uncertain_or_fragment	4e354cc353224f09157ffe0124938bfe55fb89bf3cdf4cd35de539af4f302309	10_20mer/Cu100LHe20022026/260220_007.sxm
+260220_008.sxm	Cu100LHe20022026		uncertain	tri_assistant_aveugle	partial_scan; assistant 2026-12-16: uncertain_or_fragment	8a0d8a12d7c98ff7fe2cad4cb7f909518017c204535f75887226ee7cb2e274f5	10_20mer/Cu100LHe20022026/260220_008.sxm
+260220_009.sxm	Cu100LHe20022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	8667f8761a3e841f931c2e505520d0f268afb09e8c2289a04b1ad6aeef090ede	10_20mer/Cu100LHe20022026/260220_009.sxm
+260220_010.sxm	Cu100LHe20022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	37a9e538ff2ad7251526c314148e86e399198b7033813d92661f40456891222a	10_20mer/Cu100LHe20022026/260220_010.sxm
+260220_011.sxm	Cu100LHe20022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	b517c25692c98852ff294e903f8c826f5ea09b55a933512436a653052210d894	10_20mer/Cu100LHe20022026/260220_011.sxm
+260220_012.sxm	Cu100LHe20022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	d5a3c2f7479f7545e3b4027549434af2acc14c0ecc752f9dbc8e838689bb691a	10_20mer/Cu100LHe20022026/260220_012.sxm
+260220_013.sxm	Cu100LHe20022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	2aef54cbc3020219e209981139dbc0b1101ab6c51465004fef1711ae24fb8912	10_20mer/Cu100LHe20022026/260220_013.sxm
+260220_014.sxm	Cu100LHe20022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	69bc90b85c1ce30fd6369e69f3ab6add719d882eadd881375025228ba23731b2	10_20mer/Cu100LHe20022026/260220_014.sxm
 260220_015.sxm	Cu100LHe20022026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	fb4963c71e3c71373de7cb34f94d54ccdd9c9db388060a2d00d157443bd416a7	10_20mer/Cu100LHe20022026/260220_015.sxm
 260220_016.sxm	Cu100LHe20022026		vue_large	auto	cadre 30.00x30.00 nm > 20 nm	891c486c51eec287615802731cd893f99bbab126b277ea1e31fa9ecdd5e022b4	10_20mer/Cu100LHe20022026/260220_016.sxm
 260220_017.sxm	Cu100LHe20022026		vue_large	auto	cadre 30.00x30.00 nm > 20 nm	923419cd7e8349205d292e1ed2861e845abc0d872eeb5bb2e9847b1d7519acc4	10_20mer/Cu100LHe20022026/260220_017.sxm
 260220_018.sxm	Cu100LHe20022026		chaine_coupee	auto	la zone de la molécule traverse le cadre	6c50d00557856f9fd43b26908bf2d6d8828fd0e750d41f23780da643a925aa74	10_20mer/Cu100LHe20022026/260220_018.sxm
-260220_019.sxm	Cu100LHe20022026	10_20mer_candidates		auto	several_objects	75ba23f102567fc6d2f974c02936ce67b4e7e083fa1ac65ac433a817ec3d8066	10_20mer/Cu100LHe20022026/260220_019.sxm
-260220_020.sxm	Cu100LHe20022026	10_20mer_candidates		auto	several_objects	392b0f0c981d10725898f8b4dfa48125282bb9a39505d8e3b611ed19d8ce1022	10_20mer/Cu100LHe20022026/260220_020.sxm
+260220_019.sxm	Cu100LHe20022026		folded_or_crossed	tri_assistant_aveugle	several_objects; assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	75ba23f102567fc6d2f974c02936ce67b4e7e083fa1ac65ac433a817ec3d8066	10_20mer/Cu100LHe20022026/260220_019.sxm
+260220_020.sxm	Cu100LHe20022026		folded_or_crossed	tri_assistant_aveugle	several_objects; assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	392b0f0c981d10725898f8b4dfa48125282bb9a39505d8e3b611ed19d8ce1022	10_20mer/Cu100LHe20022026/260220_020.sxm
 260220_021.sxm	Cu100LHe20022026		vue_large	auto	cadre 40.00x40.00 nm > 20 nm	68a48d995087f6aa3841f2435d2024aae0587d9f55571497bc154137dff986e4	10_20mer/Cu100LHe20022026/260220_021.sxm
 260220_022.sxm	Cu100LHe20022026		vue_large	auto	cadre 40.00x40.00 nm > 20 nm	b1ad2d21dec9e0a3008899f8611bdc69fa9f292daee1b477d9a419955c0a5ef1	10_20mer/Cu100LHe20022026/260220_022.sxm
 260220_023.sxm	Cu100LHe20022026		vue_large	auto	cadre 40.00x40.00 nm > 20 nm	9e24d2204413e4933c4acd334bbbc5e5885d2bf66ace32d596349199c5517a52	10_20mer/Cu100LHe20022026/260220_023.sxm
@@ -976,7 +976,7 @@ file	session	set	motif	source	note	sha256	raw
 260220_028.sxm	Cu100LHe20022026	10_20mer_accepted		tri_assistant_aveugle	assistant: clean linear lobed chain	7b5524e7b9ba25220111609ca72ab0ba95e8d0ebc0e7f95335b6dfed326a37ab	10_20mer/Cu100LHe20022026/260220_028.sxm
 260220_029.sxm	Cu100LHe20022026	10_20mer_accepted		tri_assistant_aveugle	assistant: clean linear lobed chain	14a5ef864dac6316e81d000a71216a8039fe0eb4aaff74a8a4a3cd1481851e7a	10_20mer/Cu100LHe20022026/260220_029.sxm
 260220_031.sxm	Cu100LHe20022026	10_20mer_accepted		tri_assistant_aveugle	assistant: clean linear lobed chain	f7248d4a8ad67916d13971fdb923ae04a493955fa7ea4ed058730bcb16076c26	10_20mer/Cu100LHe20022026/260220_031.sxm
-260220_032.sxm	Cu100LHe20022026	10_20mer_candidates		auto		81dcf9cd21c75fba2543c12ae3caf4c377142b4de4a02c32a00ec9497c7df49f	10_20mer/Cu100LHe20022026/260220_032.sxm
+260220_032.sxm	Cu100LHe20022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	81dcf9cd21c75fba2543c12ae3caf4c377142b4de4a02c32a00ec9497c7df49f	10_20mer/Cu100LHe20022026/260220_032.sxm
 260220_033.sxm	Cu100LHe20022026		vue_large	auto	cadre 50.00x50.00 nm > 20 nm	b494abae748d5e4b533a695515233cbbd003946c9dc398ff20f2a4869e45d0dd	10_20mer/Cu100LHe20022026/260220_033.sxm
 260220_034.sxm	Cu100LHe20022026		vue_large	auto	cadre 50.00x50.00 nm > 20 nm	06f0b52137c74b1c6637961ff59a07b9dd5568c3dfb5000bc84756242c2d830a	10_20mer/Cu100LHe20022026/260220_034.sxm
 260220_035.sxm	Cu100LHe20022026		vue_large	auto	cadre 50.00x50.00 nm > 20 nm	7850aeee4ed98c865aecdf043c173018b0f4ac74e7c34e6a4beb4de5897b0982	10_20mer/Cu100LHe20022026/260220_035.sxm
@@ -989,45 +989,45 @@ file	session	set	motif	source	note	sha256	raw
 260220_042.sxm	Cu100LHe20022026		tip_artifact	tri_assistant_aveugle	assistant: lower end merges into artefact row, faint ghost, as 260220_039	36900eeba0a53694401bd4884da5d5ff346d6d08f4752ea0e24a5383d4431417	10_20mer/Cu100LHe20022026/260220_042.sxm
 260220_043.sxm	Cu100LHe20022026		tip_artifact	tri_assistant_aveugle	assistant: end merges into artefact row, as 260220_042	01898688a2e869615c59e9495f3b92f85147c286369b5549b187571db01f10d3	10_20mer/Cu100LHe20022026/260220_043.sxm
 260220_044.sxm	Cu100LHe20022026		tip_artifact	tri_assistant_aveugle	assistant: lower end merges into artefact row, faint ghost, as 260220_039	398ab913583232a04315eda9dee904d51167d6225cddd11b984c4d13092d950f	10_20mer/Cu100LHe20022026/260220_044.sxm
-260220_046.sxm	Cu100LHe20022026	10_20mer_candidates		auto		53cc26c989e6e03b977eefeb00b1b53612d92a3ce5903e09e8fcf00a43953ed8	10_20mer/Cu100LHe20022026/260220_046.sxm
-260220_047.sxm	Cu100LHe20022026	10_20mer_candidates		auto		bfd84380a0dea03fe1dc232905b1b4e08c04bdfc66792a670292496ecb5ffe3d	10_20mer/Cu100LHe20022026/260220_047.sxm
+260220_046.sxm	Cu100LHe20022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	53cc26c989e6e03b977eefeb00b1b53612d92a3ce5903e09e8fcf00a43953ed8	10_20mer/Cu100LHe20022026/260220_046.sxm
+260220_047.sxm	Cu100LHe20022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	bfd84380a0dea03fe1dc232905b1b4e08c04bdfc66792a670292496ecb5ffe3d	10_20mer/Cu100LHe20022026/260220_047.sxm
 260220_048.sxm	Cu100LHe20022026		vue_large	auto	cadre 50.00x50.00 nm > 20 nm	6daf167655fb1c10755b421463054e4857c21826aeb75575e6f5b2f180339606	10_20mer/Cu100LHe20022026/260220_048.sxm
 260220_049.sxm	Cu100LHe20022026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	1c0bfb00f6212003d80b72acee873b4d8705431188435398193859aad1a8b6f6	10_20mer/Cu100LHe20022026/260220_049.sxm
 260220_050.sxm	Cu100LHe20022026		vue_large	auto	cadre 60.00x60.00 nm > 20 nm	08dfc613e9dd4fb56b456ff0606808d994f8f0ee21d89fa995e549a672e0ef22	10_20mer/Cu100LHe20022026/260220_050.sxm
 260220_051.sxm	Cu100LHe20022026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	04385b91d7e1edcc667e6487bd5bf7bad41f97c5194f9ce33d261b78bee56625	10_20mer/Cu100LHe20022026/260220_051.sxm
 260220_052.sxm	Cu100LHe20022026		vue_large	auto	cadre 30.00x30.00 nm > 20 nm	adeba12bfed7501ad143dba02b44c82fc281e9d476e2cf0e30c661e7442ce7e3	10_20mer/Cu100LHe20022026/260220_052.sxm
-260220_053.sxm	Cu100LHe20022026	10_20mer_candidates		auto		35ebbc1027709c715d0fb453ff9b04d921179a136edcfbc1a804f6aa51aeaebb	10_20mer/Cu100LHe20022026/260220_053.sxm
+260220_053.sxm	Cu100LHe20022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	35ebbc1027709c715d0fb453ff9b04d921179a136edcfbc1a804f6aa51aeaebb	10_20mer/Cu100LHe20022026/260220_053.sxm
 260220_054.sxm	Cu100LHe20022026		vue_large	auto	cadre 30.00x30.00 nm > 20 nm	5f0124cbf82fb21a52c869276f017ece72366f06def40c425382af6e23c182f6	10_20mer/Cu100LHe20022026/260220_054.sxm
 260220_055.sxm	Cu100LHe20022026		folded_or_crossed	tri_assistant_aveugle	assistant: branched end, artefact band, as 260220_056	ff5c072fb81455b081744d1a3b02e134e3d6548b8b0aba4dc5f3f598ce55df80	10_20mer/Cu100LHe20022026/260220_055.sxm
 260220_056.sxm	Cu100LHe20022026		folded_or_crossed	tri_assistant_aveugle	assistant: branched end, artefact band	2fbf66e8b656a3100d444d1bb61fea31a8bc34b82b27df426f123b4f7e6537fb	10_20mer/Cu100LHe20022026/260220_056.sxm
 260220_057.sxm	Cu100LHe20022026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	58da9f2f33e14571f312eef95e5c69af25d5281639393d9aa759913aff3e7c17	10_20mer/Cu100LHe20022026/260220_057.sxm
-260220_058.sxm	Cu100LHe20022026	10_20mer_candidates		auto		224f2a328400d47048ca078f050a30f79988fceef9a96fbe5fc7b4a84b0edaed	10_20mer/Cu100LHe20022026/260220_058.sxm
-260220_059.sxm	Cu100LHe20022026	10_20mer_candidates		auto		64cd3d304912b6fd1a0ec57148e36461b840af79f54dbe5bb502690b035cc221	10_20mer/Cu100LHe20022026/260220_059.sxm
-260220_060.sxm	Cu100LHe20022026	10_20mer_candidates		auto		e3b6c3bcff1b6c297ab847c6317a3e2ac70c1e48989aab051be14aca65344f3e	10_20mer/Cu100LHe20022026/260220_060.sxm
+260220_058.sxm	Cu100LHe20022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	224f2a328400d47048ca078f050a30f79988fceef9a96fbe5fc7b4a84b0edaed	10_20mer/Cu100LHe20022026/260220_058.sxm
+260220_059.sxm	Cu100LHe20022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	64cd3d304912b6fd1a0ec57148e36461b840af79f54dbe5bb502690b035cc221	10_20mer/Cu100LHe20022026/260220_059.sxm
+260220_060.sxm	Cu100LHe20022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	e3b6c3bcff1b6c297ab847c6317a3e2ac70c1e48989aab051be14aca65344f3e	10_20mer/Cu100LHe20022026/260220_060.sxm
 260220_061.sxm	Cu100LHe20022026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	0bc6c6de58196d9b9e431cb20ae074a5e047b89cdc17cc0c4acd9387948f7b8c	10_20mer/Cu100LHe20022026/260220_061.sxm
-260220_062.sxm	Cu100LHe20022026	10_20mer_candidates		auto		839490a3e454e76953031a1ab094d08977a8f433bbae8543b191e6e361d26f9c	10_20mer/Cu100LHe20022026/260220_062.sxm
+260220_062.sxm	Cu100LHe20022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	839490a3e454e76953031a1ab094d08977a8f433bbae8543b191e6e361d26f9c	10_20mer/Cu100LHe20022026/260220_062.sxm
 260220_063.sxm	Cu100LHe20022026		vue_large	auto	cadre 30.00x30.00 nm > 20 nm	ae1c2bc1087c831ffeecde390e8360fffaae3b3de3837633ccf0f795dd41a150	10_20mer/Cu100LHe20022026/260220_063.sxm
-260220_064.sxm	Cu100LHe20022026	10_20mer_candidates		auto		1bd996b721caeaf34cb1bd0137672186ad21faa71d609cd5e2d2d452f6587319	10_20mer/Cu100LHe20022026/260220_064.sxm
-260220_065.sxm	Cu100LHe20022026	10_20mer_candidates		auto		73fe13cc120271b7570427928ef9554ceefae469de78666f41bc88d1c66f6559	10_20mer/Cu100LHe20022026/260220_065.sxm
-260220_066.sxm	Cu100LHe20022026	10_20mer_candidates		auto	roi_touches_border	36f93598194a3ccc704bdf338f40629739e991d3db4e8b021d6dfbe17abe5550	10_20mer/Cu100LHe20022026/260220_066.sxm
-260220_067.sxm	Cu100LHe20022026	10_20mer_candidates		auto		79755a8a43a1ae84dae5561c065cab7b86fd480002428dfad3cabac7a0625bc5	10_20mer/Cu100LHe20022026/260220_067.sxm
+260220_064.sxm	Cu100LHe20022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	1bd996b721caeaf34cb1bd0137672186ad21faa71d609cd5e2d2d452f6587319	10_20mer/Cu100LHe20022026/260220_064.sxm
+260220_065.sxm	Cu100LHe20022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	73fe13cc120271b7570427928ef9554ceefae469de78666f41bc88d1c66f6559	10_20mer/Cu100LHe20022026/260220_065.sxm
+260220_066.sxm	Cu100LHe20022026		folded_or_crossed	tri_assistant_aveugle	roi_touches_border; assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	36f93598194a3ccc704bdf338f40629739e991d3db4e8b021d6dfbe17abe5550	10_20mer/Cu100LHe20022026/260220_066.sxm
+260220_067.sxm	Cu100LHe20022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	79755a8a43a1ae84dae5561c065cab7b86fd480002428dfad3cabac7a0625bc5	10_20mer/Cu100LHe20022026/260220_067.sxm
 260220_068.sxm	Cu100LHe20022026		chaine_coupee	auto	la zone de la molécule traverse le cadre	12071eb305f7edf940e826980a79b0c718ae1fa8154596b8e2a8ee330e3d6622	10_20mer/Cu100LHe20022026/260220_068.sxm
 260220_069.sxm	Cu100LHe20022026	10_20mer_accepted		tri_assistant_aveugle	assistant: linear lobed chain, artefact bands, partial frame	24b8275991336a51e7b5c9e4fa4dcfa2ab94db15a9dbddec60dbfb7e712fd198	10_20mer/Cu100LHe20022026/260220_069.sxm
 260220_070.sxm	Cu100LHe20022026	10_20mer_accepted		tri_assistant_aveugle	assistant: lobed chain, artefact band, partial frame	1f9f48ffbf60e91208cf0bc9179e3d1cc6b4e68ba55856f7c8d45c49d8de8ea6	10_20mer/Cu100LHe20022026/260220_070.sxm
 260220_071.sxm	Cu100LHe20022026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	b536425de4c56000d08fc37fc8025db59422c7ae6e2180ab6e1760b01463d650	10_20mer/Cu100LHe20022026/260220_071.sxm
-260220_072.sxm	Cu100LHe20022026	10_20mer_candidates		auto	partial_scan, roi_touches_border, several_objects	e80a580103c966e1df22f254341c91d13f7195641c10bf9459b5c1eb0ad696e6	10_20mer/Cu100LHe20022026/260220_072.sxm
+260220_072.sxm	Cu100LHe20022026		cut_chain	tri_assistant_aveugle	partial_scan, roi_touches_border, several_objects; assistant 2026-12-16: cut_chain	e80a580103c966e1df22f254341c91d13f7195641c10bf9459b5c1eb0ad696e6	10_20mer/Cu100LHe20022026/260220_072.sxm
 260220_073.sxm	Cu100LHe20022026		folded_or_crossed	tri_assistant_aveugle	roi_touches_border; assistant: bulky head at frame edge	d7c01b0f340624127e7d627b899c6455f64af9e3c427bc58f66d9d4e90e2668e	10_20mer/Cu100LHe20022026/260220_073.sxm
 260220_074.sxm	Cu100LHe20022026		folded_or_crossed	tri_assistant_aveugle	assistant: bulky top, artefact band	f7a8c077d176bee9e1c8b957fcbd6ad45f3317850a0b2ad592b506a56b48edd8	10_20mer/Cu100LHe20022026/260220_074.sxm
 260220_075.sxm	Cu100LHe20022026		folded_or_crossed	tri_assistant_aveugle	assistant: bulky top at artefact band, as 260221_031	6c060024088462df7ed9cbc7dd51be97f9de4f33ef8aa945102a961be7319a63	10_20mer/Cu100LHe20022026/260220_075.sxm
 260220_076.sxm	Cu100LHe20022026		folded_or_crossed	tri_assistant_aveugle	assistant: bulky top at artefact band, as 260220_075	98187b5b090e16f63d0f3bab55bc3b012438a43bf0726ac614e650d1fef2a1a0	10_20mer/Cu100LHe20022026/260220_076.sxm
 260220_077.sxm	Cu100LHe20022026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	a806e1f4482b261911213f149babc40ef0f0f697169f6f766f5d96f843a21275	10_20mer/Cu100LHe20022026/260220_077.sxm
-260220_078.sxm	Cu100LHe20022026	10_20mer_candidates		auto	roi_touches_border, several_objects	06423055b5ffedb65666a08f9b91d3516560e79c474755f4442760e2d8484eea	10_20mer/Cu100LHe20022026/260220_078.sxm
+260220_078.sxm	Cu100LHe20022026		tip_artifact	tri_assistant_aveugle	roi_touches_border, several_objects; assistant 2026-12-16: no_molecule_or_tip_artifact	06423055b5ffedb65666a08f9b91d3516560e79c474755f4442760e2d8484eea	10_20mer/Cu100LHe20022026/260220_078.sxm
 260220_079.sxm	Cu100LHe20022026		folded_or_crossed	tri_assistant_aveugle	assistant: bulky head	db1339c660a534b6ab97072462879ffd8377699a4941d014dde810a3efa09213	10_20mer/Cu100LHe20022026/260220_079.sxm
 260220_080.sxm	Cu100LHe20022026		folded_or_crossed	tri_assistant_aveugle	assistant: bulky head, as 260220_079	0bb3966a4827bd1e1f4a51620c388aa360414034e03857ec969ff63990c23589	10_20mer/Cu100LHe20022026/260220_080.sxm
 260220_081.sxm	Cu100LHe20022026	10_20mer_accepted		tri_assistant_aveugle	partial_scan, roi_touches_unscanned; assistant: chain with bright ends, artefact band, small separate neighbours	d5874022abe36ed18e11e95e9034435d2ed0636617486707f87040861be67f16	10_20mer/Cu100LHe20022026/260220_081.sxm
 260220_082.sxm	Cu100LHe20022026	10_20mer_accepted		tri_assistant_aveugle	assistant: short lobed chain, partial frame	d34e4f728e62fdd376eb72069e8a02d30ff78a5e02b32b53fc77dff78d5bbd92	10_20mer/Cu100LHe20022026/260220_082.sxm
 260220_084.sxm	Cu100LHe20022026		vue_large	auto	cadre 30.00x30.00 nm > 20 nm	cc96565941ef4fc6df3273cf5f956f0e7ae4d7f6a53271c698df3649cfb1fed4	10_20mer/Cu100LHe20022026/260220_084.sxm
-260220_085.sxm	Cu100LHe20022026	10_20mer_candidates		auto	partial_scan, roi_touches_border, several_objects	370caf94f5b74116ed1ae53a1b4447dd769fe97096224c56ffe0acabe9da2f31	10_20mer/Cu100LHe20022026/260220_085.sxm
+260220_085.sxm	Cu100LHe20022026		cut_chain	tri_assistant_aveugle	partial_scan, roi_touches_border, several_objects; assistant 2026-12-16: cut_chain	370caf94f5b74116ed1ae53a1b4447dd769fe97096224c56ffe0acabe9da2f31	10_20mer/Cu100LHe20022026/260220_085.sxm
 260220_086.sxm	Cu100LHe20022026	10_20mer_accepted		tri_assistant_aveugle	assistant: chain with bright ends, artefact band	25f3e9a99bdb78a775f2b3ba0c458e68c553d24c4331d516599286def9979b60	10_20mer/Cu100LHe20022026/260220_086.sxm
 260220_087.sxm	Cu100LHe20022026	10_20mer_accepted		tri_assistant_aveugle	assistant: linear lobed chain, artefact band	e40919a774501642f62b9123e920908c9e2beaea81e24b54c7f94a047fba3dda	10_20mer/Cu100LHe20022026/260220_087.sxm
 260220_088.sxm	Cu100LHe20022026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	8f8b9d0402fb13861e3ff09c64fec322b8c64d72de004b673206fed6c80a8328	10_20mer/Cu100LHe20022026/260220_088.sxm
@@ -1035,11 +1035,11 @@ file	session	set	motif	source	note	sha256	raw
 260220_090.sxm	Cu100LHe20022026		folded_or_crossed	tri_assistant_aveugle	partial_scan; assistant: forked end, as 260220_089	d4e40b46ca2a1f3d097388db9f6303b301404749d98da04f98144c42a002a167	10_20mer/Cu100LHe20022026/260220_090.sxm
 260220_091.sxm	Cu100LHe20022026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	f18f85407bdcd2d9c772ede2596c0639a05b961c0d1e3dbc67a270de847b87cd	10_20mer/Cu100LHe20022026/260220_091.sxm
 260220_092.sxm	Cu100LHe20022026		vue_large	auto	cadre 30.00x30.00 nm > 20 nm	60f42c39f498500754b20f0cbda0c195c94902fb773d04a1209472abd749f397	10_20mer/Cu100LHe20022026/260220_092.sxm
-260220_093.sxm	Cu100LHe20022026	10_20mer_candidates		auto		990b9c228a097ff99b2453cd272078c2714c7ee55a2dda9e0146ef43663afc2d	10_20mer/Cu100LHe20022026/260220_093.sxm
-260220_094.sxm	Cu100LHe20022026	10_20mer_candidates		auto	roi_touches_border, several_objects	b5f33ae6f1ffc7f35af73eca753587a0a3c5960015dc37194927252f8582dbcc	10_20mer/Cu100LHe20022026/260220_094.sxm
-260220_095.sxm	Cu100LHe20022026	10_20mer_candidates		auto		473d355589934b0ae835ed8b701130613d75304fc72fa32e1d2688daeca24cb9	10_20mer/Cu100LHe20022026/260220_095.sxm
+260220_093.sxm	Cu100LHe20022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	990b9c228a097ff99b2453cd272078c2714c7ee55a2dda9e0146ef43663afc2d	10_20mer/Cu100LHe20022026/260220_093.sxm
+260220_094.sxm	Cu100LHe20022026		several_objects	tri_assistant_aveugle	roi_touches_border, several_objects; assistant 2026-12-16: several_objects	b5f33ae6f1ffc7f35af73eca753587a0a3c5960015dc37194927252f8582dbcc	10_20mer/Cu100LHe20022026/260220_094.sxm
+260220_095.sxm	Cu100LHe20022026		cut_chain	tri_assistant_aveugle	assistant 2026-12-16: cut_chain	473d355589934b0ae835ed8b701130613d75304fc72fa32e1d2688daeca24cb9	10_20mer/Cu100LHe20022026/260220_095.sxm
 260221_001.sxm	Cu100LHe21022026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	b374d96403ea3fcd54da3ccb1fc5f2886d735af3d48fc4658b80341eed6a874b	10_20mer/Cu100LHe21022026/260221_001.sxm
-260221_002.sxm	Cu100LHe21022026	10_20mer_candidates		auto	roi_touches_border, several_objects	20825d634fe509ed535f8f8ab6cecd6be314adf33c3652386c6990efcd5b43c5	10_20mer/Cu100LHe21022026/260221_002.sxm
+260221_002.sxm	Cu100LHe21022026		tip_artifact	tri_assistant_aveugle	roi_touches_border, several_objects; assistant 2026-12-16: no_molecule_or_tip_artifact	20825d634fe509ed535f8f8ab6cecd6be314adf33c3652386c6990efcd5b43c5	10_20mer/Cu100LHe21022026/260221_002.sxm
 260221_003.sxm	Cu100LHe21022026		uncertain	tri_assistant_aveugle	assistant: wide double row at lower part	c2846c8a35bf2085190ae498c48d2126c742bbeaf58071dd3c095ca16ba1384e	10_20mer/Cu100LHe21022026/260221_003.sxm
 260221_004.sxm	Cu100LHe21022026		folded_or_crossed	tri_assistant_aveugle	assistant: bulky side lobes, as 260221_005	be994ab738233d0b460361ecc7daca4fcc30b24bb938e37075ae0ba2813a5292	10_20mer/Cu100LHe21022026/260221_004.sxm
 260221_005.sxm	Cu100LHe21022026		folded_or_crossed	tri_assistant_aveugle	assistant: bulky side lobes	9db7e775e77c1db8ab6ebf7a23b331e7f7bdb5764fc1bf22d0f397bd22ef7c3f	10_20mer/Cu100LHe21022026/260221_005.sxm
@@ -1048,7 +1048,7 @@ file	session	set	motif	source	note	sha256	raw
 260221_008.sxm	Cu100LHe21022026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	1a7e3afeeb5fda0b483e4c3a7fd9d80faeac32a44c10a40d1ef0130f845f37c6	10_20mer/Cu100LHe21022026/260221_008.sxm
 260221_009.sxm	Cu100LHe21022026		folded_or_crossed	tri_assistant_aveugle	assistant: T-shaped bulky head	dbd25ecb70881cc0e3391f11abbac569138c51e8dd2904a2ef0043837c5fb956	10_20mer/Cu100LHe21022026/260221_009.sxm
 260221_010.sxm	Cu100LHe21022026		folded_or_crossed	tri_assistant_aveugle	assistant: branched head	93fb2868b402019683684d44831610ae5558a3eeb56d03548f056aff034fe46b	10_20mer/Cu100LHe21022026/260221_010.sxm
-260221_011.sxm	Cu100LHe21022026	10_20mer_candidates		auto	roi_touches_border, several_objects	fbd1d00ecc4d3507ecb1c09ee81ddca982e97dabb7478ae713e893a3b3901289	10_20mer/Cu100LHe21022026/260221_011.sxm
+260221_011.sxm	Cu100LHe21022026		tip_artifact	tri_assistant_aveugle	roi_touches_border, several_objects; assistant 2026-12-16: no_molecule_or_tip_artifact	fbd1d00ecc4d3507ecb1c09ee81ddca982e97dabb7478ae713e893a3b3901289	10_20mer/Cu100LHe21022026/260221_011.sxm
 260221_012.sxm	Cu100LHe21022026		folded_or_crossed	tri_assistant_aveugle	assistant: branched head	e13656fa6f4cecda2059dfb0b489f72cb806f760a370bd2c3e3cf5ac1f7c97d4	10_20mer/Cu100LHe21022026/260221_012.sxm
 260221_013.sxm	Cu100LHe21022026		folded_or_crossed	tri_assistant_aveugle	assistant: branched head	aa6149fe9ecea8e214ff6a2899756bf5a188d74f1caa8b4abbe9ce020798b6c1	10_20mer/Cu100LHe21022026/260221_013.sxm
 260221_014.sxm	Cu100LHe21022026		folded_or_crossed	tri_assistant_aveugle	assistant: branched top	c0a23f902af5bd61557b1148accdc5a9c8e2946ffde1412e3906321614ab93e4	10_20mer/Cu100LHe21022026/260221_014.sxm
@@ -1062,14 +1062,14 @@ file	session	set	motif	source	note	sha256	raw
 260221_023.sxm	Cu100LHe21022026	10_20mer_accepted		tri_assistant_aveugle	assistant: linear chain, small separate neighbour	ffcf7d850dd072a6e5814a75e17268ace442272043c2011cc199ff035f271b53	10_20mer/Cu100LHe21022026/260221_023.sxm
 260221_024.sxm	Cu100LHe21022026		tip_artifact	tri_assistant_aveugle	assistant: wide blurred lobes, streaks	3b16a6882cddf1dddba810061d46ab5eef39d11dddc24a7453bd259841588b71	10_20mer/Cu100LHe21022026/260221_024.sxm
 260221_025.sxm	Cu100LHe21022026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	954244f0c9e8aee95d89fd08ba99c5d13b4368a697bae974f304f15de89ad836	10_20mer/Cu100LHe21022026/260221_025.sxm
-260221_026.sxm	Cu100LHe21022026	10_20mer_candidates		auto	several_objects	b0dd86baf02bb7c381a73d73728efc0944a1294dcdfd0d9efed234ad42504777	10_20mer/Cu100LHe21022026/260221_026.sxm
-260221_027.sxm	Cu100LHe21022026	10_20mer_candidates		auto	several_objects	e406e7a1cd7d964494910c2ce0284724483a12f4a77f12c1591a14db49e474e6	10_20mer/Cu100LHe21022026/260221_027.sxm
-260221_028.sxm	Cu100LHe21022026	10_20mer_candidates		auto	several_objects	a8780352e30382ca6be06c77979eed3b59491fb8a0e15fa796862976b5ba51be	10_20mer/Cu100LHe21022026/260221_028.sxm
+260221_026.sxm	Cu100LHe21022026		several_objects	tri_assistant_aveugle	several_objects; assistant 2026-12-16: several_objects	b0dd86baf02bb7c381a73d73728efc0944a1294dcdfd0d9efed234ad42504777	10_20mer/Cu100LHe21022026/260221_026.sxm
+260221_027.sxm	Cu100LHe21022026		several_objects	tri_assistant_aveugle	several_objects; assistant 2026-12-16: several_objects	e406e7a1cd7d964494910c2ce0284724483a12f4a77f12c1591a14db49e474e6	10_20mer/Cu100LHe21022026/260221_027.sxm
+260221_028.sxm	Cu100LHe21022026		several_objects	tri_assistant_aveugle	several_objects; assistant 2026-12-16: several_objects	a8780352e30382ca6be06c77979eed3b59491fb8a0e15fa796862976b5ba51be	10_20mer/Cu100LHe21022026/260221_028.sxm
 260221_029.sxm	Cu100LHe21022026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	6d8b98c77af56ed5b92f0644181697b33f380c6a935be3598506cc2787415992	10_20mer/Cu100LHe21022026/260221_029.sxm
 260221_030.sxm	Cu100LHe21022026	10_20mer_accepted		tri_assistant_aveugle	partial_scan; assistant: wavy chain, bright end, partial frame	e6331df28d783add4f044a20b0ccb50498c30d8c86469f37c71905203ade0893	10_20mer/Cu100LHe21022026/260221_030.sxm
 260221_031.sxm	Cu100LHe21022026		folded_or_crossed	tri_assistant_aveugle	assistant: bulky top, artefact band	d11d14bdc3d68f7792ced4eee0c2b4bda5cbcc73a2e55a2d245632483514a31b	10_20mer/Cu100LHe21022026/260221_031.sxm
 260221_032.sxm	Cu100LHe21022026		vue_large	auto	cadre 50.00x50.00 nm > 20 nm	89c6ab56c8f833c2216feaac8b945d1d424ae180b829641390b03bfdfa354a68	10_20mer/Cu100LHe21022026/260221_032.sxm
-260221_033.sxm	Cu100LHe21022026	10_20mer_candidates		auto	roi_touches_border, several_objects	385a46356001b78e3c5c89d386a78dd5f3d702a370c3d8e49b86991a0981a381	10_20mer/Cu100LHe21022026/260221_033.sxm
+260221_033.sxm	Cu100LHe21022026		several_objects	tri_assistant_aveugle	roi_touches_border, several_objects; assistant 2026-12-16: several_objects	385a46356001b78e3c5c89d386a78dd5f3d702a370c3d8e49b86991a0981a381	10_20mer/Cu100LHe21022026/260221_033.sxm
 260221_034.sxm	Cu100LHe21022026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	93161040af411d42f3fea59c2ef1ca29c27f47b9c3356013338c2cc730722ae7	10_20mer/Cu100LHe21022026/260221_034.sxm
 260221_035.sxm	Cu100LHe21022026		folded_or_crossed	tri_assistant_aveugle	assistant: irregular, side protrusions	ffe1e70c97d2782bc9156f43f1f229c3dc479aed0e26a434bdeade18f4f9097e	10_20mer/Cu100LHe21022026/260221_035.sxm
 260221_036.sxm	Cu100LHe21022026		vue_large	auto	cadre 90.00x90.00 nm > 20 nm	f12a2efab2bcc0fa51b7209eaea7e58d069f9e4fc4f28479b127be0bb2285bf0	10_20mer/Cu100LHe21022026/260221_036.sxm
@@ -1090,53 +1090,53 @@ file	session	set	motif	source	note	sha256	raw
 260221_053.sxm	Cu100LHe21022026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	dc3a95649cc4965032b13d1ee0f280697d8e5a48487dac1b3537d389c1356372	10_20mer/Cu100LHe21022026/260221_053.sxm
 260221_054.sxm	Cu100LHe21022026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	fee2bb86d9ac008c9b2a1a98761faf5ad2bd5acb737a1e0997309c00437face4	10_20mer/Cu100LHe21022026/260221_054.sxm
 260221_055.sxm	Cu100LHe21022026		chaine_coupee	auto	la zone de la molécule traverse le cadre	39ef043afafe23fdba5198a1307c4b51fb44e5305058376df7033ba5af8d9b81	10_20mer/Cu100LHe21022026/260221_055.sxm
-260221_057.sxm	Cu100LHe21022026	10_20mer_candidates		auto		63dff0d5bc1242c85a30adec0be227af7da571d7ae344159b6c4824796664498	10_20mer/Cu100LHe21022026/260221_057.sxm
+260221_057.sxm	Cu100LHe21022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	63dff0d5bc1242c85a30adec0be227af7da571d7ae344159b6c4824796664498	10_20mer/Cu100LHe21022026/260221_057.sxm
 260221_058.sxm	Cu100LHe21022026	10_20mer_accepted		tri_assistant_aveugle	partial_scan; assistant: long linear chain, bright end, partial frame	1ca2796a9a8b3c8a066934c916267bda64324c941972c7b71233d57baa131e01	10_20mer/Cu100LHe21022026/260221_058.sxm
 260221_059.sxm	Cu100LHe21022026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	8272028f0eaae92e799ee4906959f6f423ebccbe6d783ccec4d303734284884e	10_20mer/Cu100LHe21022026/260221_059.sxm
 260221_060.sxm	Cu100LHe21022026		vue_large	auto	cadre 30.00x30.00 nm > 20 nm	4bac7fb51ede985ad715ec9a3e9ef1d239e6e58c6d0812f533ad6dddf600afdb	10_20mer/Cu100LHe21022026/260221_060.sxm
 260221_061.sxm	Cu100LHe21022026		uncertain	tri_assistant_aveugle	assistant: irregular chain, artefact band	3a554e2e4e9cda9bffb867e43f658a692d5798d2a5b027d55fa81b19c33ad6e7	10_20mer/Cu100LHe21022026/260221_061.sxm
 260221_062.sxm	Cu100LHe21022026		uncertain	tri_assistant_aveugle	assistant: irregular, artefact band	6d283b8aee6d23af5b561b71d4c2abba3c9ed24e904d1fa12048e21459aa6a05	10_20mer/Cu100LHe21022026/260221_062.sxm
 260221_063.sxm	Cu100LHe21022026	10_20mer_accepted		tri_assistant_aveugle	assistant: linear chain, small side bump (as 260219_052)	b9ac3df3f7e924780dc2ec98abe66b945782d8b5b25cab99408c77a79e0da284	10_20mer/Cu100LHe21022026/260221_063.sxm
-260221_064.sxm	Cu100LHe21022026	10_20mer_candidates		auto		dd29e11ba44eeba341d514a33295ee373f4f8f260b72cd350b59349d0f833445	10_20mer/Cu100LHe21022026/260221_064.sxm
+260221_064.sxm	Cu100LHe21022026		tip_artifact	tri_assistant_aveugle	assistant 2026-12-16: no_molecule_or_tip_artifact	dd29e11ba44eeba341d514a33295ee373f4f8f260b72cd350b59349d0f833445	10_20mer/Cu100LHe21022026/260221_064.sxm
 260221_065.sxm	Cu100LHe21022026	10_20mer_accepted		tri_assistant_aveugle	assistant: C-shaped chain, bright end (as 260221_066)	51b22ee634bf9628cd3edf4c81afdf4926249b2836ff3332825425cda1a6c5cb	10_20mer/Cu100LHe21022026/260221_065.sxm
 260221_066.sxm	Cu100LHe21022026	10_20mer_accepted		tri_assistant_aveugle	assistant: C-shaped chain, bright end	f493db9ca1cf0f9d7da070182b0099ff751d22ec2016794256174b79dc9a123b	10_20mer/Cu100LHe21022026/260221_066.sxm
 260221_067.sxm	Cu100LHe21022026	10_20mer_accepted		tri_assistant_aveugle	assistant: C-shaped chain, bright end (as 260221_066)	540f57f8c76f946f36941102cffb8b43c8615cb515b4e2eb614705c1c8a1cfaa	10_20mer/Cu100LHe21022026/260221_067.sxm
 260221_068.sxm	Cu100LHe21022026	10_20mer_accepted		tri_assistant_aveugle	assistant: C-shaped chain, bright end (as 260221_066)	6bf077395a69e763f78bd93b8869d66dd7e223e13b78fe59f255d818a2f24a6b	10_20mer/Cu100LHe21022026/260221_068.sxm
-260221_069.sxm	Cu100LHe21022026	10_20mer_candidates		auto		f2eb3f484b9e89ff4931285afe7f62b479085a26f1e273898af6da0dab25e0d6	10_20mer/Cu100LHe21022026/260221_069.sxm
-260221_070.sxm	Cu100LHe21022026	10_20mer_candidates		auto		57d4831bbca0ea3712f24e8385e9bffc9eddf2acd91dafb8769daa5830c2e165	10_20mer/Cu100LHe21022026/260221_070.sxm
+260221_069.sxm	Cu100LHe21022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	f2eb3f484b9e89ff4931285afe7f62b479085a26f1e273898af6da0dab25e0d6	10_20mer/Cu100LHe21022026/260221_069.sxm
+260221_070.sxm	Cu100LHe21022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	57d4831bbca0ea3712f24e8385e9bffc9eddf2acd91dafb8769daa5830c2e165	10_20mer/Cu100LHe21022026/260221_070.sxm
 260221_071.sxm	Cu100LHe21022026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	5c1aba76be3f27ddd85126fed2364e0cfb92d9cc50e08200713ed3d0aea9b198	10_20mer/Cu100LHe21022026/260221_071.sxm
-260221_072.sxm	Cu100LHe21022026	10_20mer_candidates		auto		de9b2e6b20c3ac0ce805dccb0eee61b7642cd3b329c2634ceb052170c8179cb7	10_20mer/Cu100LHe21022026/260221_072.sxm
+260221_072.sxm	Cu100LHe21022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	de9b2e6b20c3ac0ce805dccb0eee61b7642cd3b329c2634ceb052170c8179cb7	10_20mer/Cu100LHe21022026/260221_072.sxm
 260222_001.sxm	Cu100LHe22022026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	3b7e6853400dfee3384020d33850fd6d5edbba535208cf533e4756a12c8c77d5	10_20mer/Cu100LHe22022026/260222_001.sxm
-260222_002.sxm	Cu100LHe22022026	10_20mer_candidates		auto	partial_scan, roi_touches_border	deaf6c3e61fc6240801b6b193109f08ae2ffe85395bb934db49c0463b1a49812	10_20mer/Cu100LHe22022026/260222_002.sxm
+260222_002.sxm	Cu100LHe22022026		several_objects	tri_assistant_aveugle	partial_scan, roi_touches_border; assistant 2026-12-16: several_objects	deaf6c3e61fc6240801b6b193109f08ae2ffe85395bb934db49c0463b1a49812	10_20mer/Cu100LHe22022026/260222_002.sxm
 260222_003.sxm	Cu100LHe22022026		chaine_coupee	auto	la zone de la molécule traverse le cadre	cdedf6f16e6a4c286659578c570a4b864b7a99b28e684b5fd646429cac4be12f	10_20mer/Cu100LHe22022026/260222_003.sxm
-260222_004.sxm	Cu100LHe22022026	10_20mer_candidates		auto	partial_scan, roi_touches_unscanned, roi_touches_border, several_objects	847d0f0b1e7ab90b16b51861f2c2b617cd89ed65584b2ea5dcc4fe7441d0083f	10_20mer/Cu100LHe22022026/260222_004.sxm
-260222_005.sxm	Cu100LHe22022026	10_20mer_candidates		auto		1044890360cbccd2717d699e65d652c4422dd7275df8fe830a450489da784dcb	10_20mer/Cu100LHe22022026/260222_005.sxm
-260222_006.sxm	Cu100LHe22022026	10_20mer_candidates		auto	partial_scan	613f75790eedfc0f3308bc050e619d6b0df13110c01f0ff3871cc39f983633db	10_20mer/Cu100LHe22022026/260222_006.sxm
-260222_007.sxm	Cu100LHe22022026	10_20mer_candidates		auto	several_objects	e628a94d353eaf1b29c3415a99ffbf3150dee485483b3998ff7075295558912c	10_20mer/Cu100LHe22022026/260222_007.sxm
-260222_008.sxm	Cu100LHe22022026	10_20mer_candidates		auto	partial_scan	0ca1880ed1a6104d99f5e2f2393582b2dec14890fe50e6489d21de25ca80461d	10_20mer/Cu100LHe22022026/260222_008.sxm
+260222_004.sxm	Cu100LHe22022026		several_objects	tri_assistant_aveugle	partial_scan, roi_touches_unscanned, roi_touches_border, several_objects; assistant 2026-12-16: several_objects	847d0f0b1e7ab90b16b51861f2c2b617cd89ed65584b2ea5dcc4fe7441d0083f	10_20mer/Cu100LHe22022026/260222_004.sxm
+260222_005.sxm	Cu100LHe22022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	1044890360cbccd2717d699e65d652c4422dd7275df8fe830a450489da784dcb	10_20mer/Cu100LHe22022026/260222_005.sxm
+260222_006.sxm	Cu100LHe22022026		folded_or_crossed	tri_assistant_aveugle	partial_scan; assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	613f75790eedfc0f3308bc050e619d6b0df13110c01f0ff3871cc39f983633db	10_20mer/Cu100LHe22022026/260222_006.sxm
+260222_007.sxm	Cu100LHe22022026		folded_or_crossed	tri_assistant_aveugle	several_objects; assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	e628a94d353eaf1b29c3415a99ffbf3150dee485483b3998ff7075295558912c	10_20mer/Cu100LHe22022026/260222_007.sxm
+260222_008.sxm	Cu100LHe22022026		folded_or_crossed	tri_assistant_aveugle	partial_scan; assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	0ca1880ed1a6104d99f5e2f2393582b2dec14890fe50e6489d21de25ca80461d	10_20mer/Cu100LHe22022026/260222_008.sxm
 260222_009.sxm	Cu100LHe22022026		chaine_coupee	auto	la zone de la molécule traverse le cadre	b57b9f90fa59ff6b04dbe591aab6ddd1566b29db322e0ff311187b2ef982e6d8	10_20mer/Cu100LHe22022026/260222_009.sxm
-260222_011.sxm	Cu100LHe22022026	10_20mer_candidates		auto	several_objects	4a798853be999cc45b1438cbcb8e38248e597631c0a2e50a4083575d3f98c211	10_20mer/Cu100LHe22022026/260222_011.sxm
+260222_011.sxm	Cu100LHe22022026		folded_or_crossed	tri_assistant_aveugle	several_objects; assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	4a798853be999cc45b1438cbcb8e38248e597631c0a2e50a4083575d3f98c211	10_20mer/Cu100LHe22022026/260222_011.sxm
 260222_012.sxm	Cu100LHe22022026		chaine_coupee	auto	la zone de la molécule traverse le cadre	16d26fa0c633cb911d15866599fca22256e2daf5b925570258588ed14659dd2c	10_20mer/Cu100LHe22022026/260222_012.sxm
 260222_013.sxm	Cu100LHe22022026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	55829ecfd70ac7b906fcad5b131a7a4c51fd864b5627db58bbd93a60c1a53f6c	10_20mer/Cu100LHe22022026/260222_013.sxm
 260222_014.sxm	Cu100LHe22022026		folded_or_crossed	tri_assistant_aveugle	partial_scan; assistant: sharp fold, as 260222_020	190081a752a809b5eae8eb0540674242aaf321ea3217c4cc9c0089563bcab659	10_20mer/Cu100LHe22022026/260222_014.sxm
 260222_015.sxm	Cu100LHe22022026		folded_or_crossed	tri_assistant_aveugle	assistant: sharp fold, as 260222_020	d9ef7120c6d4885c86989a30676e55eb921a6ef10e46e63caf8a8a679bf969ab	10_20mer/Cu100LHe22022026/260222_015.sxm
 260222_016.sxm	Cu100LHe22022026		folded_or_crossed	tri_assistant_aveugle	assistant: sharp fold, as 260222_020	99d17b04c0d61c79187309c9129a2b6b7186205f3bafe3b6a165d49e3ea23e64	10_20mer/Cu100LHe22022026/260222_016.sxm
 260222_018.sxm	Cu100LHe22022026		folded_or_crossed	tri_assistant_aveugle	assistant: sharp fold, as 260222_020	2a85d1ce8841ad3255a7c728538cc04dc0231af93282d050dfcb239bb41a44d7	10_20mer/Cu100LHe22022026/260222_018.sxm
-260222_019.sxm	Cu100LHe22022026	10_20mer_candidates		auto	roi_touches_border, several_objects	7d3d870d2fbbf10c387111f9f8dd88eff0dbae731a9783cf35c1c338c42994b5	10_20mer/Cu100LHe22022026/260222_019.sxm
+260222_019.sxm	Cu100LHe22022026		tip_artifact	tri_assistant_aveugle	roi_touches_border, several_objects; assistant 2026-12-16: no_molecule_or_tip_artifact	7d3d870d2fbbf10c387111f9f8dd88eff0dbae731a9783cf35c1c338c42994b5	10_20mer/Cu100LHe22022026/260222_019.sxm
 260222_020.sxm	Cu100LHe22022026		folded_or_crossed	tri_assistant_aveugle	partial_scan; assistant: sharp fold, detached lower part	dc3bf7ff964592e70be3a9fc84f443bd30593aa40d3604f07e2783d095266ad6	10_20mer/Cu100LHe22022026/260222_020.sxm
 260222_021.sxm	Cu100LHe22022026		folded_or_crossed	tri_assistant_aveugle	assistant: sharp fold, as 260222_020	113df1826e00b42c4c8d18c683fea5e683e05845234431dd8a7b14f35f766ba1	10_20mer/Cu100LHe22022026/260222_021.sxm
 260222_022.sxm	Cu100LHe22022026		folded_or_crossed	tri_assistant_aveugle	assistant: cluster at one end	03a60611bf3152264bdbd2a1654e4548f86feb0ffbc5d47a14d52b91604be577	10_20mer/Cu100LHe22022026/260222_022.sxm
 260222_023.sxm	Cu100LHe22022026		folded_or_crossed	tri_assistant_aveugle	assistant: bulky irregular head	2d7519d20500a62c18da0a1e781539be40e2d2925c9e87c950ab5e8228680d97	10_20mer/Cu100LHe22022026/260222_023.sxm
 260222_024.sxm	Cu100LHe22022026		folded_or_crossed	tri_assistant_aveugle	partial_scan; assistant: sharp fold, as 260222_020	c854dd9efa56998b077a46cd69b09db1b88e37c7504d7ac7a263c5037a2b720a	10_20mer/Cu100LHe22022026/260222_024.sxm
 260222_025.sxm	Cu100LHe22022026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	e63f07a36f8e5cd232656b7c68706349957414158cde8f9948b8b54ca0a91707	10_20mer/Cu100LHe22022026/260222_025.sxm
-260222_026.sxm	Cu100LHe22022026	10_20mer_candidates		auto	partial_scan	e97b569d5d5feee8ba6a56e1d9b039dfdd888376334023086210b4ba27c3a55c	10_20mer/Cu100LHe22022026/260222_026.sxm
-260222_027.sxm	Cu100LHe22022026	10_20mer_candidates		auto	partial_scan	ab1f80d328fd586ce519040749fe3af0ed1200c63b51e2823826fcaaccc7bfa0	10_20mer/Cu100LHe22022026/260222_027.sxm
-260222_028.sxm	Cu100LHe22022026	10_20mer_candidates		auto	partial_scan, several_objects	9bfc8506ebbc2d95faf76724099c034ede2fcfd5078e46a0078ca788566906b2	10_20mer/Cu100LHe22022026/260222_028.sxm
-260222_029.sxm	Cu100LHe22022026	10_20mer_candidates		auto	partial_scan, several_objects	c5ce529745775e4ae54186622cf35f2dfa2b925cdba8e51c1c01375310fcb2d3	10_20mer/Cu100LHe22022026/260222_029.sxm
+260222_026.sxm	Cu100LHe22022026		folded_or_crossed	tri_assistant_aveugle	partial_scan; assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	e97b569d5d5feee8ba6a56e1d9b039dfdd888376334023086210b4ba27c3a55c	10_20mer/Cu100LHe22022026/260222_026.sxm
+260222_027.sxm	Cu100LHe22022026		folded_or_crossed	tri_assistant_aveugle	partial_scan; assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	ab1f80d328fd586ce519040749fe3af0ed1200c63b51e2823826fcaaccc7bfa0	10_20mer/Cu100LHe22022026/260222_027.sxm
+260222_028.sxm	Cu100LHe22022026		several_objects	tri_assistant_aveugle	partial_scan, several_objects; assistant 2026-12-16: several_objects	9bfc8506ebbc2d95faf76724099c034ede2fcfd5078e46a0078ca788566906b2	10_20mer/Cu100LHe22022026/260222_028.sxm
+260222_029.sxm	Cu100LHe22022026		several_objects	tri_assistant_aveugle	partial_scan, several_objects; assistant 2026-12-16: several_objects	c5ce529745775e4ae54186622cf35f2dfa2b925cdba8e51c1c01375310fcb2d3	10_20mer/Cu100LHe22022026/260222_029.sxm
 260222_030.sxm	Cu100LHe22022026		folded_or_crossed	tri_assistant_aveugle	roi_touches_border; assistant: two crossing strands	f7ad8b58766dda49d9153d3a93fbd781e3af2bb920559364f6151d07a512a90e	10_20mer/Cu100LHe22022026/260222_030.sxm
 260222_031.sxm	Cu100LHe22022026		folded_or_crossed	tri_assistant_aveugle	roi_touches_border; assistant: two crossing strands, as 260222_030	6dec67cfeb07a757edf77f4a599ddcf7b3b052484b9a463016e080205d0ac2f1	10_20mer/Cu100LHe22022026/260222_031.sxm
-260222_032.sxm	Cu100LHe22022026	10_20mer_candidates		auto		948f884312ccc998cfea627c8d9d0fb8301e6881c36241404bfd20b57f00f100	10_20mer/Cu100LHe22022026/260222_032.sxm
-260222_033.sxm	Cu100LHe22022026	10_20mer_candidates		auto		dc10f07a6d3932f08e4aa434eefab5fe9a23e79f16b05a91dd298899171fdb16	10_20mer/Cu100LHe22022026/260222_033.sxm
+260222_032.sxm	Cu100LHe22022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	948f884312ccc998cfea627c8d9d0fb8301e6881c36241404bfd20b57f00f100	10_20mer/Cu100LHe22022026/260222_032.sxm
+260222_033.sxm	Cu100LHe22022026		folded_or_crossed	tri_assistant_aveugle	assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	dc10f07a6d3932f08e4aa434eefab5fe9a23e79f16b05a91dd298899171fdb16	10_20mer/Cu100LHe22022026/260222_033.sxm
 260222_034.sxm	Cu100LHe22022026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	3aeea64cb26b14c892e294afe929ffb5017efed62e47939a2ae81bfa0d007245	10_20mer/Cu100LHe22022026/260222_034.sxm
 260222_035.sxm	Cu100LHe22022026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	2e65e5b929073b5e1017e660f9e95c3e60a3e57cd98e12475350522962f892e2	10_20mer/Cu100LHe22022026/260222_035.sxm
 260222_036.sxm	Cu100LHe22022026		folded_or_crossed	tri_assistant_aveugle	assistant: curled bulky end	771ef54519b1922ed59597d3e5f1c0cdde7724a73958a79ec23e1b4a62b9ef99	10_20mer/Cu100LHe22022026/260222_036.sxm
@@ -1147,15 +1147,15 @@ file	session	set	motif	source	note	sha256	raw
 260222_042.sxm	Cu100LHe22022026	10_20mer_accepted		tri_assistant_aveugle	assistant: clean linear lobed chain	4ad96360914f884c2de8c5620f823abbf91aad58dea967136905c914b3b22af4	10_20mer/Cu100LHe22022026/260222_042.sxm
 260222_044.sxm	Cu100LHe22022026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	214c70d85fb93ce54049462fc2fbb3dc649adcc8609e943bb54866e526a5da53	10_20mer/Cu100LHe22022026/260222_044.sxm
 260222_045.sxm	Cu100LHe22022026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	f99ad1d3d3928393697c77b7408900fad2ddaa0373580bda7665aead1ac4c867	10_20mer/Cu100LHe22022026/260222_045.sxm
-260222_046.sxm	Cu100LHe22022026	10_20mer_candidates		auto	partial_scan	f6a34968c3c2ebecd571402fd75c8c69d336e67ea4254684391f65860c8ec31b	10_20mer/Cu100LHe22022026/260222_046.sxm
-260222_047.sxm	Cu100LHe22022026	10_20mer_candidates		auto		8ac96104856666a5bd584e72ade4861926a2274522f19397fa8d29dd5a2f6b33	10_20mer/Cu100LHe22022026/260222_047.sxm
-260222_048.sxm	Cu100LHe22022026	10_20mer_candidates		auto		86e4c020a8cfc5264f49fff2e597db2f8e8f76fc5aba57489c2e6134df316967	10_20mer/Cu100LHe22022026/260222_048.sxm
+260222_046.sxm	Cu100LHe22022026	10_20mer_accepted		tri_assistant_aveugle	partial_scan; assistant 2026-12-16: linear unbranched lobed chain	f6a34968c3c2ebecd571402fd75c8c69d336e67ea4254684391f65860c8ec31b	10_20mer/Cu100LHe22022026/260222_046.sxm
+260222_047.sxm	Cu100LHe22022026	10_20mer_accepted		tri_assistant_aveugle	assistant 2026-12-16: linear unbranched lobed chain	8ac96104856666a5bd584e72ade4861926a2274522f19397fa8d29dd5a2f6b33	10_20mer/Cu100LHe22022026/260222_047.sxm
+260222_048.sxm	Cu100LHe22022026	10_20mer_accepted		tri_assistant_aveugle	assistant 2026-12-16: linear unbranched lobed chain	86e4c020a8cfc5264f49fff2e597db2f8e8f76fc5aba57489c2e6134df316967	10_20mer/Cu100LHe22022026/260222_048.sxm
 260222_049.sxm	Cu100LHe22022026	10_20mer_accepted		tri_assistant_aveugle	partial_scan; assistant: C-shaped lobed chain (as 260222_051)	9fe8953ed131cfc5b8dffe4a89d5732c4515a5b6631f939c374a07b000651a11	10_20mer/Cu100LHe22022026/260222_049.sxm
 260222_050.sxm	Cu100LHe22022026	10_20mer_accepted		tri_assistant_aveugle	assistant: C-shaped lobed chain (as 260222_051)	ebffa331c79ffceb62124af6d17bd8b0c1e9bc7c4aa9f8b4dc66fd1285346069	10_20mer/Cu100LHe22022026/260222_050.sxm
 260222_051.sxm	Cu100LHe22022026	10_20mer_accepted		tri_assistant_aveugle	partial_scan; assistant: C-shaped lobed chain, partial frame	19ec3ab5ca0d242683c9e0431b1a0247fd00fc4a6b2e6dcd963670ffc61723d2	10_20mer/Cu100LHe22022026/260222_051.sxm
-260222_052.sxm	Cu100LHe22022026	10_20mer_candidates		auto	partial_scan	be701ddd6f2aa131b0e3513b3e12620c5724b54e784d5a92bb2f780203c79a91	10_20mer/Cu100LHe22022026/260222_052.sxm
+260222_052.sxm	Cu100LHe22022026		folded_or_crossed	tri_assistant_aveugle	partial_scan; assistant 2026-12-16: folded_or_crossed (branched, looped, double row)	be701ddd6f2aa131b0e3513b3e12620c5724b54e784d5a92bb2f780203c79a91	10_20mer/Cu100LHe22022026/260222_052.sxm
 260222_053.sxm	Cu100LHe22022026		vue_large	auto	cadre 30.00x30.00 nm > 20 nm	54765ea3fe8a0a0630ad2568878f696273346778e3d387a92d666771f9efb559	10_20mer/Cu100LHe22022026/260222_053.sxm
-260222_054.sxm	Cu100LHe22022026	10_20mer_candidates		auto	partial_scan	089fca1bdeec006397143c1afc1e2030ddc90da89fd4bfaddc3e903c70fe727c	10_20mer/Cu100LHe22022026/260222_054.sxm
+260222_054.sxm	Cu100LHe22022026		several_objects	tri_assistant_aveugle	partial_scan; assistant 2026-12-16: several_objects	089fca1bdeec006397143c1afc1e2030ddc90da89fd4bfaddc3e903c70fe727c	10_20mer/Cu100LHe22022026/260222_054.sxm
 260222_055.sxm	Cu100LHe22022026		folded_or_crossed	tri_assistant_aveugle	partial_scan; assistant: branched side lobes at top	a653d3a6428fa92e46aabbbb71836754e62c969912e0c8b14687658e29fa51c8	10_20mer/Cu100LHe22022026/260222_055.sxm
 260222_056.sxm	Cu100LHe22022026		folded_or_crossed	tri_assistant_aveugle	assistant: branched side lobes at top	6428b892c92391a04ea3ef439e96a4864b408c4716b59ce21dc2cdb089584e59	10_20mer/Cu100LHe22022026/260222_056.sxm
 260222_057.sxm	Cu100LHe22022026		folded_or_crossed	tri_assistant_aveugle	assistant: branched side lobes at top	4e9b4b409f12c7cd18c46859da7d741d2ace09ffeefcb27bade464029d9514c0	10_20mer/Cu100LHe22022026/260222_057.sxm
@@ -1307,7 +1307,7 @@ file	session	set	motif	source	note	sha256	raw
 260128_001.sxm	Cu100LHe28012026		vue_large	auto	cadre 200.00x200.00 nm > 20 nm	0f9a3065a8a630ad6fc73c273c48b4e5bdff274f9710421cef0d6bbb8ddba5b6	10_20mer/Cu100LHe28012026/260128_001.sxm
 260128_002.sxm	Cu100LHe28012026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	5ce3e1869dec4a01284dbf4d66ba7f1a0823760d1fb0bff8a79b7f8bc5547540	10_20mer/Cu100LHe28012026/260128_002.sxm
 260128_003.sxm	Cu100LHe28012026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	c7977961a4ba3ba92293326999f67957d8d273611ee2729781cda1d32b6de83e	10_20mer/Cu100LHe28012026/260128_003.sxm
-260128_004.sxm	Cu100LHe28012026	10_20mer_candidates		auto		40401ec1d2262914b64787acd71bcbd640acd0eb6754c54d20b15807f6c93736	10_20mer/Cu100LHe28012026/260128_004.sxm
+260128_004.sxm	Cu100LHe28012026		tip_artifact	tri_assistant_aveugle	assistant 2026-12-16: no_molecule_or_tip_artifact	40401ec1d2262914b64787acd71bcbd640acd0eb6754c54d20b15807f6c93736	10_20mer/Cu100LHe28012026/260128_004.sxm
 260128_005.sxm	Cu100LHe28012026		vue_large	auto	cadre 200.00x200.00 nm > 20 nm	79afe47754f512f78bb0a8a82c0b805e871c0561d1966bb2f74353c675fdf4d6	10_20mer/Cu100LHe28012026/260128_005.sxm
 260128_006.sxm	Cu100LHe28012026		vue_large	auto	cadre 50.00x50.00 nm > 20 nm	efeaeec908e5fc82b7f5fd60703316f61083e34bd25d36074402f653b10ca25d	10_20mer/Cu100LHe28012026/260128_006.sxm
 260128_007.sxm	Cu100LHe28012026		vue_large	auto	cadre 200.00x200.00 nm > 20 nm	bf1d83e96745cfb4d3354ea377a69879bc4d8b7afadade17251074abb18c1184	10_20mer/Cu100LHe28012026/260128_007.sxm
@@ -1438,7 +1438,7 @@ Cu100LHe29012026_260130_002.sxm	Cu100LHe29012026	10_20mer_accepted		tri_assistan
 260130_040.sxm	Cu100LHe30012026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	90b7b7595dc4084dab14bdfbd25602e45b6bdd331b419bbe93237dee9b17c760	10_20mer/Cu100LHe30012026/260130_040.sxm
 260130_041.sxm	Cu100LHe30012026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	c5d3cd5a77d839d8bad55e7d7bef60b4ecb43a2b47a0b356cbd1c8a8ced39f72	10_20mer/Cu100LHe30012026/260130_041.sxm
 260130_042.sxm	Cu100LHe30012026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	76673051fc682b0971fe2bbe8b7c42db775ed09e58d16c575612a409a70fa63f	10_20mer/Cu100LHe30012026/260130_042.sxm
-260130_043.sxm	Cu100LHe30012026	10_20mer_candidates		auto		b553fd064f11916db15254a509ee4c40c8c4e72de8158ddbb19cf0b99eebda0a	10_20mer/Cu100LHe30012026/260130_043.sxm
+260130_043.sxm	Cu100LHe30012026	10_20mer_accepted		tri_assistant_aveugle	assistant 2026-12-16: linear unbranched lobed chain	b553fd064f11916db15254a509ee4c40c8c4e72de8158ddbb19cf0b99eebda0a	10_20mer/Cu100LHe30012026/260130_043.sxm
 260130_044.sxm	Cu100LHe30012026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	b43101603ca4237d4b8f777edac512234960c922fde4e6f4318f39bb44ceaac0	10_20mer/Cu100LHe30012026/260130_044.sxm
 260130_045.sxm	Cu100LHe30012026		not_chitosan	validation_utilisateur	partial_scan, roi_touches_unscanned, roi_touches_border, several_objects	2c223211b38ea0e59210498e6409fb2242604ace084ef863cb60669cd5034ce6	10_20mer/Cu100LHe30012026/260130_045.sxm
 260130_046.sxm	Cu100LHe30012026	10_20mer_accepted		tri_assistant_aveugle	assistant: short chain	57f786e34d3f07b3782d498bd5284e21aed89bd0fa01b3a4b3ccfb324627e019	10_20mer/Cu100LHe30012026/260130_046.sxm
@@ -1449,14 +1449,14 @@ Cu100LHe29012026_260130_002.sxm	Cu100LHe29012026	10_20mer_accepted		tri_assistan
 260130_051.sxm	Cu100LHe30012026	10_20mer_accepted		tri_assistant_aveugle	assistant: short lobed chain	5e0b9ffbe79617ed00f3add6218f5706ca4c95fb40708b2c7e65f52d53afb40e	10_20mer/Cu100LHe30012026/260130_051.sxm
 260130_052.sxm	Cu100LHe30012026	10_20mer_accepted		tri_assistant_aveugle	partial_scan, several_objects; assistant: short lobed chain, partial frame	47140760aa5764e473260ca78fc16f5a2ad5e172aa74e531b377589ce87bd0ad	10_20mer/Cu100LHe30012026/260130_052.sxm
 260130_053.sxm	Cu100LHe30012026		not_chitosan	validation_utilisateur	partial_scan, roi_touches_unscanned, roi_touches_border, several_objects	58ec8c03a09ba1e91b16544b880b6f52eb822a6f65149e52b8eba4932534fbe3	10_20mer/Cu100LHe30012026/260130_053.sxm
-260130_054.sxm	Cu100LHe30012026	10_20mer_candidates		auto	partial_scan, several_objects	8c5ef4982d1dde86fefeba7bcb64bc823fd68d82d9910acbce60c7d8a9718136	10_20mer/Cu100LHe30012026/260130_054.sxm
-260130_055.sxm	Cu100LHe30012026	10_20mer_candidates		auto		1c9d83b6b406824dd2a68d4b7b79f199425e7ed02e0a6a94b2bb627a0c34f88a	10_20mer/Cu100LHe30012026/260130_055.sxm
-260130_056.sxm	Cu100LHe30012026	10_20mer_candidates		auto		c5a62fce4d8a81fb7481bd4e6d3d24e7292e2a30d68351ecb63b074d5bebae45	10_20mer/Cu100LHe30012026/260130_056.sxm
-260130_057.sxm	Cu100LHe30012026	10_20mer_candidates		auto		0c841b4beec33cb0f8db75f64424d127e4e4414a2b0510e68c6807cc496ee384	10_20mer/Cu100LHe30012026/260130_057.sxm
+260130_054.sxm	Cu100LHe30012026	10_20mer_accepted		tri_assistant_aveugle	partial_scan, several_objects; assistant 2026-12-16: linear unbranched lobed chain	8c5ef4982d1dde86fefeba7bcb64bc823fd68d82d9910acbce60c7d8a9718136	10_20mer/Cu100LHe30012026/260130_054.sxm
+260130_055.sxm	Cu100LHe30012026	10_20mer_accepted		tri_assistant_aveugle	assistant 2026-12-16: linear unbranched lobed chain	1c9d83b6b406824dd2a68d4b7b79f199425e7ed02e0a6a94b2bb627a0c34f88a	10_20mer/Cu100LHe30012026/260130_055.sxm
+260130_056.sxm	Cu100LHe30012026	10_20mer_accepted		tri_assistant_aveugle	assistant 2026-12-16: linear unbranched lobed chain	c5a62fce4d8a81fb7481bd4e6d3d24e7292e2a30d68351ecb63b074d5bebae45	10_20mer/Cu100LHe30012026/260130_056.sxm
+260130_057.sxm	Cu100LHe30012026	10_20mer_accepted		tri_assistant_aveugle	assistant 2026-12-16: linear unbranched lobed chain	0c841b4beec33cb0f8db75f64424d127e4e4414a2b0510e68c6807cc496ee384	10_20mer/Cu100LHe30012026/260130_057.sxm
 260130_058.sxm	Cu100LHe30012026		not_chitosan	validation_utilisateur		e389b91ba9a0d337947f4bb47c43ac6b27ece9bff0959fcbd52f7bb9b4b134b1	10_20mer/Cu100LHe30012026/260130_058.sxm
-260130_059.sxm	Cu100LHe30012026	10_20mer_candidates		auto		f31a6e9274a4c2b29d8b5f1d2511862c7c6eb1c1dc085949870453e4e936229a	10_20mer/Cu100LHe30012026/260130_059.sxm
-260130_060.sxm	Cu100LHe30012026	10_20mer_candidates		auto	partial_scan, roi_touches_unscanned, roi_touches_border, several_objects	47fb4c62cb36874f7cf122c8a38f9b7ba9be7baeb50da88ce3d9a8ce30fe6fa0	10_20mer/Cu100LHe30012026/260130_060.sxm
-260130_061.sxm	Cu100LHe30012026	10_20mer_candidates		auto		e1e2ed111687bdf1a8d0fbbb1d113f71268275bce2bea2b311df69dfce337dfb	10_20mer/Cu100LHe30012026/260130_061.sxm
+260130_059.sxm	Cu100LHe30012026	10_20mer_accepted		tri_assistant_aveugle	assistant 2026-12-16: linear unbranched lobed chain	f31a6e9274a4c2b29d8b5f1d2511862c7c6eb1c1dc085949870453e4e936229a	10_20mer/Cu100LHe30012026/260130_059.sxm
+260130_060.sxm	Cu100LHe30012026		cut_chain	tri_assistant_aveugle	partial_scan, roi_touches_unscanned, roi_touches_border, several_objects; assistant 2026-12-16: cut_chain	47fb4c62cb36874f7cf122c8a38f9b7ba9be7baeb50da88ce3d9a8ce30fe6fa0	10_20mer/Cu100LHe30012026/260130_060.sxm
+260130_061.sxm	Cu100LHe30012026	10_20mer_accepted		tri_assistant_aveugle	assistant 2026-12-16: linear unbranched lobed chain	e1e2ed111687bdf1a8d0fbbb1d113f71268275bce2bea2b311df69dfce337dfb	10_20mer/Cu100LHe30012026/260130_061.sxm
 260130_062.sxm	Cu100LHe30012026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	ed9542e82bff28f478c32c9135c3c027f1ac1ae1d895430d3a7a5b9a54bd3238	10_20mer/Cu100LHe30012026/260130_062.sxm
 260130_063.sxm	Cu100LHe30012026		chaine_coupee	auto	la zone de la molécule traverse le cadre	64840ed58558352e3c02048e9457f6aa7a4a2da83316ae42a7cc10770cb3911c	10_20mer/Cu100LHe30012026/260130_063.sxm
 260130_064.sxm	Cu100LHe30012026	10_20mer_accepted		tri_assistant_aveugle	assistant: short curved chain, clean	b8dbfb4f2ad490c3ca0418b6ff2dd2634da854e7479b48d6ea1df1c72f5069ac	10_20mer/Cu100LHe30012026/260130_064.sxm
@@ -1509,7 +1509,7 @@ Cu100LHe30012026_260130_002.sxm	Cu100LHe30012026		vue_large	auto	cadre 100.00x10
 260131_035.sxm	Cu100LHe31012026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	ebe7c0d5a2f139e695755a0f1ef535746536be64df2e8a738309e51baa8bc671	10_20mer/Cu100LHe31012026/260131_035.sxm
 260131_036.sxm	Cu100LHe31012026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	3af5c0d6c7caa3fb378feaf78e758bec594d6ccacb28872fee914d49a00a1df3	10_20mer/Cu100LHe31012026/260131_036.sxm
 260131_037.sxm	Cu100LHe31012026		vue_large	auto	cadre 100.00x100.00 nm > 20 nm	6d434c1f4adb4654894f6d517b7dad5914c5f4a9c0368254c241323dc01097eb	10_20mer/Cu100LHe31012026/260131_037.sxm
-260131_038.sxm	Cu100LHe31012026	10_20mer_candidates		auto	partial_scan, fwd_bwd_mismatch	e66ed25f2a33e1a0c43f7c430f30a43033cd56d79386e967fdf8f8cde57eca34	10_20mer/Cu100LHe31012026/260131_038.sxm
+260131_038.sxm	Cu100LHe31012026		tip_artifact	tri_assistant_aveugle	partial_scan, fwd_bwd_mismatch; assistant 2026-12-16: no_molecule_or_tip_artifact	e66ed25f2a33e1a0c43f7c430f30a43033cd56d79386e967fdf8f8cde57eca34	10_20mer/Cu100LHe31012026/260131_038.sxm
 260131_039.sxm	Cu100LHe31012026	10_20mer_accepted		tri_assistant_aveugle	assistant: short chain, blurred	922410eaecf65edc4dad22aa37eb1e35186231e3d8aa547c8835a49913cd1e8a	10_20mer/Cu100LHe31012026/260131_039.sxm
 260131_040.sxm	Cu100LHe31012026	10_20mer_accepted		tri_assistant_aveugle	assistant: short chain	615f9f13eed8266a10d3140536c03bfc90d2b3b56e34fcb2c77cec2e72d3fe4e	10_20mer/Cu100LHe31012026/260131_040.sxm
 260131_041.sxm	Cu100LHe31012026	10_20mer_accepted		tri_assistant_aveugle	assistant: short chain, blurred	351ccec08d45ce90aed8d96b08fef026219db4b985543caab3bec1788d7806d3	10_20mer/Cu100LHe31012026/260131_041.sxm

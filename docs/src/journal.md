@@ -5322,3 +5322,56 @@ At N ≥ 8 the last row is −0.037 [−0.115, +0.038].
 - **Use.** Accepted scans join `10_20mer_accepted`. They are counted by the
   same unchanged method as the others. The bias against folded chains stays,
   so the length table is still not the distribution of the sample.
+
+### 2026-12-16 — Campaign X results: 23 more accepted 10–20mer scans, on 13 sites missing from every table
+
+- **Hidden controls** (`results/triage_ai_20261216/`, untracked;
+  `decisions.tsv` sha256 a5402c51…, written before the key was opened): 9 of
+  10 user keeps kept, 1 of 20 user discards kept (`260131_003`, a short
+  fragment for the user). Both criteria hold. The kept scan missed is
+  `260222_069`, whose chain touches the frame.
+- **Result.** 23 of 178 candidates kept, 155 discarded: 108 folded, branched
+  or crossed, 18 no molecule or tip artefact, 12 several objects, 9
+  uncertain, 8 cut. The keep rate (13%) is much lower than in the sort of
+  2026-12-11 (52%): these scans had been left out of the runs.
+- **Effect.** The 23 scans cover 13 sites, none overlapping an accepted
+  scan, so up to 13 new molecules; 5 sites have more than one scan and one
+  has 6. `10_20mer_accepted` now holds 259 scans and no candidate is left
+  undecided. The length table (67 molecules) does not include them yet:
+  they enter at the next 10–20mer run.
+
+### 2026-12-16 — Declared campaign W: counting with fits run to convergence (user: improve the reading of the chains; time box: 2026-12-18)
+
+- **Why.** The promoted fits stop at 300 iterations, far from convergence
+  (entry above). Two causes were found in the code:
+  - LsqFit clamps each step to the bounds and keeps the parameters that sit
+    on a bound in the equations, so it creeps;
+  - with the global search on, `multistart` had no effect: DIRECT ignores its
+    starting point, so every start gave the same fit.
+- **Change** (branch `fast-fit`, `config/chitosan_converged.toml`, opt-in):
+  a bounded Levenberg–Marquardt solver that takes the parameters held at a
+  bound out of the step, run to convergence, for the circular and elliptical
+  fits; 32 starts (one after the global search, one from the standard start,
+  30 perturbed). Model, constraints, GCV, guards and the assignment stay as
+  promoted. The split-profile refit keeps its promoted budget.
+- **Choices made on RSS only**, on 8 scans and 32 fits (two to three of them
+  6-mer scans; no count looked at). One start of the new solver (about 100
+  steps, 0.1 s) is better than 10,000 LsqFit iterations in 28 of 32 fits.
+  With 32 starts, 31 of 32 fits are within 1% of the best RSS found with 64;
+  with 1 start, 19 of 32.
+- **Seen before this declaration.** In a smoke test on two 10–20mer scans the
+  selected N did not change (9 and 5), but the GCV choice before the guards
+  went from 9 to 11 on one of them. Converged fits may make GCV prefer more
+  units. Nothing is adjusted for that.
+- **Test.** One run on the 493 6-mer scans, compared with the promoted run
+  `k3_6mer_e338ec2` (same scans, same policy).
+  - Primary: share of scans with the exact final N, molecule-weighted,
+    paired, 95% bootstrap interval over molecules.
+  - Also reported: correct units, emitted errors, exact chains, per-scan N
+    before consensus, per session.
+- **Decision rule, fixed now.** Improvement: the interval of the primary
+  difference is above 0. If the difference is negative, the campaign stops
+  and the 10–20mer is not run. Otherwise the 10–20mer (278 accepted and
+  curated scans) is run unchanged and reported next to the current counts.
+  Promotion is the user's decision. If GCV over-counts with converged fits,
+  changing the selection is a new declared campaign with held-out sessions.
