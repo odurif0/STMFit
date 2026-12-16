@@ -32,7 +32,9 @@ then per-scan assignment learned on corroborated scans
 fusion. Entry point: `scripts/pipeline/run_molecule_consensus_chitosan.jl`.
 The 10–20mer application uses the same config. Every figure below, and the
 length table (`acc1020_75dff0f`), comes from the previous config until the
-runs of campaign W are graded; every run ends with its label-free
+current default is replaced or validated. Campaign W (2026-12-16) grades the
+converged fits clearly worse on unit calls and no better on N: going back to
+the previous method, in its fast form, is proposed to the user; every run ends with its label-free
 quality page `qc/`.
 
 **Benchmark** (fresh raw run, 12380719, `70a9baa`; full145 own-N): 137/145
@@ -5410,3 +5412,43 @@ At N ≥ 8 the last row is −0.037 [−0.115, +0.038].
   from the exact derivatives and from using the CPUs the job reserves.
 - The 6-mer set was not rerun with this config: its counts are expected to be
   identical, not checked.
+
+### 2026-12-16 — Campaign W results: finishing the fits does not improve the counts and degrades the units; the 10–20mer is not run
+
+- **Run.** Job 14190285, source `3e835ee`, 493 6-mer scans,
+  `config/chitosan_converged.toml`, 59 min on 64 CPUs
+  (`results/bench493_conv_3e835ee`, grade `…_grade`, comparison
+  `results/bench493_conv_compare`). Label-free integrity checks pass.
+  Reference: `k3_6mer_e338ec2`.
+- **Grade, paired by molecule** (492 shared scans, 117 molecules):
+
+  | | Previous | Converged | Difference [95%] |
+  |---|---:|---:|---|
+  | exact N (%) | 78.2 | 75.2 | −1.9 [−9.9, +6.6] |
+  | correct units (%) | 72.8 | 60.7 | −12.5 [−17.2, −8.0] |
+  | errors per scan | 1.53 | 2.31 | +0.82 [+0.55, +1.09] |
+  | exact chains (%) | 22.3 | 6.0 | −16.3 [−23.5, −9.4] |
+
+  The differences are paired with the previous run's molecules, so they are
+  not exactly the differences of the columns. By scan, exact N is 87.2%
+  against 84.8% (+2.6 [−4.8, +10.7]).
+- **Decision, by the rule fixed above.** The exact-N difference is negative:
+  the campaign stops and the 10–20mer is not run with this config.
+- **Why.**
+  - Before the guards, GCV picks 6 units in 142 of 493 scans against 290:
+    finished fits over-count (7 or 8). The guards, which rest on the axial
+    support, bring the choice back to 6 in 401 scans (384 before).
+  - The finished fits follow the noise. Without labels: the lobe positions of
+    a molecule repeat less well between scans (0.088 nm along the chain
+    against 0.070, 0.160 across against 0.142), and the amplitude pattern of
+    chains read as 6 units correlates at 0.40 between consecutive scans
+    against 0.69 (56 and 57 molecules; exploratory measure).
+  - So stopping at 300 iterations acted as an undeclared regularization, and
+    a lower RSS is not a better reading. The weak point is the flexibility of
+    the model (four free shape and position values per lobe) and the GCV
+    choice, not the optimizer.
+- **Consequence.** What remains useful is the exact kernel: the previous
+  method, unchanged, 10.9 times faster. Its 6-mer check is job 14191852. A
+  better count needs a more constrained model, in a new declared campaign
+  with held-out sessions.
+
