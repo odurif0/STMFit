@@ -19,14 +19,16 @@ const _EXP_COEFFICIENTS = (1/479001600, 1/39916800, 1/3628800, 1/362880, 1/40320
     return q * reinterpret(Float64, Base.shl_int(reinterpret(Int64, kd) + 1023, 52))
 end
 
+"""
+True when the fit uses this kernel: `chain_jacobian = "exact"` and a model it covers. Other models
+(split profile, uniform or alternating spacings, shared widths, no tilt) keep the finite path, as the
+asymmetry refit of the assignment stage does with the same config.
+"""
 function _chain_jacobian_is_exact(ccfg::ChainSweepConfig)
     mode = lowercase(ccfg.chain_jacobian)
     mode in ("finite", "exact") || error("chain_jacobian must be finite or exact, got $(ccfg.chain_jacobian)")
-    mode == "exact" || return false
-    _chain_uses_split_profile(ccfg) && error("chain_jacobian = exact needs peak_profile = gaussian")
-    lowercase(ccfg.chain_spacing_model) == "free" || error("chain_jacobian = exact needs chain_spacing_model = free")
-    ccfg.chain_tilted_baseline && ccfg.shared_sigma_types == 0 || error("chain_jacobian = exact needs the tilted baseline and per-lobe widths")
-    return true
+    return mode == "exact" && !_chain_uses_split_profile(ccfg) && lowercase(ccfg.chain_spacing_model) == "free" &&
+           ccfg.chain_tilted_baseline && ccfg.shared_sigma_types == 0
 end
 
 struct ChainKernel

@@ -27,7 +27,10 @@ let G = GaussianFit2D
             a, b = fit("finite"), fit("exact"); rss(r) = sum(abs2, z .- G._chain_model_values(x, y, r.params, n, ax, c; amp_min=r.amp_min, amp_range=r.amp_range))
             @test a.success && b.success && isapprox(rss(a), rss(b); rtol=1e-6)
         end
-        @test_throws ErrorException G._chain_jacobian_is_exact(G.ChainSweepConfig(chain_jacobian="exact", peak_profile=:split, chain_tilted_baseline=true))
+        @test G._chain_jacobian_is_exact(G.ChainSweepConfig(chain_jacobian="exact", chain_tilted_baseline=true))
+        for other in ((peak_profile=:split,), (chain_spacing_model="uniform",), (shared_sigma_types=2,), (chain_tilted_baseline=false,))
+            @test !G._chain_jacobian_is_exact(G.ChainSweepConfig(; chain_jacobian="exact", chain_tilted_baseline=true, other...))
+        end
         @test_throws ErrorException G._chain_jacobian_is_exact(G.ChainSweepConfig(chain_jacobian="fast"))
         @test !G._chain_jacobian_is_exact(G.ChainSweepConfig())
     end
