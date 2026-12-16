@@ -34,7 +34,7 @@ new parameter.
 
 ### Chitosan policy: `support_midpoint_hybrid`
 
-Used by `config/chitosan.toml` and the promoted `config/chitosan_converged.toml`, for the 6-mer and the 10–20mer (before 2026-12-16: `chitosan_unified_hybrid.toml`, same policy). Two label-free layers act on `N_eff`:
+Used by `config/chitosan.toml` and the promoted `config/chitosan_unified_hybrid_exact.toml`, for the 6-mer and the 10–20mer (before 2026-12-16: `chitosan_unified_hybrid.toml`, same policy and same counts). Two label-free layers act on `N_eff`:
 
 **Robust-AICc guard.** An auxiliary exhaustive elliptical candidate set is
 rescored with Student-t robust AICc (`robust_guard_nu = 8`); `robust_aicc_N` is

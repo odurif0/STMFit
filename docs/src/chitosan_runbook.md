@@ -64,11 +64,9 @@ Optional variables: `STMFIT_RAW_SUBDIR` (default `full146_raw`),
 `STMFIT_COUNT_CONFIG`, `STMFIT_ASSIGNMENT_CONFIG`, `STMFIT_TEMPLATES`, and
 `STMFIT_SELECTED_SUMMARY` (reuse per-scan counts; development only). The
 full146 run takes about 1.5 h on 4 CPUs (MaxRSS about 5 GB). Long chains
-count more slowly. With `--cpus-per-task=64 --mem=120000MB` and
-`config/chitosan_unified_hybrid_exact.toml`, the 255 accepted 10–20mer scans
-take 19 min (2026-12-16; 3 h 23 before). The promoted
-`config/chitosan_converged.toml` fits from 32 starts and is slower: ask for
-`--time=04:00:00`.
+count more slowly. With `--cpus-per-task=64 --mem=120000MB`, the 255 accepted
+10–20mer scans take 19 min (2026-12-16; 3 h 23 before): the wrapper uses every
+CPU of the job.
 The 39 K3N3 scans took 23 min on 16 CPUs of the small partition with
 `STMFIT_COUNT_SHARDS=16` (2026-12-11), when a whole node was estimated 5.5 h
 away: check `sbatch --test-only` and prefer a smaller shape that backfills.
@@ -129,7 +127,7 @@ supports are the one exception so far: the user adopted them after the grade
 ## Counting only
 
 ```bash
-julia -t 4 --project=. scripts/pipeline/batch_full.jl 146 --config config/chitosan_converged.toml \
+julia -t 4 --project=. scripts/pipeline/batch_full.jl 146 --config config/chitosan_unified_hybrid_exact.toml \
     --data-dir RAW_DIR --outdir results/counting_<tag> --skip-1d
 julia --project=. scripts/grading/grade_chitosan_benchmark.jl \
     --manifest benchmarks/chitosan_6mer_counting_confirmed.toml \
@@ -157,8 +155,8 @@ reproduce ([journal](journal.md)).
    julia --project=. scripts/data/collect_repeat_scans.jl --targets targets.txt \
        --raw-root RAW_TREE --config config/molecule_consensus.toml --outdir NEW_DIR
    ```
-2. Run the method unchanged: the promoted `config/chitosan_converged.toml`
-   is the default of `hpc/run_molecule_consensus.sbatch` for both data sets
+2. Run the method unchanged: the promoted
+   `config/chitosan_unified_hybrid_exact.toml` is the default of `hpc/run_molecule_consensus.sbatch` for both data sets
    (since 2026-12-16). The run
    ends with its quality page, `qc/report.md`. Only registration decides which candidates are the same molecule.
 3. Check integrity with `scripts/grading/grade_consensus_run.jl --run DIR --verify-only`.

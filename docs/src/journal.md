@@ -23,18 +23,17 @@ git show archive/pre-cleanup-20260929:docs/src/journal_archive.md
 
 **Method** (promoted): per-scan GCV counting on the capped support, with
 fixed-N geometry refits on the legacy support
-(`chitosan_converged.toml` since 2026-12-16, by the user's decision before its
-benchmark grade: the previous `chitosan_unified_hybrid.toml` with the fits run
-to convergence from 32 starts), then repeated-scan
+(`chitosan_unified_hybrid_exact.toml` since 2026-12-16: the fits of
+`chitosan_unified_hybrid.toml`, promoted 2026-10-27, computed with exact
+derivatives), then repeated-scan
 molecule consensus with registered-ROI refits (`molecule_consensus.toml`),
 then per-scan assignment learned on corroborated scans
 (`unit_assignment_corroborated_training.toml`), then binomial latent-class
 fusion. Entry point: `scripts/pipeline/run_molecule_consensus_chitosan.jl`.
-The 10–20mer application uses the same config. Every figure below, and the
-length table (`acc1020_75dff0f`), comes from the previous config until the
-current default is replaced or validated. Campaign W (2026-12-16) grades the
-converged fits clearly worse on unit calls and no better on N: going back to
-the previous method, in its fast form, is proposed to the user; every run ends with its label-free
+The 10–20mer application uses the same config (current application run
+`acc1020_75dff0f`, 255 scans; 23 scans accepted on 2026-12-16 are not in it
+yet). Converged fits (campaign W, 2026-12-16) were the default for a few hours
+and are not retained. Every run ends with its label-free
 quality page `qc/`.
 
 **Benchmark** (fresh raw run, 12380719, `70a9baa`; full145 own-N): 137/145
@@ -5452,3 +5451,48 @@ At N ≥ 8 the last row is −0.037 [−0.115, +0.038].
   better count needs a more constrained model, in a new declared campaign
   with held-out sessions.
 
+### 2026-12-16 — Decision: back to the previous method, in its fast form (user, after campaign W)
+
+- **Decision.** The default is `config/chitosan_unified_hybrid_exact.toml`:
+  the method promoted on 2026-10-27, with the same model, starts, iteration
+  cap and selection, its derivatives computed exactly instead of by finite
+  differences. `config/chitosan_converged.toml` stays as experiment W.
+- **Basis.** Identical counts, positions, calls and confidences on the 255
+  accepted 10–20mer scans (entry above). The headline figures therefore stay
+  valid as they are.
+- **Kept from the branch.** The exact kernel, the option that uses every CPU
+  of the job, and the opt-in solver for future experiments.
+
+
+### 2026-12-16 — Can more than half of the chains be exact? Yes, by position alone, and that reads nothing (user question; exploratory, grading side)
+
+- **Question.** The user was told that more than 50% of entirely correct
+  6-mer chains is reachable. `results/ceiling_20261216/ceiling.py`
+  (untracked) measures what gets there, and applies each answer to KKKNNN
+  (`k3n3_75dff0f`), where the same units sit elsewhere.
+
+  | Exact chains, by molecule | NKNNKN (118 tracks) | KKKNNN (24 tracks) |
+  |---|---:|---:|
+  | Promoted method | 22% [15, 29] | 0% |
+  | Always call units 2 and 5 when N = 6 | 78% [70, 84] | 0% |
+  | Trained with the NKNNKN answers, logistic | 14% [8, 20] | 0% |
+  | Trained with the NKNNKN answers, trees | 33% [24, 42] | 0% |
+
+  The trained rows use 17 per-unit features without position, whole sessions
+  held out, and merge the scans of a molecule. A wrong count is a failure in
+  every row; N is right for 78% and 79% of the tracks, so that is the ceiling
+  of any reader on top of the present counts.
+- **Reading.**
+  - A rule that looks at no image beats 50%, because K is always the second
+    unit from an end. Any method tuned on NKNNKN alone can drift to it.
+  - The trained trees, like the promoted method, call most KKKNNN chains
+    `.#..#.`: they have learned the position, not the unit.
+  - The 58.6% by scan of the 145-scan benchmark was already above 50%. It is
+    mostly one molecule with 43 scans; by molecule it is 26.8%.
+  - Not excluded: image-level models on the raw pixels, not tested here. The
+    half-contrast screen of 2026-12-11 found no per-unit feature that
+    separates the KKK and NNN halves.
+- **Criterion for any future claim.** More than 50% exact chains by molecule
+  on NKNNKN and on KKKNNN, with one frozen method, sessions held out. The
+  only lead for such a reader is the bias response (p 0.039 alone, 0.078 after
+  correction, 8 molecules), which needs KKKNNN scanned at two bias voltages.

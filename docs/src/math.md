@@ -183,13 +183,17 @@ least-squares fit. DIRECT_L searches the whole box and ignores its starting
 point, so restarting it gives the same fit each time. Until 2026-12-16 this
 made `multistart` a no-op, read as evidence of a single minimum.
 
-With `chain_solver = "active_set"` (promoted), the global search runs once and
+With `chain_solver = "active_set"` (experiment W), the global search runs once and
 the other starts go straight to the local solver: the standard start, then
 random perturbations of its spacings and widths. Several minima do exist: on
 32 fits of 8 scans, one start is within 1% of the best RSS in 19, 32 starts in
 31. The local solver holds a parameter that its gradient pushes against a
 bound, removes it from the step, and stops when five steps gain less than
 1e-9 of the RSS.
+
+The promoted config keeps the single `lsqfit` fit, capped at 300 iterations:
+converged fits have a lower RSS but follow the noise, and read the 6-mer
+control less well (journal, 2026-12-16).
 
 ## ROI Detection with Otsu Thresholding
 

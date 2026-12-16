@@ -200,14 +200,16 @@ end
     @test (u["model"]["n_min"], u["model"]["n_max"]) == (2, 24)
     delete!(u["model"], "n_min"); delete!(u["model"], "n_max")
     @test u == d
-    # The promoted config (2026-12-16) changes only how the fits are computed, and it is the default of the Slurm wrapper.
-    u = TOML.parsefile(joinpath(repo, "config", "chitosan_unified_hybrid.toml")); c = TOML.parsefile(joinpath(repo, "config", "chitosan_converged.toml"))
-    @test (c["model"]["chain_jacobian"], c["model"]["chain_solver"], c["model"]["split_max_iter"], c["model"]["split_multistart"]) ==
-          ("exact", "active_set", u["model"]["max_iter"], u["model"]["multistart"])
+    # The promoted config (2026-12-16) only computes the same fits faster, and it is the default of the Slurm wrapper.
+    # Experiment W (converged fits) changes the solver and its budget, nothing else.
+    load(name) = TOML.parsefile(joinpath(repo, "config", name)); u = load("chitosan_unified_hybrid.toml")
+    e = load("chitosan_unified_hybrid_exact.toml"); @test pop!(e["model"], "chain_jacobian") == "exact" && e == u
+    c = load("chitosan_converged.toml")
+    @test (c["model"]["split_max_iter"], c["model"]["split_multistart"]) == (u["model"]["max_iter"], u["model"]["multistart"])
     for k in ("chain_jacobian", "chain_solver", "split_max_iter", "split_multistart"); delete!(c["model"], k); end
     for k in ("max_iter", "multistart"); delete!(c["model"], k); delete!(u["model"], k); end
     @test c == u
-    @test occursin("STMFIT_COUNT_CONFIG:-config/chitosan_converged.toml", read(joinpath(repo, "hpc", "run_molecule_consensus.sbatch"), String))
+    @test occursin("STMFIT_COUNT_CONFIG:-config/chitosan_unified_hybrid_exact.toml", read(joinpath(repo, "hpc", "run_molecule_consensus.sbatch"), String))
     mktempdir() do dir
         selected = joinpath(dir, "counting_summary.tsv")
         R.write_table(selected, ["filepath", "status", "N_selected"],

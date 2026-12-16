@@ -20,9 +20,9 @@ sequence or class proportion:
    axis for each candidate N. GCV selects the count, with a robust-AICc guard
    and a support-midpoint adjustment. The count uses the capped axial support;
    every later fixed-N refit uses the legacy support, or the capped one where
-   that fit fails. Since 2026-12-16 the fits run to convergence, from 32 starts
-   (`config/chitosan_converged.toml`, one file for the 6-mer benchmark and the
-   10–20mer application; before: `config/chitosan_unified_hybrid.toml`).
+   that fit fails (`config/chitosan_unified_hybrid_exact.toml`, one file for the
+   6-mer benchmark and the 10–20mer application; since 2026-12-16 the fits of
+   `config/chitosan_unified_hybrid.toml` computed with exact derivatives).
 2. **Repeated-scan molecule consensus.** Consecutive scans of one molecule are
    registered in the absolute piezo frame (NCC ≥ 0.5). A track of ≥3 scans with
    a strict-majority count refits the disagreeing scans at that count
@@ -115,12 +115,12 @@ Pkg.instantiate(); Pkg.precompile()'
 julia --project=. scripts/tools/inspect_one_file.jl data/sets/6mer_Cu100_benchmark/240817_004.sxm
 
 # Per-scan counting only
-julia -t 4 --project=. scripts/pipeline/batch_full.jl 146 --config config/chitosan_converged.toml \
+julia -t 4 --project=. scripts/pipeline/batch_full.jl 146 --config config/chitosan_unified_hybrid_exact.toml \
     --data-dir RAW_DIR --outdir results/counting
 
 # Complete method, raw scans -> predictions.tsv (run it on Viper for a cohort)
 julia -t 4 --project=. scripts/pipeline/run_molecule_consensus_chitosan.jl \
-    --data-dir RAW_DIR --count-config config/chitosan_converged.toml \
+    --data-dir RAW_DIR --count-config config/chitosan_unified_hybrid_exact.toml \
     --config config/unit_assignment_corroborated_training.toml \
     --consensus-config config/molecule_consensus.toml \
     --templates dft/molds/chitosan_cc_molds_native_v1.tsv --outdir NEW_DIR

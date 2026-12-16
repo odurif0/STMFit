@@ -35,7 +35,7 @@ fi
 shards="${STMFIT_COUNT_SHARDS:-${SLURM_CPUS_PER_TASK:-}}"
 export GKSwstype=100 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 JULIA_NUM_THREADS=4
 exec "$JULIA_BIN" --startup-file=no -t 4 --project=. scripts/pipeline/run_molecule_consensus_chitosan.jl \
-    --data-dir "$STMFIT_INPUT_DIR/${STMFIT_RAW_SUBDIR:-full146_raw}" --count-config "${STMFIT_COUNT_CONFIG:-config/chitosan_converged.toml}" \
+    --data-dir "$STMFIT_INPUT_DIR/${STMFIT_RAW_SUBDIR:-full146_raw}" --count-config "${STMFIT_COUNT_CONFIG:-config/chitosan_unified_hybrid_exact.toml}" \
     --config "${STMFIT_ASSIGNMENT_CONFIG:-config/unit_assignment_corroborated_training.toml}" \
     --consensus-config config/molecule_consensus.toml \
     --templates "${STMFIT_TEMPLATES:-dft/molds/chitosan_cc_molds_native_v1.tsv}" --outdir "$STMFIT_OUTDIR" \
