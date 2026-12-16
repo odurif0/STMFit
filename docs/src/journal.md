@@ -5306,3 +5306,19 @@ At N ≥ 8 the last row is −0.037 [−0.115, +0.038].
   counts above say nothing about this, since the cap was kept on purpose.
   Testing it changes the scientific behavior: it needs a declared campaign,
   judged on the 6-mers first.
+
+### 2026-12-16 — Declared campaign X: blind visual sort of the last 178 undecided 10–20mer scans (user: work on both the sorting and the reading; time box: the same day)
+
+- **Why.** 178 candidate scans of the 10–20mer have no decision and were
+  never in a run. Their molecules are missing from every table.
+- **Protocol.** The rules of the sort that passed the blind test of
+  2026-12-11 (linear, unbranched chain of round lobes, whole in the frame).
+  The scans are shuffled, file names masked, and mixed with 30 hidden scans
+  the user already decided (10 kept, 20 discarded, or fewer if fewer remain)
+  that were not in the earlier test. Decisions are frozen with their sha256
+  before the key is opened. No fit, count or sequence is looked at.
+- **Criterion.** The sort is applied if, on the hidden controls, at most 2 of
+  20 user discards are kept and at least half of the user keeps are kept.
+- **Use.** Accepted scans join `10_20mer_accepted`. They are counted by the
+  same unchanged method as the others. The bias against folded chains stays,
+  so the length table is still not the distribution of the sample.
