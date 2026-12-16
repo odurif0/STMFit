@@ -64,9 +64,11 @@ Optional variables: `STMFIT_RAW_SUBDIR` (default `full146_raw`),
 `STMFIT_COUNT_CONFIG`, `STMFIT_ASSIGNMENT_CONFIG`, `STMFIT_TEMPLATES`, and
 `STMFIT_SELECTED_SUMMARY` (reuse per-scan counts; development only). The
 full146 run takes about 1.5 h on 4 CPUs (MaxRSS about 5 GB). Long chains
-count more slowly. The 255 accepted 10–20mer scans took 3 h 23 on a whole
-node (2026-12-11), and timed out at 3 h on 4 shared cores. Ask for
-`--time=05:00:00` or more for 10–20mer runs.
+count more slowly. With `--cpus-per-task=64 --mem=120000MB` and
+`config/chitosan_unified_hybrid_exact.toml`, the 255 accepted 10–20mer scans
+take 19 min (2026-12-16; 3 h 23 before). The promoted
+`config/chitosan_converged.toml` fits from 32 starts and is slower: ask for
+`--time=04:00:00`.
 The 39 K3N3 scans took 23 min on 16 CPUs of the small partition with
 `STMFIT_COUNT_SHARDS=16` (2026-12-11), when a whole node was estimated 5.5 h
 away: check `sbatch --test-only` and prefer a smaller shape that backfills.

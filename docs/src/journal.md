@@ -5395,3 +5395,18 @@ At N ≥ 8 the last row is −0.037 [−0.115, +0.038].
   settings and still uses the former fits.
 - **Headlines.** The README, index and runbook figures are still those of the
   previous config. They change only with the grade of campaign W.
+
+### 2026-12-16 — Speed confirmed end to end: the previous method in 18 min 41 s instead of 3 h 22 min 46 s, with identical outputs
+
+- **Run.** Job 14190286, source `3e835ee`, the 255 accepted 10–20mer scans,
+  `config/chitosan_unified_hybrid_exact.toml` (previous promoted method with
+  exact derivatives only), 64 processes on half a node
+  (`results/acc1020_exact_3e835ee`). Reference: `acc1020_75dff0f` (job
+  14080482, a whole node but 4 counting processes).
+- **Same result.** Counts identical on 255 of 255 scans at every selection
+  step, after consensus too; 2069 unit positions unchanged; 2068 of 2068 unit
+  calls and their confidence identical.
+- **Speed.** 10.9 times faster in wall time, on half the CPUs. The gain comes
+  from the exact derivatives and from using the CPUs the job reserves.
+- The 6-mer set was not rerun with this config: its counts are expected to be
+  identical, not checked.
